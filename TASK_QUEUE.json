@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "notes": "Initial stage-level backlog. Split into atomic tasks after audit. Dependencies are provisional stage gates; permit parallel work after explicit dependency review. No tasks completed.",
+  "tasks": [
+    {
+      "id": "TASK-000",
+      "title": "Audit baseline and environment",
+      "priority": 100,
+      "status": "ready",
+      "dependencies": [],
+      "requirement_ids": [
+        "REQ-ARCH-001",
+        "REQ-ARCH-002",
+        "REQ-ARCH-004",
+        "REQ-ARCH-005"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    },
+    {
+      "id": "TASK-001",
+      "title": "Knowledge foundation",
+      "priority": 95,
+      "status": "pending",
+      "dependencies": [
+        "TASK-000"
+      ],
+      "requirement_ids": [
+        "REQ-ARCH-003",
+        "REQ-KNW-001",
+        "REQ-KNW-002",
+        "REQ-KNW-003",
+        "REQ-DB-001",
+        "REQ-DB-002",
+        "REQ-DB-003",
+        "REQ-DB-004",
+        "REQ-SEC-001",
+        "REQ-SEC-002",
+        "REQ-TKN-001",
+        "REQ-WFL-001",
+        "REQ-VAL-001",
+        "REQ-TST-001"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    },
+    {
+      "id": "TASK-002",
+      "title": "Universal document processing",
+      "priority": 90,
+      "status": "pending",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "requirement_ids": [
+        "REQ-DOC-001",
+        "REQ-DOC-002",
+        "REQ-DOC-003",
+        "REQ-DOC-004",
+        "REQ-DOC-005",
+        "REQ-DOC-006",
+        "REQ-DOC-007"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    },
+    {
+      "id": "TASK-003",
+      "title": "Semantic intelligence",
+      "priority": 85,
+      "status": "pending",
+      "dependencies": [
+        "TASK-002"
+      ],
+      "requirement_ids": [
+        "REQ-SEM-001",
+        "REQ-SEM-002",
+        "REQ-SEM-003",
+        "REQ-AI-001",
+        "REQ-AI-003",
+        "REQ-SRH-001"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    },
+    {
+      "id": "TASK-004",
+      "title": "Dynamic ontology and relations",
+      "priority": 80,
+      "status": "pending",
+      "dependencies": [
+        "TASK-003"
+      ],
+      "requirement_ids": [
+        "REQ-KNW-004",
+        "REQ-REL-001",
+        "REQ-REL-002",
+        "REQ-REL-003",
+        "REQ-CON-001",
+        "REQ-CON-002",
+        "REQ-ONT-001",
+        "REQ-ONT-002",
+        "REQ-VAL-002"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    },
+    {
+      "id": "TASK-005",
+      "title": "Knowledge universe and source access",
+      "priority": 75,
+      "status": "pending",
+      "dependencies": [
+        "TASK-004"
+      ],
+      "requirement_ids": [
+        "REQ-SPA-001",
+        "REQ-SPA-002",
+        "REQ-SPA-003",
+        "REQ-UI-001",
+        "REQ-UI-002",
+        "REQ-UI-003",
+        "REQ-UI-004",
+        "REQ-UI-005",
+        "REQ-UI-006",
+        "REQ-UI-007",
+        "REQ-SRH-002",
+        "REQ-SRC-001",
+        "REQ-SRC-002",
+        "REQ-SRC-003"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    },
+    {
+      "id": "TASK-006",
+      "title": "Autonomous resource workflows",
+      "priority": 70,
+      "status": "pending",
+      "dependencies": [
+        "TASK-005"
+      ],
+      "requirement_ids": [
+        "REQ-SEM-004",
+        "REQ-AI-002",
+        "REQ-TKN-002",
+        "REQ-TKN-003",
+        "REQ-TKN-004",
+        "REQ-TKN-005",
+        "REQ-TKN-006",
+        "REQ-WFL-002",
+        "REQ-WFL-003",
+        "REQ-WFL-004"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    },
+    {
+      "id": "TASK-007",
+      "title": "Continuous knowledge evolution",
+      "priority": 65,
+      "status": "pending",
+      "dependencies": [
+        "TASK-006"
+      ],
+      "requirement_ids": [
+        "REQ-ONT-003",
+        "REQ-ONT-004",
+        "REQ-ONT-005",
+        "REQ-WFL-005",
+        "REQ-WFL-006",
+        "REQ-SRH-003",
+        "REQ-SRH-004",
+        "REQ-VAL-003"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    },
+    {
+      "id": "TASK-008",
+      "title": "Advanced validation and operations",
+      "priority": 60,
+      "status": "pending",
+      "dependencies": [
+        "TASK-007"
+      ],
+      "requirement_ids": [
+        "REQ-SEC-003",
+        "REQ-SEC-004",
+        "REQ-VAL-004",
+        "REQ-OPS-001",
+        "REQ-OPS-002",
+        "REQ-OPS-003"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    },
+    {
+      "id": "TASK-009",
+      "title": "Production evaluation",
+      "priority": 55,
+      "status": "pending",
+      "dependencies": [
+        "TASK-008"
+      ],
+      "requirement_ids": [
+        "REQ-PER-001",
+        "REQ-PER-002",
+        "REQ-TST-002",
+        "REQ-TST-003",
+        "REQ-ARCH-006"
+      ],
+      "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
+      "implementation_refs": [],
+      "test_refs": [],
+      "blockers": [],
+      "subtasks": []
+    }
+  ]
+}

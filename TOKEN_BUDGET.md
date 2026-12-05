@@ -1,0 +1,27 @@
+# Token and computing budget
+
+Status: design only. No API calls, costs or benchmark results have been recorded. Default development authorization: no paid external calls until the owner configures an approved budget. Local compute use is subject to available hardware and permissions.
+
+## Runtime controls
+
+- Use a common provider/model registry and configured limits for request context, input/output, request rate, concurrency, minute/hour/day/month tokens, and currency cost. Separate interactive and background pools. Track cached and other billable categories when reported.
+- Before dispatch, estimate the complete prompt, output limit and cost; atomically reserve budget. On completion reconcile actual usage; retain reservations for unknown outcomes until reconciled. Retries consume budget and must not bypass limits. Persist all ledger entries and idempotency keys.
+- Defer insufficient-budget tasks without losing state. Resume when the period resets or authorized budget increases. Use local processing and supported batch APIs when suitable. Do not bypass restrictions by switching providers.
+- Route level 0 deterministic, level 1 local embedding/reranking, level 2 economical LLM, level 3 advanced reasoning. Choose the least costly method that meets quality and privacy criteria.
+- Build task contexts from precise source records and dependency references. Bound context and output sizes. Split tasks, persist intermediate results and preserve evidence. Never rely on conversation history as memory.
+- Cache by source/input hash, prompt version, model version, parameters, permissions and configuration. Invalidate on relevant change. Do not share cached content across unauthorized contexts.
+- Priority considers novelty, uncertainty, information gain, technical importance, user demand, waiting age and cost. Reserve capacity for aging tasks; cap exploration fan-out and recursive depth. Monitor queue stability.
+
+## Configurable planning example (not an authorized budget)
+
+1,000 documents × 30,000 tokens × 3 analysis multiplier × 20% external share = 18 million estimated external tokens. At 2 million/day the theoretical lower bound is 9 days, excluding queue delay and other bottlenecks. Example allocation: ingestion 35%, discovery 25%, consolidation 20%, validation 15%, interactive 5%. Actual limits, prices and allocation require owner configuration and measurement.
+
+## Development AI budget
+
+Read durable project files at each session. Work in small verifiable tasks; record completed outputs, tests, pending work and exact next steps. Stop at a coherent checkpoint before context limits. Never silently remove requirements or repeatedly regenerate implemented modules. Do not claim a scheduled job will run unless it is actually configured in an authorized environment.
+
+## Ledger template
+
+| Date | Task ID | Provider/model/version | Reserved tokens/cost | Actual input/output/cached/other | Actual cost/currency | State | Evidence |
+|---|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | No executions | — |
