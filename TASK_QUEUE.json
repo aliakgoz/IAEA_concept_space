@@ -65,7 +65,8 @@
         "REQ-DOC-004",
         "REQ-DOC-005",
         "REQ-DOC-006",
-        "REQ-DOC-007"
+        "REQ-DOC-007",
+        "REQ-ARCH-007"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [],

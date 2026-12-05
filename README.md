@@ -1,6 +1,14 @@
-# ESKU — Evolving Semantic Knowledge Universe
+# NROKS — Nuclear and Radiation Open Knowledge Space
 
-A proposed domain-independent AI knowledge infrastructure that continuously learns from documents, develops an ontology, and provides interactive 3D concept exploration with exact source access. IAEA publications are the initial corpus, not the system boundary.
+**Connecting nuclear and radiation knowledge through artificial intelligence.**
+
+NROKS is a proposed AI-based research infrastructure for nuclear and radiation knowledge. It identifies concepts and relationships across publications, including statements that use different terminology. It continuously develops its knowledge structure and provides interactive 3D concept exploration with direct access to original source passages.
+
+NROKS uses **ESKU (Evolving Semantic Knowledge Universe)** as its underlying, domain-independent knowledge-processing architecture. ESKU supports dynamic ontologies, semantic search, source traceability, knowledge consolidation and budget-controlled AI workflows.
+
+The initial corpus consists of eligible public IAEA publications. Later sources include OECD-NEA, EU and Euratom, NRC, ICRP, UNSCEAR, WENRA, ENSREG, national regulators and research institutions. See [PROJECT_SCOPE.md](PROJECT_SCOPE.md) for scope, source priorities and rights controls.
+
+NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
 **Current status:** Architecture and implementation instructions only. This repository scaffold is not an operational application.
 
@@ -8,6 +16,7 @@ A proposed domain-independent AI knowledge infrastructure that continuously lear
 
 | File | Purpose |
 |---|---|
+| PROJECT_SCOPE.md | NROKS identity, scope, source priorities and rights controls |
 | AGENTS.md | Mandatory coding-agent session instructions |
 | MASTER_PROMPT.md | Complete implementation instructions |
 | ARCHITECTURE.md | 25-section reference design and appendices |
@@ -28,15 +37,15 @@ A proposed domain-independent AI knowledge infrastructure that continuously lear
 
 Open the folder in an AI coding environment. Give it MASTER_PROMPT.md and ask it to follow AGENTS.md. The first task is TASK-000. For subsequent sessions use CONTINUE_PROMPT.md. Preserve the architecture baseline; divide work, not scope. No external spending is authorized by the example budgets.
 
-## Publish to a new GitHub repository
+## Repository and development status
 
-Create a new private repository named `esku` (or a name of your choice). Use GitHub's upload interface or initialize a local Git repository, commit the files, add the new remote and push. If GitHub CLI is installed and authenticated, run from the project root:
+This public repository is hosted at https://github.com/aliakgoz/IAEA_concept_space. The repository slug is retained for continuity.
+
+Clone it to begin development:
 
 ```sh
-git init -b main
-git add .
-git commit -m "Initialize ESKU architecture and implementation baseline"
-gh repo create esku --private --source=. --remote=origin --push
+git clone https://github.com/aliakgoz/IAEA_concept_space.git
+cd IAEA_concept_space
 ```
 
-If the folder already contains Git history, skip initialization and commit only when there are changes. Do not force-push or overwrite an existing repository. No license is selected; review ownership and licensing before public release.
+No license is selected. Review ownership and licensing before distributing software or importing and redistributing publications. No external spending is authorized by example budgets.

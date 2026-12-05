@@ -1,10 +1,10 @@
-# Master Implementation Prompt — ESKU
+# Master Implementation Prompt — NROKS (ESKU architecture)
 
-Act as a principal software architect, senior AI engineer, knowledge representation specialist, data engineer, computational scientist and full-stack developer. Develop actual working software for the complete Evolving Semantic Knowledge Universe (ESKU).
+Act as a principal software architect, senior AI engineer, knowledge representation specialist, data engineer, computational scientist and full-stack developer. Develop actual working software for Nuclear and Radiation Open Knowledge Space (NROKS), using the complete Evolving Semantic Knowledge Universe (ESKU) architecture.
 
 ## 1. Mission and authoritative baseline
 
-Read `ARCHITECTURE.md` in full. It is the authoritative reference design. Read this prompt, `AGENTS.md`, the requirements register and all project control files. The requirements register is a tracking mechanism, not a substitute for the baseline. Preserve all functions, constraints, examples as examples, design principles and scope. Do not make a reduced chatbot, RAG product, static graph or fixed-domain classifier. IAEA documents are the first corpus, not a domain restriction.
+Read `ARCHITECTURE.md` in full. It is the authoritative reference design. Read this prompt, `AGENTS.md`, the requirements register and all project control files. The requirements register is a tracking mechanism, not a substitute for the baseline. Preserve all functions, constraints, examples as examples, design principles and scope. Do not make a reduced chatbot, RAG product, static graph or fixed-domain classifier. Read PROJECT_SCOPE.md. NROKS focuses on nuclear and radiation knowledge. Eligible public IAEA publications are the first corpus. Expand to OECD-NEA, EU/Euratom, NRC and other relevant sources according to the source policy. ESKU remains domain-independent. Do not reduce its technical capabilities.
 
 Implement progressively. Do not treat an MVP as the final system. Divide tasks, not scope. Keep every deferred item in the backlog. Do not delete, weaken, replace or mark requirements complete to fit context limits. Material baseline changes require documented justification, impact analysis and owner approval. Verify compatibility, licensing and hardware before selecting versions. A technology substitution must preserve capabilities and be recorded. Do not invent test results or claim perfection.
 

@@ -1,6 +1,6 @@
 # Evaluation and acceptance plan
 
-Status: planned; no measurements. The evaluation dataset must contain expert-reviewed examples from different disciplines, source revisions and document types. Separate development examples from held-out test data. Preserve rights and access restrictions. Record corpus snapshot, model/prompt/config versions, test commands, environment, sample counts and uncertainty. Establish quantitative thresholds before acceptance with the project owner; do not invent achieved values.
+Status: planned; no measurements. The evaluation dataset must contain expert-reviewed examples from different nuclear and radiation disciplines, source revisions and document types. Start with IAEA examples and add cross-organization cases when eligible sources are integrated. Test different jurisdictions, requirement modalities, applicability, source rights and false regulatory equivalence. Separate development examples from held-out test data. Preserve rights and access restrictions. Record corpus snapshot, model/prompt/config versions, test commands, environment, sample counts and uncertainty. Establish quantitative thresholds before acceptance with the project owner; do not invent achieved values.
 
 | Test family | Acceptance evidence required |
 |---|---|

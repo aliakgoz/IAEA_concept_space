@@ -1,6 +1,6 @@
 # Implementation plan
 
-All stages retain the complete scope. Task IDs and dependencies are in TASK_QUEUE.json. A stage is complete only when its requirements have implementation and verification evidence. The supplied requirements are an initial register; audit completeness before implementation.
+All stages retain the complete ESKU architecture and the NROKS application scope in PROJECT_SCOPE.md. Use eligible IAEA publications first, then expand progressively to other nuclear and radiation sources. Source expansion is not a replacement for the functional development stages. Task IDs and dependencies are in TASK_QUEUE.json. A stage is complete only when its requirements have implementation and verification evidence. The supplied requirements are an initial register; audit completeness before implementation.
 
 | Stage | Deliverable | Exit gate |
 |---|---|---|

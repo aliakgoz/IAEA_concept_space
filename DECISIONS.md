@@ -15,3 +15,4 @@ The following decisions originate from the proposed architecture. They are desig
 | ADR-009 | Stack as listed in ARCHITECTURE §17 | Reference selection; versions/licenses/compatibility remain to be verified |
 | ADR-010 | Persistent repository memory and requirement traceability | Prevents scope loss between agent sessions; records require continuous maintenance |
 | ADR-011 | Separate Markdown/JSON project control files | Supports independent updates and Git history; audit baseline completeness before coding |
+| ADR-012 | NROKS project identity; ESKU remains its domain-independent architecture; IAEA-first nuclear and radiation corpus | Owner-approved scope clarification. Preserves all capabilities and IDs; extends source diversity within the application domain. No migration of application data is required because implementation has not started. Rollback: revert this documentation commit. |

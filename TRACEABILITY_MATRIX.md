@@ -87,3 +87,4 @@ No implementation or runtime test evidence is available. Update each row with ac
 | REQ-ARCH-004 | 21, App B | TASK-000 | — | Not run | — | Pending; not implemented |
 | REQ-ARCH-005 | App B | TASK-000 | — | Not run | — | Pending; not implemented |
 | REQ-ARCH-006 | 21, 25 | TASK-009 | — | Not run | — | Pending; not implemented |
+| REQ-ARCH-007 | PROJECT_SCOPE.md; 1, 23 | TASK-002 | — | Not run | — | Pending; not implemented |

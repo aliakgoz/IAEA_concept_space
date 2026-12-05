@@ -1,7 +1,9 @@
 # Evolving Semantic Knowledge Universe (ESKU)
 ## System Architecture and Technical Description
 
-**Baseline:** 1.0 — proposed reference design, not an implemented or validated system.
+**Baseline:** 1.1 — proposed reference design for NROKS, not an implemented or validated system.
+
+NROKS (Nuclear and Radiation Open Knowledge Space) is the project. ESKU is its underlying knowledge-processing architecture. See PROJECT_SCOPE.md for the application scope and source policy. The core architecture remains domain-independent.
 
 This document uses simplified technical English principles (ASD-STE100-oriented). Full dictionary compliance has not been verified. Technical names, identifiers and equations retain their specific meanings.
 
@@ -11,7 +13,7 @@ ESKU collects, analyzes, organizes and connects knowledge from documents. It ide
 
 The system develops its own knowledge structure. It does not use a fixed list of subjects. Each new document can add knowledge, create concepts or change relationships. The system also improves existing knowledge when no new documents are available.
 
-Users explore a three-dimensional (3D) knowledge space. They can search for concepts, move between them and open the exact source information. IAEA publications are the initial collection, not a restriction on the scope. Other organizations, languages and technical disciplines can use the same architecture.
+Users explore a three-dimensional (3D) knowledge space. They can search for concepts, move between them and open the exact source information. The initial NROKS collection consists of eligible public IAEA publications. It subsequently includes nuclear and radiation publications from other organizations. The ESKU architecture remains reusable across languages and technical disciplines.
 
 ## 2. Design objectives
 
@@ -253,7 +255,7 @@ Use PDF.js for original PDFs. Link each atom and relation to exact revision, pag
 
 ## 15. Knowledge quality and validation
 
-Maintain separate origin and validation properties: original source, AI extraction and AI inference are origins; proposed, checked, expert verified, rejected, superseded and invalidated are example statuses. Do not equate AI confidence with correctness. Apply schema, evidence, semantic, logical and scope checks. Use independent models or expert review for uncertain or important results. Expert verification does not make an AI interpretation an official IAEA interpretation.
+Maintain separate origin and validation properties: original source, AI extraction and AI inference are origins; proposed, checked, expert verified, rejected, superseded and invalidated are example statuses. Do not equate AI confidence with correctness. Apply schema, evidence, semantic, logical and scope checks. Use independent models or expert review for uncertain or important results. Expert verification does not make an AI interpretation an official interpretation of any source organization.
 
 Preserve conflicting records; examine context, definitions, revision and applicability before classifying contradictions. Track inference dependencies. If a record is wrong, find, invalidate or revalidate dependent results. Limit use of unverified claims in downstream reasoning. Record decisions and allow reversal. Preserve regulatory status, requirements versus guidance and historical scope. Test ingestion-order dependence. Do not use absence of a relation as evidence of nonexistence.
 
@@ -338,7 +340,7 @@ Acquisition increases knowledge coverage. Consolidation improves organization, c
 
 ## 23. Long-term application
 
-Begin with IAEA Safety Standards, Safety Reports, TECDOCs and Nuclear Energy Series. The same engine can process OECD-NEA, NRC, ICRP, national regulations, research and other industries. These are possible sources, not exclusive categories. Respect source rights and access controls. Cross-domain applications are hypotheses until validated.
+Begin with eligible IAEA Safety Standards, Safety Reports, TECDOCs, Nuclear Energy Series and other public IAEA publications. Expand NROKS to OECD-NEA, EU/Euratom, NRC, ICRP, UNSCEAR, WENRA, ENSREG, national regulators and research institutions. Use PROJECT_SCOPE.md for source priorities, applicability and rights controls. The same ESKU engine can process other disciplines without changes to the core. Cross-domain applications are hypotheses until validated.
 
 ## 24. Final architecture summary
 
