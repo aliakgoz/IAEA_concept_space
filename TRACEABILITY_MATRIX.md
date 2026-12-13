@@ -7,14 +7,14 @@ This matrix records implementation, acceptance evidence and open limits. The [ba
 | REQ-ARCH-001 | 1–3, 23–25 | TASK-000 | documentation/BASELINE_AUDIT.md | test_source_documents_are_covered_by_the_baseline_audit | Full baseline mapping and scope review | Verified. audit acceptance |
 | REQ-ARCH-002 | 17–19 | TASK-009 | requirements.in, requirements.lock | Clean lock install and 31 local tests | PostgreSQL 17.12, Boto3 1.44.23 and MinIO compatibility recorded | Partial. Later stack and production distribution review pending |
 | REQ-ARCH-003 | 19, 21 | TASK-001 | core/source_traceability/archive.py, PostgreSQL and S3 adapters | tests/test_source_archive_integration.py | Provider-independent source archive verified with separate real adapters | Partial. Integrated local deployment pending |
-| REQ-KNW-001 | 5, 7.1 | TASK-001 | core/knowledge_model/source.py; migration 0001 | test_postgresql_round_trip_and_historical_anchor | Stable document, revision and fragment IDs and persistence | Partial. remaining meta-ontology entities pending |
-| REQ-KNW-002 | 5.2–5.3 | TASK-001 | core/knowledge_model/source.py; migration 0001 | test_fragment_round_trip_keeps_exact_unicode_range; test_postgresql_round_trip_and_historical_anchor | Exact UTF-8 fragment with stable revision reference | Partial. atom and concept links pending |
-| REQ-KNW-003 | 5.3 | TASK-001 | — | Not run | — | Pending; not implemented |
+| REQ-KNW-001 | 5, 7.1 | TASK-001 | core/knowledge_model/source.py, core/knowledge_model/knowledge.py, migration 0003 | test_migration_keeps_original_source_ids_and_outbox_rows, test_atoms_round_trip_many_to_many_statements_and_concepts | Stable sections, statements, propositions, concepts and atoms in addition to the existing source IDs | Partial. Relationship, inference, execution and spatial entities remain in TASK-001-C2 |
+| REQ-KNW-002 | 5.2–5.3 | TASK-001 | infrastructure/postgresql/migrations/0003_knowledge_records.sql, infrastructure/postgresql/knowledge_repository.py | test_atoms_round_trip_many_to_many_statements_and_concepts | Exact fragments, multi-source evidence and bidirectional many-to-many atom and concept storage | Verified. Source links round-trip across two documents and multiple atoms |
+| REQ-KNW-003 | 5.3 | TASK-001 | core/knowledge_model/knowledge.py, infrastructure/postgresql/knowledge_repository.py | test_proposition_round_trip_preserves_scope_modality_and_quantity, test_atoms_round_trip_many_to_many_statements_and_concepts | Persists modality, negation, context, conditions, exceptions and exact decimal quantities | Partial. Extraction regression cases remain in TASK-003 |
 | REQ-KNW-004 | 5.1, 7.3 | TASK-004 | — | Not run | — | Pending; not implemented |
 | REQ-DB-001 | 10 | TASK-001 | core/source_traceability/archive.py, infrastructure/object_storage/s3.py, migrations 0001 and 0002 | test_s3_concurrent_put_preserves_one_original_version, test_archive_restores_exact_bytes_revision_anchor_and_grant | Canonical PostgreSQL records and SHA-256-addressed originals round-trip with conditional writes | Verified. Initial source storage acceptance |
 | REQ-DB-002 | 10 | TASK-001 | — | Not run | — | Pending; not implemented |
-| REQ-DB-003 | 10 | TASK-001 | PostgreSQL migration 0001, core/source_traceability/archive.py | test_postgresql_rolls_back_the_source_when_the_event_write_fails, test_archive_can_retry_after_database_failure | Revision and event commit together. A later retry reuses the exact stored original | Partial. Event delivery and replay pending |
-| REQ-DB-004 | 10, 18 | TASK-001 | PostgreSQL migrations 0001 and 0002, infrastructure/object_storage/s3.py | test_original_access_migration_preserves_existing_records, test_archive_restores_exact_bytes_revision_anchor_and_grant | Verified migration upgrade and restore of exact bytes, source records, grants and historical anchors | Partial. Broader knowledge rollback and operational recovery pending |
+| REQ-DB-003 | 10 | TASK-001 | PostgreSQL migrations 0001 and 0003, infrastructure/postgresql/knowledge_repository.py | test_atom_write_rolls_back_for_missing_evidence_or_outbox_failure, test_atom_revisions_are_idempotent_and_restorable | Revision and atom history use transactional outbox writes, and identical atom edits replay safely | Partial. Event delivery and derived-store replay pending |
+| REQ-DB-004 | 10, 18 | TASK-001 | PostgreSQL migrations 0001 through 0003, infrastructure/object_storage/s3.py | test_migration_keeps_original_source_ids_and_outbox_rows, test_restore_database_retains_atom_and_source_history, test_archive_restores_exact_bytes_revision_anchor_and_grant | Upgrade and restore retain exact originals, source IDs, grants, atom versions and evidence | Partial. Broader operational recovery remains pending |
 | REQ-SEC-001 | App A | TASK-001 | core/source_traceability/archive.py, PostgreSQL migration 0002 | test_denied_read_does_not_contact_object_storage, test_least_privilege_reader_checks_grants_and_rights | Authorization denies unresolved grants and unknown collection rights | Partial. Service authentication and complete secret scanning pending |
 | REQ-SEC-002 | App A | TASK-001 | — | Not run | — | Pending; not implemented |
 | REQ-SEC-003 | App A | TASK-008 | core/source_traceability/archive.py, PostgreSQL migration 0002 | test_least_privilege_reader_checks_grants_and_rights, test_archive_restores_exact_bytes_revision_anchor_and_grant | Revision grants remain separate for two revisions with the same original digest | Partial. Permissions for derived records, search and model requests pending |
@@ -72,7 +72,7 @@ This matrix records implementation, acceptance evidence and open limits. The [ba
 | REQ-SRC-001 | 14 | TASK-005 | — | Not run | — | Pending; not implemented |
 | REQ-SRC-002 | 14 | TASK-005 | — | Not run | — | Pending; not implemented |
 | REQ-SRC-003 | 14 | TASK-005 | — | Not run | — | Pending; not implemented |
-| REQ-VAL-001 | 15 | TASK-001 | — | Not run | — | Pending; not implemented |
+| REQ-VAL-001 | 15 | TASK-001 | core/knowledge_model/knowledge.py, PostgreSQL migration 0003 | test_atom_keeps_origin_separate_from_validation_and_counterevidence, test_atom_revisions_are_idempotent_and_restorable | Atom origin, validation status, confidence, applicability and regulatory status persist independently | Partial. Display and authenticated review workflow pending |
 | REQ-VAL-002 | 15 | TASK-004 | — | Not run | — | Pending; not implemented |
 | REQ-VAL-003 | 15 | TASK-007 | — | Not run | — | Pending; not implemented |
 | REQ-VAL-004 | 15 | TASK-008 | — | Not run | — | Pending; not implemented |
@@ -81,7 +81,7 @@ This matrix records implementation, acceptance evidence and open limits. The [ba
 | REQ-OPS-003 | 16 | TASK-008 | — | Not run | — | Pending; not implemented |
 | REQ-PER-001 | 18–20 | TASK-009 | — | Not run | — | Pending; not implemented |
 | REQ-PER-002 | 9.3, 12.3, 18 | TASK-009 | — | Not run | — | Pending; not implemented |
-| REQ-TST-001 | 20, 21 | TASK-001 | requirements.lock, tests/ | 31 local tests passed | Unit, PostgreSQL, MinIO, access and cross-store restore tests passed | Partial. CI, workflow and browser end-to-end suites pending |
+| REQ-TST-001 | 20, 21 | TASK-001 | requirements.lock, tests/ | 41 local tests passed | Unit, PostgreSQL, MinIO, access, restore and concurrent version tests passed | Partial. CI, workflow and browser end-to-end suites pending |
 | REQ-TST-002 | 20 | TASK-009 | — | Not run | — | Pending; not implemented |
 | REQ-TST-003 | 20 | TASK-009 | — | Not run | — | Pending; not implemented |
 | REQ-ARCH-004 | 21, App B | TASK-000 | documentation/BASELINE_AUDIT.md; SESSION_HANDOVER.md | test_requirements_matrix_and_stage_queue_agree | Requirements, traceability and task dependencies checked | Verified. current checkpoint audit |
@@ -89,7 +89,7 @@ This matrix records implementation, acceptance evidence and open limits. The [ba
 | REQ-ARCH-006 | 21, 25 | TASK-009 | — | Not run | — | Pending; not implemented |
 | REQ-ARCH-007 | PROJECT_SCOPE.md; 1, 23 | TASK-002 | PROJECT_SCOPE.md, core/source_traceability/archive.py | test_collection_rights_are_checked_before_any_write, test_postgresql_round_trip_and_historical_anchor | Collection checks are domain independent. Source issuer and applicability survive persistence | Partial. Configurable source priority and actual eligible corpus pending |
 | REQ-ARCH-008 | 17–21; MASTER_PROMPT.md §25 | TASK-000 | documentation/BASELINE_AUDIT.md | Host and repository inventory | Baseline SHA, host constraints and compatibility risks recorded | Verified |
-| REQ-DB-005 | 10 | TASK-001 | — | Not run | — | Pending |
+| REQ-DB-005 | 10 | TASK-001 | PostgreSQL migration 0003, infrastructure/postgresql/knowledge_repository.py | test_atom_revisions_are_idempotent_and_restorable | Changes retain prior and next version, reason, actor, model, validation and versioned evidence | Partial. Other knowledge entities still need change history |
 | REQ-DOC-008 | 4.3 | TASK-002 | — | Not run | — | Pending |
 | REQ-SEM-005 | 6.3; MASTER_PROMPT.md §7 | TASK-003 | — | Not run | — | Pending |
 | REQ-ONT-006 | 17 | TASK-004 | — | Not run | — | Pending |

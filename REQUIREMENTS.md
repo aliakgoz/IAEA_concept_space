@@ -8,8 +8,8 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ARCH-002 | 17–19 | 9 | Verify stack compatibility, licensing and hardware; pin versions and document substitutions. | Compatibility and license review plus reproducible lock files. | Partial |
 | REQ-ARCH-003 | 19, 21 | 1 | Keep the core independent of UI and model providers; use modular local-first architecture. | Adapter and module boundary tests; local deployment runs. | Partial |
 | REQ-KNW-001 | 5, 7.1 | 1 | Implement every meta-ontology entity with stable identifiers. | Schema and migration tests cover all entity types. | Partial |
-| REQ-KNW-002 | 5.2–5.3 | 1 | Preserve original fragments and many-to-many fragment/atom/concept links. | Round-trip test with multiple sources and atoms. | Partial |
-| REQ-KNW-003 | 5.3 | 1 | Preserve proposition context, modality, negation, conditions, exceptions, units and quantities. | Structured extraction and persistence regression cases. | Pending |
+| REQ-KNW-002 | 5.2–5.3 | 1 | Preserve original fragments and many-to-many fragment/atom/concept links. | Round-trip test with multiple sources and atoms. | Verified |
+| REQ-KNW-003 | 5.3 | 1 | Preserve proposition context, modality, negation, conditions, exceptions, units and quantities. | Structured extraction and persistence regression cases. | Partial |
 | REQ-KNW-004 | 5.1, 7.3 | 4 | Support multiple parents and arbitrary abstraction depth. | Graph tests with multi-parent and deep structures. | Pending |
 | REQ-DB-001 | 10 | 1 | Use PostgreSQL canonical records and immutable original object storage. | Canonical and object-store round-trip checks. | Verified |
 | REQ-DB-002 | 10 | 1 | Use Neo4j and Qdrant as rebuildable representations; Redis as cache only. | Rebuild derived stores from canonical records and compare. | Pending |
@@ -72,7 +72,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-SRC-001 | 14 | 5 | Open exact original revisions and highlight source text, table, figure or equation. | Source coordinates and PDF.js E2E tests. | Pending |
 | REQ-SRC-002 | 14 | 5 | Show surrounding context, side-by-side comparisons and non-PDF source viewers. | Viewer interaction and revision compare tests. | Pending |
 | REQ-SRC-003 | 14 | 5 | Preserve stable source references and distinguish explicit from inferred links. | Ontology change and cross-reference regression tests. | Pending |
-| REQ-VAL-001 | 15 | 1 | Separate information origin, validation, confidence, scope and regulatory status. | Schema and display separation tests. | Pending |
+| REQ-VAL-001 | 15 | 1 | Separate information origin, validation, confidence, scope and regulatory status. | Schema and display separation tests. | Partial |
 | REQ-VAL-002 | 15 | 4 | Apply deterministic schema, source, semantic and logical validation. | Positive and negative evidence tests. | Pending |
 | REQ-VAL-003 | 15 | 7 | Preserve contradictions and re-evaluate dependent inferences after changes. | Contradiction and dependency invalidation tests. | Pending |
 | REQ-VAL-004 | 15 | 8 | Provide expert review, uncertainty display, audit and reversible corrections. | Review workflow E2E and audit checks. | Pending |
@@ -89,7 +89,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ARCH-006 | 21, 25 | 9 | Verify every applicable requirement before production readiness claim. | Traceability audit and explicit approved open items. | Pending |
 | REQ-ARCH-007 | PROJECT_SCOPE.md; 1, 23 | 2 | Apply the NROKS nuclear and radiation scope, IAEA-first source priorities, source rights, issuer/jurisdiction/applicability metadata and independent-project identity without restricting the ESKU core. | Test configurable source priority and rights gating, preservation of issuer and applicability metadata, and verify the independent-project notice. | Partial |
 | REQ-ARCH-008 | 17–21; MASTER_PROMPT.md §25 | 0 | Inventory the starting repository, available development hardware and runtime, and risks to implementation. | Baseline commit, tracked capabilities, host observations and compatibility risks recorded and reviewed. | Verified |
-| REQ-DB-005 | 10 | 1 | Keep evidence, before and after states, reason, model and validation data for knowledge changes where applicable. | Replay and reversal tests retain the change history and all applicable metadata. | Pending |
+| REQ-DB-005 | 10 | 1 | Keep evidence, before and after states, reason, model and validation data for knowledge changes where applicable. | Replay and reversal tests retain the change history and all applicable metadata. | Partial |
 | REQ-DOC-008 | 4.3 | 2 | Record the parser and version, OCR use and extraction quality with parsed output. | A fixture retains parser metadata and quality information from parsing through retrieval. | Pending |
 | REQ-SEM-005 | 6.3; MASTER_PROMPT.md §7 | 3 | Require two-way entailment and applicability checks before proposing equivalence. Consider context before proposing contradiction. | One-way entailment and differing conditions do not produce equivalence or false contradiction. | Pending |
 | REQ-ONT-006 | 17 | 4 | Provide RDF, OWL and SKOS interchange and W3C PROV-O provenance with stable source and knowledge references. | Export fixtures validate against the selected representations and retain IDs, evidence links and provenance. | Pending |

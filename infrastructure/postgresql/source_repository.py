@@ -1,11 +1,9 @@
 """Write and retrieve canonical source records using PostgreSQL."""
 
 from collections.abc import Sequence
-from typing import TypeVar
 from uuid import UUID
 
-from psycopg import Connection, sql
-from psycopg.types.json import Jsonb
+from psycopg import Connection
 
 from core.knowledge_model.source import (
     OriginalContent,
@@ -14,9 +12,10 @@ from core.knowledge_model.source import (
     SourceDocument,
     SourceIntegrityError,
     SourceRevision,
+    SourceSection,
+    SourceStatement,
 )
-
-_SourceRecord = TypeVar("_SourceRecord", SourceDocument, SourceRevision, PlainTextFragment)
+from infrastructure.postgresql.records import insert_record, read_record
 
 
 class SourceRepository:
@@ -40,10 +39,10 @@ class SourceRepository:
             source.resolve(fragment)
 
         with self._connection.transaction():
-            self._store("source_document", document)
-            new_revision = self._store("source_revision", revision)
+            insert_record(self._connection, "source_document", document)
+            new_revision = insert_record(self._connection, "source_revision", revision)
             for fragment in fragments:
-                self._store("plain_text_fragment", fragment)
+                insert_record(self._connection, "plain_text_fragment", fragment)
             if new_revision:
                 self._connection.execute(
                     """
@@ -54,13 +53,27 @@ class SourceRepository:
                 )
 
     def get_document(self, document_id: UUID) -> SourceDocument | None:
-        return self._read("source_document", SourceDocument, document_id)
+        return read_record(self._connection, "source_document", SourceDocument, document_id)
 
     def get_revision(self, revision_id: UUID) -> SourceRevision | None:
-        return self._read("source_revision", SourceRevision, revision_id)
+        return read_record(self._connection, "source_revision", SourceRevision, revision_id)
 
     def get_fragment(self, fragment_id: UUID) -> PlainTextFragment | None:
-        return self._read("plain_text_fragment", PlainTextFragment, fragment_id)
+        return read_record(self._connection, "plain_text_fragment", PlainTextFragment, fragment_id)
+
+    def register_section(self, section: SourceSection) -> None:
+        self._check_section_span(section.parent_id, section.fragment_id)
+        insert_record(self._connection, "source_section", section)
+
+    def get_section(self, section_id: UUID) -> SourceSection | None:
+        return read_record(self._connection, "source_section", SourceSection, section_id)
+
+    def register_statement(self, statement: SourceStatement) -> None:
+        self._check_section_span(statement.section_id, statement.fragment_id)
+        insert_record(self._connection, "source_statement", statement)
+
+    def get_statement(self, statement_id: UUID) -> SourceStatement | None:
+        return read_record(self._connection, "source_statement", SourceStatement, statement_id)
 
     def grant_original_read(self, *, revision_id: UUID, principal_id: UUID) -> None:
         self._connection.execute(
@@ -86,24 +99,20 @@ class SourceRepository:
             return None
         return OriginalContent.model_validate_json(row[0])
 
-    def _store(self, table: str, record: _SourceRecord) -> bool:
-        query = sql.SQL(
-            "INSERT INTO esku.{} (id, record) VALUES (%s, %s) ON CONFLICT DO NOTHING"
-        ).format(sql.Identifier(table))
-        cursor = self._connection.execute(query, (record.id, Jsonb(record.model_dump(mode="json"))))
-        if cursor.rowcount == 1:
-            return True
-        stored = self._read(table, type(record), record.id)
-        if stored != record:
-            raise SourceIntegrityError(f"Conflicting canonical record for {record.id}")
-        return False
-
-    def _read(self, table: str, model: type[_SourceRecord], record_id: UUID) -> _SourceRecord | None:
-        query = sql.SQL("SELECT record::text FROM esku.{} WHERE id = %s").format(sql.Identifier(table))
-        row = self._connection.execute(query, (record_id,)).fetchone()
+    def _check_section_span(self, section_id: UUID | None, fragment_id: UUID) -> None:
+        if section_id is None:
+            return
+        row = self._connection.execute(
+            """
+            SELECT 1
+            FROM esku.source_section AS section
+            JOIN esku.plain_text_fragment AS parent ON parent.id = section.fragment_id
+            JOIN esku.plain_text_fragment AS child
+                ON child.id = %s AND child.revision_id = parent.revision_id
+            WHERE section.id = %s AND child.start_offset >= parent.start_offset
+              AND child.end_offset <= parent.end_offset
+            """,
+            (fragment_id, section_id),
+        ).fetchone()
         if row is None:
-            return None
-        record = model.model_validate_json(row[0])
-        if record.id != record_id:
-            raise SourceIntegrityError("Stored source identity does not match its key")
-        return record
+            raise SourceIntegrityError("The fragment is outside the parent section")

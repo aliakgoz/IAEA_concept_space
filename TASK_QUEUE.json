@@ -60,7 +60,10 @@
         "infrastructure/postgresql/source_repository.py",
         "core/source_traceability/archive.py",
         "infrastructure/object_storage/s3.py",
-        "infrastructure/postgresql/migrations/0002_original_access.sql"
+        "infrastructure/postgresql/migrations/0002_original_access.sql",
+        "core/knowledge_model/knowledge.py",
+        "infrastructure/postgresql/migrations/0003_knowledge_records.sql",
+        "infrastructure/postgresql/knowledge_repository.py"
       ],
       "test_refs": [
         "tests/test_source_records.py",
@@ -68,7 +71,9 @@
         "tests/test_source_archive.py",
         "tests/test_s3_original_store.py",
         "tests/test_postgresql_original_access.py",
-        "tests/test_source_archive_integration.py"
+        "tests/test_source_archive_integration.py",
+        "tests/test_knowledge_records.py",
+        "tests/test_postgresql_knowledge_repository.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -91,11 +96,31 @@
         {
           "id": "TASK-001-C",
           "title": "Canonical meta-ontology and event history",
-          "status": "ready",
+          "status": "in_progress",
           "dependencies": [
             "TASK-001-A"
           ],
-          "acceptance": "Persist the full meta-ontology with stable IDs, many-to-many evidence, typed propositions and distinct origin and validation. Test reversible change events and retained evidence."
+          "acceptance": "Persist the full meta-ontology with stable IDs, many-to-many evidence, typed propositions and distinct origin and validation. Test reversible change events and retained evidence.",
+          "subtasks": [
+            {
+              "id": "TASK-001-C1",
+              "title": "Source statements, typed atoms and reversible change history",
+              "status": "completed",
+              "dependencies": [
+                "TASK-001-A"
+              ],
+              "acceptance": "Persist and retrieve revision sections, statements, propositions, concepts, atoms and evidence. Verify immutable history and reversible edits."
+            },
+            {
+              "id": "TASK-001-C2",
+              "title": "Remaining canonical entity records",
+              "status": "ready",
+              "dependencies": [
+                "TASK-001-C1"
+              ],
+              "acceptance": "Persist typed relationships, inference and its dependencies, model execution records and spatial representations with stable IDs. Verify round-trip and reference integrity for the remaining meta-ontology."
+            }
+          ]
         },
         {
           "id": "TASK-001-D",

@@ -10,7 +10,7 @@ The initial corpus consists of eligible public IAEA publications. Later sources 
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status** — Stage 0 audit complete. Stage 1 records documents, revisions and exact UTF-8 text fragments in PostgreSQL. Exact originals are stored in a private S3-compatible bucket with revision-level read grants. See [PROJECT_STATE.md](PROJECT_STATE.md) for progress against the full plan.
+**Current status** — Stage 0 audit complete. Stage 1 stores exact originals and revision-specific source anchors. PostgreSQL records sections, statements, propositions, concepts and atoms with source evidence and reversible atom history. See [PROJECT_STATE.md](PROJECT_STATE.md) for progress against the full plan.
 
 ## Start with these files
 
@@ -24,6 +24,7 @@ NROKS is an independent research initiative. It is not an official product or in
 | TRACEABILITY_MATRIX.md | Links from requirements to implementation and test evidence |
 | documentation/BASELINE_AUDIT.md | Baseline coverage, host inventory and compatibility findings |
 | documentation/SOURCE_ARCHIVE.md | Original storage, source access and cross-store restore |
+| documentation/KNOWLEDGE_RECORDS.md | Canonical propositions, evidence and atom versions |
 | IMPLEMENTATION_PLAN.md | Staged implementation and exit gates |
 | TASK_QUEUE.json | Machine-readable persistent implementation backlog |
 | PROJECT_STATE.md | Verified current state |
@@ -61,6 +62,7 @@ For a manual PostgreSQL smoke test, configure connection settings for an empty U
 ```sh
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0001_source_records.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0002_original_access.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0003_knowledge_records.sql
 ```
 
 ```python

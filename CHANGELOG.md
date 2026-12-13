@@ -8,6 +8,8 @@
 - Added a hash-locked Python environment and a runnable source example.
 - Added conditional S3-compatible storage for SHA-256-addressed originals, plus collection checks and durable revision-level read grants.
 - Verified cross-store retry recovery, PostgreSQL and object backup/restore and scoped PostgreSQL and MinIO reader roles.
+- Added source sections and exact statements, typed propositions, concepts and source-backed knowledge atoms.
+- Added append-only atom versions, transactional events, expected-version checks and auditable restoration of earlier evidence and validation state.
 
 ## 0.2.0 — NROKS project identity
 

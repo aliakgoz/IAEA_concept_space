@@ -6,10 +6,12 @@ TASK-000 completed on the audit of architecture 1.1. TASK-001-A added source rec
 
 TASK-001-B adds exact original storage and a PostgreSQL grant for each principal and revision. The registration path validates collection permission, preserves original bytes and commits metadata after the object write. Migration 0002 adds read grants and keeps existing records. [Source archive](documentation/SOURCE_ARCHIVE.md)
 
+TASK-001-C1 adds migration 0003 for sections, statements, propositions, concepts and source-backed atoms. The atom repository stores evidence and concept links with each version. It checks expected versions, accepts identical request retries and writes an outbox event with each committed version. Restoration creates a new version with the earlier evidence, model reference and validation state. [Canonical knowledge records](documentation/KNOWLEDGE_RECORDS.md)
+
 ## Next actions
 
 1. Read the repository instructions and current project records. Run the tests using the setup in README.md.
-2. Start TASK-001-C with canonical sections, propositions, atoms and evidence links. Add a new migration that preserves source IDs. Test many-to-many evidence links, modality, origin and validation status. Add guarded, versioned updates and before/after change evidence for mutable metadata.
+2. Continue TASK-001-C2. Add persistent relationships, inference dependencies, model execution records and spatial representations with stable IDs and referential integrity. Link them to the current atom and concept records. Preserve the existing event history and test typed round trips before closing REQ-KNW-001.
 3. Continue TASK-001-D with Temporal job identity and the persistent ledger. Keep external spend disabled until authorized.
 4. Complete TASK-001-E with authenticated service roles, derived-store rebuild checks and the rest of the Stage 1 gate before enabling acquisition.
 
@@ -20,5 +22,6 @@ TASK-001-B adds exact original storage and a PostgreSQL grant for each principal
 - Checked Git whitespace and preserved all 84 baseline requirement IDs. Added 11 requirements. Verified section coverage, requirement ownership and the dependency graph in `tests/test_project_records.py`.
 - At TASK-001-B, installed the updated hash-locked dependencies in a clean Python 3.12.16 environment. Ran `python -m pytest -q` with PostgreSQL 17.12, MinIO on loopback, native PostgreSQL utilities and the MinIO administration client. Result 31 passed with no skips. Test startup used the MinIO loopback-address fallback described in the source archive guide. Stopped both test servers after verification.
 - Confirmed an upgrade from migration 0001, one object version under concurrent writes, recovery from an unsuccessful database commit, and byte-for-byte restoration into a new bucket linked to the restored revision and grant. Verified PostgreSQL role restrictions and a real MinIO reader without write, list or delete permissions.
+- At TASK-001-C1, ran the full suite with the existing hash-locked Python environment, PostgreSQL 17.12, the loopback MinIO build and both administration clients. Result 41 passed with no skips. Exercised migration of pre-existing source rows, exact links to more than one source revision, competing edits, failed event writes and native PostgreSQL backup and restore of atom versions. Stopped both test servers after verification.
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

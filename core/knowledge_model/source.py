@@ -1,34 +1,22 @@
 """Immutable source records and UTF-8 text anchors."""
 
-import json
 from dataclasses import InitVar, dataclass, field
 from datetime import date
 from enum import StrEnum
 from hashlib import sha256
 from typing import Annotated, Self
-from uuid import UUID, uuid5
+from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import Field, StringConstraints, model_validator
 
-# Permanent namespace for ESKU source identifiers.
-_SOURCE_NAMESPACE = UUID("45848e70-9152-4a5f-8224-f337096aca36")
-_Key = Annotated[str, StringConstraints(min_length=1, max_length=512, pattern=r"^\S(?:.*\S)?$")]
-_Label = Annotated[str, StringConstraints(pattern=r"\S")]
+from core.knowledge_model.records import IdentifiedRecord, Label, Record, RecordKey, record_id
+
 _Sha256 = Annotated[str, StringConstraints(min_length=64, max_length=64, pattern=r"^[a-f0-9]+$")]
 _Offset = Annotated[int, Field(ge=0)]
 
 
-def _source_id(kind: str, *key: str | int) -> UUID:
-    name = json.dumps([kind, *key], separators=(",", ":"), ensure_ascii=True)
-    return uuid5(_SOURCE_NAMESPACE, name)
-
-
 class SourceIntegrityError(ValueError):
     """Source bytes or text do not match the canonical record."""
-
-
-class _Record(BaseModel):
-    model_config = ConfigDict(strict=True, frozen=True, extra="forbid")
 
 
 class Permission(StrEnum):
@@ -37,24 +25,24 @@ class Permission(StrEnum):
     PROHIBITED = "prohibited"
 
 
-class SourceRights(_Record):
+class SourceRights(Record):
     collection: Permission = Permission.UNKNOWN
     ai_processing: Permission = Permission.UNKNOWN
     redistribution: Permission = Permission.UNKNOWN
-    basis: _Label | None = None
+    basis: Label | None = None
 
 
-class SourceDocument(_Record):
+class SourceDocument(IdentifiedRecord):
     """A publisher-qualified key that stays the same across revisions."""
 
-    key: _Key
+    key: RecordKey
 
     @property
     def id(self) -> UUID:
-        return _source_id("document", self.key)
+        return record_id("document", self.key)
 
 
-class OriginalContent(_Record):
+class OriginalContent(Record):
     sha256: _Sha256
     byte_count: _Offset
 
@@ -71,30 +59,30 @@ class OriginalContent(_Record):
             raise SourceIntegrityError("Original bytes do not match the revision fingerprint")
 
 
-class SourceRevision(_Record):
+class SourceRevision(IdentifiedRecord):
     document_id: UUID
-    edition_key: _Key
+    edition_key: RecordKey
     original: OriginalContent
-    title: _Label
-    media_type: _Label
-    source_url: _Label | None = None
-    authors: tuple[_Label, ...] = ()
-    publisher: _Label | None = None
+    title: Label
+    media_type: Label
+    source_url: Label | None = None
+    authors: tuple[Label, ...] = ()
+    publisher: Label | None = None
     publication_date: date | None = None
-    language: _Label | None = None
-    document_series: _Label | None = None
-    jurisdiction: _Label | None = None
-    authority: _Label | None = None
-    regulatory_status: _Label | None = None
-    applicability: _Label | None = None
+    language: Label | None = None
+    document_series: Label | None = None
+    jurisdiction: Label | None = None
+    authority: Label | None = None
+    regulatory_status: Label | None = None
+    applicability: Label | None = None
     rights: SourceRights = Field(default_factory=SourceRights)
 
     @property
     def id(self) -> UUID:
-        return _source_id("revision", str(self.document_id), self.edition_key, self.original.sha256)
+        return record_id("revision", str(self.document_id), self.edition_key, self.original.sha256)
 
 
-class PlainTextFragment(_Record):
+class PlainTextFragment(IdentifiedRecord):
     """A half-open range in the decoded text of one exact revision."""
 
     revision_id: UUID
@@ -110,7 +98,35 @@ class PlainTextFragment(_Record):
 
     @property
     def id(self) -> UUID:
-        return _source_id("utf8-text-fragment-v1", str(self.revision_id), self.start, self.end)
+        return record_id("utf8-text-fragment-v1", str(self.revision_id), self.start, self.end)
+
+
+class SourceSection(IdentifiedRecord):
+    """Section metadata anchored to a fragment of its exact revision."""
+
+    revision_id: UUID
+    key: RecordKey
+    fragment_id: UUID
+    reading_order: _Offset
+    heading: Label | None = None
+    number: Label | None = None
+    parent_id: UUID | None = None
+
+    @property
+    def id(self) -> UUID:
+        return record_id("section", str(self.revision_id), self.key)
+
+
+class SourceStatement(IdentifiedRecord):
+    """An exact original statement located by a registered fragment."""
+
+    revision_id: UUID
+    fragment_id: UUID
+    section_id: UUID | None = None
+
+    @property
+    def id(self) -> UUID:
+        return record_id("statement", str(self.revision_id), str(self.fragment_id))
 
 
 @dataclass(frozen=True, slots=True)
