@@ -10,7 +10,7 @@ The initial corpus consists of eligible public IAEA publications. Later sources 
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status** — Stage 0 audit complete. Stage 1 can record documents, revisions and exact UTF-8 text fragments in PostgreSQL. See [PROJECT_STATE.md](PROJECT_STATE.md) for progress against the full plan.
+**Current status** — Stage 0 audit complete. Stage 1 records documents, revisions and exact UTF-8 text fragments in PostgreSQL. Exact originals are stored in a private S3-compatible bucket with revision-level read grants. See [PROJECT_STATE.md](PROJECT_STATE.md) for progress against the full plan.
 
 ## Start with these files
 
@@ -23,6 +23,7 @@ NROKS is an independent research initiative. It is not an official product or in
 | REQUIREMENTS.md | Requirement register with permanent IDs and acceptance criteria |
 | TRACEABILITY_MATRIX.md | Links from requirements to implementation and test evidence |
 | documentation/BASELINE_AUDIT.md | Baseline coverage, host inventory and compatibility findings |
+| documentation/SOURCE_ARCHIVE.md | Original storage, source access and cross-store restore |
 | IMPLEMENTATION_PLAN.md | Staged implementation and exit gates |
 | TASK_QUEUE.json | Machine-readable persistent implementation backlog |
 | PROJECT_STATE.md | Verified current state |
@@ -49,16 +50,17 @@ python -m pip install --require-hashes -r requirements.lock
 python -m pytest -q
 ```
 
-To run the integration tests, use a disposable local PostgreSQL server with a role that can create test databases. Include matching PostgreSQL `pg_dump` and `psql` clients in `PATH` for the restore test. The tests create uniquely named databases and remove them after each case.
+To run the PostgreSQL integration tests, use a disposable local server with an administrative role that can create test databases and temporary roles. Include matching PostgreSQL `pg_dump` and `psql` clients in `PATH` for restore tests. The tests create uniquely named databases and remove them after each case.
 
 ```sh
 ESKU_TEST_POSTGRES_DSN='host=127.0.0.1 dbname=postgres port=5432' python -m pytest -q
 ```
 
-For a manual smoke test, configure PostgreSQL connection settings for an empty UTF-8 development database. Apply the migration once.
+For a manual PostgreSQL smoke test, configure connection settings for an empty UTF-8 development database. Apply migrations in order.
 
 ```sh
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0001_source_records.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0002_original_access.sql
 ```
 
 ```python
@@ -86,7 +88,7 @@ with psycopg.connect(autocommit=True) as connection:
     print(source.resolve(stored))
 ```
 
-Offsets count Unicode code points from zero. The end offset is exclusive. The original owner keeps the bytes until the object-store adapter is available. The repository records the bytes' fingerprint and derived object key. Use self-authored or otherwise permitted UTF-8 plain text for this smoke test. Source retrieval permissions and rights enforcement are part of the next foundation tasks.
+Offsets count Unicode code points from zero. The end offset is exclusive. Use self-authored or otherwise permitted UTF-8 plain text for this smoke test. Use `SourceArchive` to register the exact original and check read grants. The archive guide gives the full integration test setup. [Original source storage and access](documentation/SOURCE_ARCHIVE.md)
 
 ## Repository and development status
 

@@ -5,23 +5,23 @@ This matrix records implementation, acceptance evidence and open limits. The [ba
 | Requirement | Baseline § | Task | Code | Test ID / result | Evidence | Status / limitations |
 |---|---|---|---|---|---|---|
 | REQ-ARCH-001 | 1–3, 23–25 | TASK-000 | documentation/BASELINE_AUDIT.md | test_source_documents_are_covered_by_the_baseline_audit | Full baseline mapping and scope review | Verified. audit acceptance |
-| REQ-ARCH-002 | 17–19 | TASK-009 | requirements.in; requirements.lock | Clean lock install and source/DB tests | Pinned Python dependencies; PostgreSQL 17.12 tested; audit records license and host evidence | Partial. later stack compatibility and distribution review pending |
-| REQ-ARCH-003 | 19, 21 | TASK-001 | core/knowledge_model/source.py; infrastructure/postgresql/source_repository.py | tests/test_source_records.py; tests/test_postgresql_source_repository.py | Core imports only model validation and the Python standard library; storage adapter verified | Partial. integrated local deployment pending |
+| REQ-ARCH-002 | 17–19 | TASK-009 | requirements.in, requirements.lock | Clean lock install and 31 local tests | PostgreSQL 17.12, Boto3 1.44.23 and MinIO compatibility recorded | Partial. Later stack and production distribution review pending |
+| REQ-ARCH-003 | 19, 21 | TASK-001 | core/source_traceability/archive.py, PostgreSQL and S3 adapters | tests/test_source_archive_integration.py | Provider-independent source archive verified with separate real adapters | Partial. Integrated local deployment pending |
 | REQ-KNW-001 | 5, 7.1 | TASK-001 | core/knowledge_model/source.py; migration 0001 | test_postgresql_round_trip_and_historical_anchor | Stable document, revision and fragment IDs and persistence | Partial. remaining meta-ontology entities pending |
 | REQ-KNW-002 | 5.2–5.3 | TASK-001 | core/knowledge_model/source.py; migration 0001 | test_fragment_round_trip_keeps_exact_unicode_range; test_postgresql_round_trip_and_historical_anchor | Exact UTF-8 fragment with stable revision reference | Partial. atom and concept links pending |
 | REQ-KNW-003 | 5.3 | TASK-001 | — | Not run | — | Pending; not implemented |
 | REQ-KNW-004 | 5.1, 7.3 | TASK-004 | — | Not run | — | Pending; not implemented |
-| REQ-DB-001 | 10 | TASK-001 | migration 0001; infrastructure/postgresql/source_repository.py | test_postgresql_round_trip_and_historical_anchor | PostgreSQL canonical document, revision and text records; original fingerprint and object key | Partial. object-store read/write and integrity tests pending |
+| REQ-DB-001 | 10 | TASK-001 | core/source_traceability/archive.py, infrastructure/object_storage/s3.py, migrations 0001 and 0002 | test_s3_concurrent_put_preserves_one_original_version, test_archive_restores_exact_bytes_revision_anchor_and_grant | Canonical PostgreSQL records and SHA-256-addressed originals round-trip with conditional writes | Verified. Initial source storage acceptance |
 | REQ-DB-002 | 10 | TASK-001 | — | Not run | — | Pending; not implemented |
-| REQ-DB-003 | 10 | TASK-001 | migration 0001; infrastructure/postgresql/source_repository.py | test_postgresql_retries_are_idempotent_across_connections; test_postgresql_rolls_back_the_source_when_the_event_write_fails | One revision event committed with canonical records on PostgreSQL 17.12 | Partial. delivery and replay tests pending |
-| REQ-DB-004 | 10, 18 | TASK-001 | infrastructure/postgresql/migrations/0001_source_records.sql | test_postgresql_dump_and_restore_keep_provenance | Empty-to-initial migration and native PostgreSQL backup/restore with historical links | Partial. restore of original objects and broader knowledge rollback pending |
-| REQ-SEC-001 | App A | TASK-001 | — | Not run | — | Pending; not implemented |
+| REQ-DB-003 | 10 | TASK-001 | PostgreSQL migration 0001, core/source_traceability/archive.py | test_postgresql_rolls_back_the_source_when_the_event_write_fails, test_archive_can_retry_after_database_failure | Revision and event commit together. A later retry reuses the exact stored original | Partial. Event delivery and replay pending |
+| REQ-DB-004 | 10, 18 | TASK-001 | PostgreSQL migrations 0001 and 0002, infrastructure/object_storage/s3.py | test_original_access_migration_preserves_existing_records, test_archive_restores_exact_bytes_revision_anchor_and_grant | Verified migration upgrade and restore of exact bytes, source records, grants and historical anchors | Partial. Broader knowledge rollback and operational recovery pending |
+| REQ-SEC-001 | App A | TASK-001 | core/source_traceability/archive.py, PostgreSQL migration 0002 | test_denied_read_does_not_contact_object_storage, test_least_privilege_reader_checks_grants_and_rights | Authorization denies unresolved grants and unknown collection rights | Partial. Service authentication and complete secret scanning pending |
 | REQ-SEC-002 | App A | TASK-001 | — | Not run | — | Pending; not implemented |
-| REQ-SEC-003 | App A | TASK-008 | — | Not run | — | Pending; not implemented |
+| REQ-SEC-003 | App A | TASK-008 | core/source_traceability/archive.py, PostgreSQL migration 0002 | test_least_privilege_reader_checks_grants_and_rights, test_archive_restores_exact_bytes_revision_anchor_and_grant | Revision grants remain separate for two revisions with the same original digest | Partial. Permissions for derived records, search and model requests pending |
 | REQ-SEC-004 | App A | TASK-008 | — | Not run | — | Pending; not implemented |
 | REQ-DOC-001 | 4.1 | TASK-002 | — | Not run | — | Pending; not implemented |
 | REQ-DOC-002 | 4.1 | TASK-002 | — | Not run | — | Pending; not implemented |
-| REQ-DOC-003 | 4.2 | TASK-002 | core/knowledge_model/source.py; migration 0001 | test_stable_identity_keeps_content_and_edition_distinct; test_postgresql_retries_are_idempotent_across_connections | Source metadata, separate rights states, content hashes and idempotent writes | Partial. import and authorized collection pending |
+| REQ-DOC-003 | 4.2 | TASK-002 | core/knowledge_model/source.py, core/source_traceability/archive.py, PostgreSQL migration 0001 | test_stable_identity_keeps_content_and_edition_distinct, test_collection_rights_are_checked_before_any_write | Stable revision metadata, SHA-256 duplicate identification and collection permission gate | Partial. Source monitoring and end-to-end ingestion coverage pending |
 | REQ-DOC-004 | 4.3 | TASK-002 | — | Not run | — | Pending; not implemented |
 | REQ-DOC-005 | 4.3 | TASK-002 | core/knowledge_model/source.py | test_fragment_round_trip_keeps_exact_unicode_range; test_rejects_changed_bytes_and_forged_anchor | Code-point offsets and exact revision text survive record serialization | Partial. page, paragraph, layout, section anchors and other formats pending |
 | REQ-DOC-006 | 4.4 | TASK-002 | — | Not run | — | Pending; not implemented |
@@ -81,13 +81,13 @@ This matrix records implementation, acceptance evidence and open limits. The [ba
 | REQ-OPS-003 | 16 | TASK-008 | — | Not run | — | Pending; not implemented |
 | REQ-PER-001 | 18–20 | TASK-009 | — | Not run | — | Pending; not implemented |
 | REQ-PER-002 | 9.3, 12.3, 18 | TASK-009 | — | Not run | — | Pending; not implemented |
-| REQ-TST-001 | 20, 21 | TASK-001 | requirements.lock; tests/ | Python 3.12, Pytest and PostgreSQL 17.12 run | Unit, project records, integration and DB restore tests | Partial. CI and workflow, security and browser end-to-end suites pending |
+| REQ-TST-001 | 20, 21 | TASK-001 | requirements.lock, tests/ | 31 local tests passed | Unit, PostgreSQL, MinIO, access and cross-store restore tests passed | Partial. CI, workflow and browser end-to-end suites pending |
 | REQ-TST-002 | 20 | TASK-009 | — | Not run | — | Pending; not implemented |
 | REQ-TST-003 | 20 | TASK-009 | — | Not run | — | Pending; not implemented |
 | REQ-ARCH-004 | 21, App B | TASK-000 | documentation/BASELINE_AUDIT.md; SESSION_HANDOVER.md | test_requirements_matrix_and_stage_queue_agree | Requirements, traceability and task dependencies checked | Verified. current checkpoint audit |
 | REQ-ARCH-005 | App B | TASK-000 | documentation/BASELINE_AUDIT.md; DECISIONS.md | Clean baseline inventory and Git diff review | Baseline design and project scope retained; changes isolated on a branch | Verified. current checkpoint review |
 | REQ-ARCH-006 | 21, 25 | TASK-009 | — | Not run | — | Pending; not implemented |
-| REQ-ARCH-007 | PROJECT_SCOPE.md; 1, 23 | TASK-002 | — | Not run | — | Pending; not implemented |
+| REQ-ARCH-007 | PROJECT_SCOPE.md; 1, 23 | TASK-002 | PROJECT_SCOPE.md, core/source_traceability/archive.py | test_collection_rights_are_checked_before_any_write, test_postgresql_round_trip_and_historical_anchor | Collection checks are domain independent. Source issuer and applicability survive persistence | Partial. Configurable source priority and actual eligible corpus pending |
 | REQ-ARCH-008 | 17–21; MASTER_PROMPT.md §25 | TASK-000 | documentation/BASELINE_AUDIT.md | Host and repository inventory | Baseline SHA, host constraints and compatibility risks recorded | Verified |
 | REQ-DB-005 | 10 | TASK-001 | — | Not run | — | Pending |
 | REQ-DOC-008 | 4.3 | TASK-002 | — | Not run | — | Pending |
@@ -95,7 +95,7 @@ This matrix records implementation, acceptance evidence and open limits. The [ba
 | REQ-ONT-006 | 17 | TASK-004 | — | Not run | — | Pending |
 | REQ-SRH-005 | 13 | TASK-005 | — | Not run | — | Pending |
 | REQ-SEC-005 | App A; MASTER_PROMPT.md §18 | TASK-003 | — | Not run | — | Pending |
-| REQ-SEC-006 | App A | TASK-001 | — | Not run | — | Pending |
+| REQ-SEC-006 | App A | TASK-001 | PostgreSQL migration 0002, documentation/SOURCE_ARCHIVE.md | test_least_privilege_reader_checks_grants_and_rights, test_minio_reader_role_cannot_write_list_or_delete | Restricted PostgreSQL lookup and MinIO GetObject-only role verified | Partial. Other service roles remain under TASK-001-E |
 | REQ-WFL-007 | 9.5; MASTER_PROMPT.md §12 | TASK-001 | — | Not run | — | Pending |
 | REQ-PER-003 | 18 | TASK-009 | — | Not run | — | Pending |
 | REQ-VAL-005 | 15, 23; PROJECT_SCOPE.md | TASK-004 | — | Not run | — | Pending |

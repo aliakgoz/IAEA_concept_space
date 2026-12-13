@@ -57,11 +57,18 @@
       "implementation_refs": [
         "core/knowledge_model/source.py",
         "infrastructure/postgresql/migrations/0001_source_records.sql",
-        "infrastructure/postgresql/source_repository.py"
+        "infrastructure/postgresql/source_repository.py",
+        "core/source_traceability/archive.py",
+        "infrastructure/object_storage/s3.py",
+        "infrastructure/postgresql/migrations/0002_original_access.sql"
       ],
       "test_refs": [
         "tests/test_source_records.py",
-        "tests/test_postgresql_source_repository.py"
+        "tests/test_postgresql_source_repository.py",
+        "tests/test_source_archive.py",
+        "tests/test_s3_original_store.py",
+        "tests/test_postgresql_original_access.py",
+        "tests/test_source_archive_integration.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -75,7 +82,7 @@
         {
           "id": "TASK-001-B",
           "title": "Original object storage and source access",
-          "status": "ready",
+          "status": "completed",
           "dependencies": [
             "TASK-001-A"
           ],
@@ -84,7 +91,7 @@
         {
           "id": "TASK-001-C",
           "title": "Canonical meta-ontology and event history",
-          "status": "pending",
+          "status": "ready",
           "dependencies": [
             "TASK-001-A"
           ],

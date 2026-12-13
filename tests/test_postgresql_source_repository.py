@@ -1,72 +1,13 @@
-import os
-import shutil
-import subprocess
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 from threading import Barrier
 from uuid import uuid4
 
 import psycopg
 import pytest
-from psycopg import errors, sql
-from psycopg.conninfo import conninfo_to_dict, make_conninfo
+from psycopg import errors
 
 from core.knowledge_model.source import PlainTextSource, SourceIntegrityError
 from infrastructure.postgresql.source_repository import SourceRepository
-
-_MIGRATION = (
-    Path(__file__).resolve().parents[1]
-    / "infrastructure/postgresql/migrations/0001_source_records.sql"
-)
-
-
-def _client_env(dsn):
-    settings = conninfo_to_dict(dsn)
-    variables = {
-        "dbname": "PGDATABASE",
-        "host": "PGHOST",
-        "hostaddr": "PGHOSTADDR",
-        "port": "PGPORT",
-        "user": "PGUSER",
-        "password": "PGPASSWORD",
-        "connect_timeout": "PGCONNECT_TIMEOUT",
-        "sslmode": "PGSSLMODE",
-        "service": "PGSERVICE",
-    }
-    return {**os.environ, **{variables[key]: value for key, value in settings.items() if key in variables}}
-
-
-@pytest.fixture
-def create_database():
-    dsn = os.environ.get("ESKU_TEST_POSTGRES_DSN")
-    if not dsn:
-        pytest.skip("Set ESKU_TEST_POSTGRES_DSN to a disposable PostgreSQL server")
-    with psycopg.connect(dsn, autocommit=True) as admin:
-        databases = []
-
-        def create():
-            database = f"esku_test_{uuid4().hex}"
-            name = sql.Identifier(database)
-            admin.execute(
-                sql.SQL("CREATE DATABASE {} TEMPLATE template0 ENCODING 'UTF8'").format(name)
-            )
-            databases.append(name)
-            return make_conninfo(dsn, dbname=database)
-
-        try:
-            yield create
-        finally:
-            for name in databases:
-                admin.execute(sql.SQL("DROP DATABASE {}").format(name))
-
-
-@pytest.fixture
-def source_database(create_database):
-    dsn = create_database()
-    with psycopg.connect(dsn, autocommit=True) as connection:
-        connection.execute(_MIGRATION.read_text(encoding="utf-8"))
-    return dsn
-
 
 def test_postgresql_round_trip_and_historical_anchor(source_database, document, source, original, make_source):
     anchor = source.capture(0, 8)
@@ -150,13 +91,8 @@ def test_postgresql_rolls_back_the_source_when_the_event_write_fails(source_data
 
 
 def test_postgresql_dump_and_restore_keep_provenance(
-    source_database, create_database, document, source, original, make_source
+    source_database, restore_database, document, source, original, make_source
 ):
-    pg_dump = shutil.which("pg_dump")
-    psql = shutil.which("psql")
-    if not pg_dump or not psql:
-        pytest.skip("Install pg_dump and psql to test backup and restore")
-
     anchor = source.capture(0, 8)
     updated = make_source(original + b"Correction")
     with psycopg.connect(source_database, autocommit=True) as connection:
@@ -164,22 +100,7 @@ def test_postgresql_dump_and_restore_keep_provenance(
         repository.register_text_source(document, source, (anchor,))
         repository.register_text_source(document, updated)
 
-    restored_dsn = create_database()
-    dump = subprocess.run(
-        [pg_dump, "--no-password", "--no-owner", "--no-acl"],
-        env=_client_env(source_database),
-        capture_output=True,
-        check=True,
-        timeout=30,
-    )
-    subprocess.run(
-        [psql, "--no-password", "--no-psqlrc", "--set=ON_ERROR_STOP=1", "--single-transaction", "--file=-"],
-        env=_client_env(restored_dsn),
-        input=dump.stdout,
-        capture_output=True,
-        check=True,
-        timeout=30,
-    )
+    restored_dsn = restore_database(source_database)
     with psycopg.connect(restored_dsn, autocommit=True) as connection:
         repository = SourceRepository(connection)
         assert repository.get_document(document.id) == document

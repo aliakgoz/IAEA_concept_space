@@ -6,6 +6,8 @@
 - Added deterministic document, revision and UTF-8 fragment identities. Retained separate collection, AI-processing and redistribution rights metadata.
 - Added PostgreSQL source storage and an atomic revision registration event, with tests for concurrent retries, historical anchors, rollback and native backup/restore.
 - Added a hash-locked Python environment and a runnable source example.
+- Added conditional S3-compatible storage for SHA-256-addressed originals, plus collection checks and durable revision-level read grants.
+- Verified cross-store retry recovery, PostgreSQL and object backup/restore and scoped PostgreSQL and MinIO reader roles.
 
 ## 0.2.0 — NROKS project identity
 

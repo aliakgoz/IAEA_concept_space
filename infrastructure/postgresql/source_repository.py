@@ -8,6 +8,7 @@ from psycopg import Connection, sql
 from psycopg.types.json import Jsonb
 
 from core.knowledge_model.source import (
+    OriginalContent,
     PlainTextFragment,
     PlainTextSource,
     SourceDocument,
@@ -19,7 +20,7 @@ _SourceRecord = TypeVar("_SourceRecord", SourceDocument, SourceRevision, PlainTe
 
 
 class SourceRepository:
-    """Store revision metadata and evidence. Original bytes stay with the caller."""
+    """Store canonical source records and local original-read grants."""
 
     def __init__(self, connection: Connection) -> None:
         self._connection = connection
@@ -60,6 +61,30 @@ class SourceRepository:
 
     def get_fragment(self, fragment_id: UUID) -> PlainTextFragment | None:
         return self._read("plain_text_fragment", PlainTextFragment, fragment_id)
+
+    def grant_original_read(self, *, revision_id: UUID, principal_id: UUID) -> None:
+        self._connection.execute(
+            """
+            INSERT INTO esku.original_read_grant (revision_id, principal_id)
+            VALUES (%s, %s) ON CONFLICT DO NOTHING
+            """,
+            (revision_id, principal_id),
+        )
+
+    def revoke_original_read(self, *, revision_id: UUID, principal_id: UUID) -> None:
+        self._connection.execute(
+            "DELETE FROM esku.original_read_grant WHERE revision_id = %s AND principal_id = %s",
+            (revision_id, principal_id),
+        )
+
+    def authorized_original(self, revision_id: UUID, principal_id: UUID) -> OriginalContent | None:
+        row = self._connection.execute(
+            "SELECT esku.authorized_original(%s, %s)::text",
+            (revision_id, principal_id),
+        ).fetchone()
+        if row is None or row[0] is None:
+            return None
+        return OriginalContent.model_validate_json(row[0])
 
     def _store(self, table: str, record: _SourceRecord) -> bool:
         query = sql.SQL(

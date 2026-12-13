@@ -15,6 +15,7 @@
 | KI-011 | Baseline coverage and independent review | TASK-000 completed the first clause mapping. Automated checks verify section and requirement references. Independent technical review remains open. |
 | KI-012 | No remote GitHub repository provisioned | Resolved; public repository and main branch exist at aliakgoz/IAEA_concept_space. |
 | KI-013 | Source rights and regulatory differences between organizations | Open; verify collection, processing and redistribution rights; record issuer, jurisdiction, revision and applicability before use. |
-| KI-014 | Original object storage and restricted source access | TASK-001-B owns exact-byte object storage, authorization and tested restore of an original linked to a PostgreSQL revision. Current tests use self-authored UTF-8 examples. |
+| KI-014 | Original object storage and restricted source access | Initial source reads and cross-store restores verified in TASK-001-B. Production authentication and access controls for derived records remain with TASK-001-E and TASK-008. |
+| KI-015 | Object-store maintenance and retention | The MinIO community release is an isolated compatibility target. Verify a maintained distribution and the applicable license before deployment. Design reference-aware retention for shared and unreferenced objects under REQ-SEC-004. |
 
 Record new risks, owners, mitigation and verification evidence here. Do not close issues without evidence.

@@ -11,13 +11,13 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-KNW-002 | 5.2–5.3 | 1 | Preserve original fragments and many-to-many fragment/atom/concept links. | Round-trip test with multiple sources and atoms. | Partial |
 | REQ-KNW-003 | 5.3 | 1 | Preserve proposition context, modality, negation, conditions, exceptions, units and quantities. | Structured extraction and persistence regression cases. | Pending |
 | REQ-KNW-004 | 5.1, 7.3 | 4 | Support multiple parents and arbitrary abstraction depth. | Graph tests with multi-parent and deep structures. | Pending |
-| REQ-DB-001 | 10 | 1 | Use PostgreSQL canonical records and immutable original object storage. | Canonical and object-store round-trip checks. | Partial |
+| REQ-DB-001 | 10 | 1 | Use PostgreSQL canonical records and immutable original object storage. | Canonical and object-store round-trip checks. | Verified |
 | REQ-DB-002 | 10 | 1 | Use Neo4j and Qdrant as rebuildable representations; Redis as cache only. | Rebuild derived stores from canonical records and compare. | Pending |
 | REQ-DB-003 | 10 | 1 | Implement durable event history, outbox synchronization and stable cross-store IDs. | Replay and failure-injection consistency tests. | Partial |
 | REQ-DB-004 | 10, 18 | 1 | Implement migrations, backups, restoration and reversible changes. | Restore and migration tests; original source integrity retained. | Partial |
-| REQ-SEC-001 | App A | 1 | Keep secrets out of source and provide authentication and authorization. | Secret scanning and access control tests. | Pending |
+| REQ-SEC-001 | App A | 1 | Keep secrets out of source and provide authentication and authorization. | Secret scanning and access control tests. | Partial |
 | REQ-SEC-002 | App A | 1 | Treat document data as untrusted and protect parsing and model instructions. | Malicious document and prompt-injection regression tests. | Pending |
-| REQ-SEC-003 | App A | 8 | Enforce access restrictions on sources, derived knowledge, graph, vectors, caches and model requests. | Cross-user leakage and restricted-provider tests. | Pending |
+| REQ-SEC-003 | App A | 8 | Enforce access restrictions on sources, derived knowledge, graph, vectors, caches and model requests. | Cross-user leakage and restricted-provider tests. | Partial |
 | REQ-SEC-004 | App A | 8 | Provide audit, local-only routes, retention, deletion and rights controls. | Audit and deletion tests; licensing review. | Pending |
 | REQ-DOC-001 | 4.1 | 2 | Support PDF, DOCX, HTML, XML, text and extensible input adapters. | Representative files from every supported format import. | Pending |
 | REQ-DOC-002 | 4.1 | 2 | Provide upload, batch import, directory and authorized external monitoring. | Integration tests for each acquisition route. | Pending |
@@ -87,7 +87,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ARCH-004 | 21, App B | 0 | Maintain persistent project memory, requirement traceability and scope preservation. | Repository audit and handover files consistent. | Verified |
 | REQ-ARCH-005 | App B | 0 | Protect existing implementation and require approval for destructive/material changes. | Inventory and documented change controls. | Verified |
 | REQ-ARCH-006 | 21, 25 | 9 | Verify every applicable requirement before production readiness claim. | Traceability audit and explicit approved open items. | Pending |
-| REQ-ARCH-007 | PROJECT_SCOPE.md; 1, 23 | 2 | Apply the NROKS nuclear and radiation scope, IAEA-first source priorities, source rights, issuer/jurisdiction/applicability metadata and independent-project identity without restricting the ESKU core. | Test configurable source priority and rights gating, preservation of issuer and applicability metadata, and verify the independent-project notice. | Pending |
+| REQ-ARCH-007 | PROJECT_SCOPE.md; 1, 23 | 2 | Apply the NROKS nuclear and radiation scope, IAEA-first source priorities, source rights, issuer/jurisdiction/applicability metadata and independent-project identity without restricting the ESKU core. | Test configurable source priority and rights gating, preservation of issuer and applicability metadata, and verify the independent-project notice. | Partial |
 | REQ-ARCH-008 | 17–21; MASTER_PROMPT.md §25 | 0 | Inventory the starting repository, available development hardware and runtime, and risks to implementation. | Baseline commit, tracked capabilities, host observations and compatibility risks recorded and reviewed. | Verified |
 | REQ-DB-005 | 10 | 1 | Keep evidence, before and after states, reason, model and validation data for knowledge changes where applicable. | Replay and reversal tests retain the change history and all applicable metadata. | Pending |
 | REQ-DOC-008 | 4.3 | 2 | Record the parser and version, OCR use and extraction quality with parsed output. | A fixture retains parser metadata and quality information from parsing through retrieval. | Pending |
@@ -95,7 +95,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ONT-006 | 17 | 4 | Provide RDF, OWL and SKOS interchange and W3C PROV-O provenance with stable source and knowledge references. | Export fixtures validate against the selected representations and retain IDs, evidence links and provenance. | Pending |
 | REQ-SRH-005 | 13 | 5 | Combine retrieval rankings and filter results by scope, revision, source, language and validation. | Ranking and search API/UI tests verify every filter and combined results. | Pending |
 | REQ-SEC-005 | App A; MASTER_PROMPT.md §18 | 3 | Keep imported text as data and stop it from authorizing tool or external actions. | Tests verify document text cannot grant permissions or trigger tool calls or external dispatch. | Pending |
-| REQ-SEC-006 | App A | 1 | Default database and service roles to least privilege. | Permission tests verify that each role has only the access needed for its operations. | Pending |
+| REQ-SEC-006 | App A | 1 | Default database and service roles to least privilege. | Permission tests verify that each role has only the access needed for its operations. | Partial |
 | REQ-WFL-007 | 9.5; MASTER_PROMPT.md §12 | 1 | Persist job identity, context, input/output references, dependencies, resource estimates, priority, completion criteria, status and retry policy. | A restart test recovers the job and its metadata. | Pending |
 | REQ-PER-003 | 18 | 9 | Allocate compute to available hardware and provide a CPU fallback where suitable. | Measured model/worker runs verify hardware allocation and supported CPU fallback. | Pending |
 | REQ-VAL-005 | 15, 23; PROJECT_SCOPE.md | 4 | Preserve source authority and applicability when assessing similarities across jurisdictions. | Cross-source cases preserve distinct obligations and do not infer regulatory equivalence from similarity. | Pending |
