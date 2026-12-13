@@ -1,6 +1,6 @@
 # Implementation plan
 
-All stages retain the complete ESKU architecture and the NROKS application scope in PROJECT_SCOPE.md. Use eligible IAEA publications first, then expand progressively to other nuclear and radiation sources. Source expansion is not a replacement for the functional development stages. Task IDs and dependencies are in TASK_QUEUE.json. A stage is complete only when its requirements have implementation and verification evidence. The supplied requirements are an initial register; audit completeness before implementation.
+All stages retain the complete ESKU architecture and the NROKS application scope in PROJECT_SCOPE.md. Use eligible IAEA publications first, then expand progressively to other nuclear and radiation sources. Task IDs and dependencies are in TASK_QUEUE.json. A stage is complete only when its requirements have implementation and verification evidence. See [BASELINE_AUDIT.md](documentation/BASELINE_AUDIT.md) for the initial mapping and environment review.
 
 | Stage | Deliverable | Exit gate |
 |---|---|---|
@@ -17,4 +17,4 @@ All stages retain the complete ESKU architecture and the NROKS application scope
 
 ## Working method
 
-Implement vertical slices with real data and tests. Keep the application executable. Basic validation, budget management, provenance, auth and test infrastructure start in stage 1, not at the end. Pin dependencies only after compatibility checks. Use local Docker Compose first; distribute workers and add Kubernetes only if justified. A failed or blocked requirement stays in the queue. Do not claim that the initial documentation package implements the system.
+Implement vertical slices with permitted data and tests. Keep the application executable. Start basic validation, budget management, provenance, auth and test infrastructure in stage 1. Review each dependency's version, compatibility and license before pinning. Verify the full adopted stack at the production gate. Use local Docker Compose first for the integrated stack. Distribute workers and add Kubernetes when justified. Keep failed and blocked requirements in the queue.

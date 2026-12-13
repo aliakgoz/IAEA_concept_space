@@ -10,7 +10,7 @@ The initial corpus consists of eligible public IAEA publications. Later sources 
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status:** Architecture and implementation instructions only. This repository scaffold is not an operational application.
+**Current status** — Stage 0 audit complete. Stage 1 can record documents, revisions and exact UTF-8 text fragments in PostgreSQL. See [PROJECT_STATE.md](PROJECT_STATE.md) for progress against the full plan.
 
 ## Start with these files
 
@@ -20,8 +20,9 @@ NROKS is an independent research initiative. It is not an official product or in
 | AGENTS.md | Mandatory coding-agent session instructions |
 | MASTER_PROMPT.md | Complete implementation instructions |
 | ARCHITECTURE.md | 25-section reference design and appendices |
-| REQUIREMENTS.md | Initial requirement register with permanent IDs and acceptance criteria |
+| REQUIREMENTS.md | Requirement register with permanent IDs and acceptance criteria |
 | TRACEABILITY_MATRIX.md | Links from requirements to implementation and test evidence |
+| documentation/BASELINE_AUDIT.md | Baseline coverage, host inventory and compatibility findings |
 | IMPLEMENTATION_PLAN.md | Staged implementation and exit gates |
 | TASK_QUEUE.json | Machine-readable persistent implementation backlog |
 | PROJECT_STATE.md | Verified current state |
@@ -35,7 +36,57 @@ NROKS is an independent research initiative. It is not an official product or in
 
 ## Start development
 
-Open the folder in an AI coding environment. Give it MASTER_PROMPT.md and ask it to follow AGENTS.md. The first task is TASK-000. For subsequent sessions use CONTINUE_PROMPT.md. Preserve the architecture baseline; divide work, not scope. No external spending is authorized by the example budgets.
+Read [AGENTS.md](AGENTS.md) and [SESSION_HANDOVER.md](SESSION_HANDOVER.md) for the current task. The development budget for paid external calls is zero.
+
+## Verify the source records
+
+Use Python 3.12 and the locked dependencies. Run these commands from the repository root.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install --require-hashes -r requirements.lock
+python -m pytest -q
+```
+
+To run the integration tests, use a disposable local PostgreSQL server with a role that can create test databases. Include matching PostgreSQL `pg_dump` and `psql` clients in `PATH` for the restore test. The tests create uniquely named databases and remove them after each case.
+
+```sh
+ESKU_TEST_POSTGRES_DSN='host=127.0.0.1 dbname=postgres port=5432' python -m pytest -q
+```
+
+For a manual smoke test, configure PostgreSQL connection settings for an empty UTF-8 development database. Apply the migration once.
+
+```sh
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0001_source_records.sql
+```
+
+```python
+import psycopg
+
+from core.knowledge_model.source import OriginalContent, PlainTextSource, SourceDocument, SourceRevision
+from infrastructure.postgresql.source_repository import SourceRepository
+
+original = b"An example source."
+document = SourceDocument(key="example.test:example-source")
+revision = SourceRevision(
+    document_id=document.id,
+    edition_key="first",
+    original=OriginalContent.from_bytes(original),
+    title="Example source",
+    media_type="text/plain",
+)
+source = PlainTextSource(revision, original)
+fragment = source.capture(0, len("An example source."))
+with psycopg.connect(autocommit=True) as connection:
+    repository = SourceRepository(connection)
+    repository.register_text_source(document, source, (fragment,))
+    stored = repository.get_fragment(fragment.id)
+    assert stored is not None
+    print(source.resolve(stored))
+```
+
+Offsets count Unicode code points from zero. The end offset is exclusive. The original owner keeps the bytes until the object-store adapter is available. The repository records the bytes' fingerprint and derived object key. Use self-authored or otherwise permitted UTF-8 plain text for this smoke test. Source retrieval permissions and rights enforcement are part of the next foundation tasks.
 
 ## Repository and development status
 

@@ -29,7 +29,7 @@ Public access to a publication does not necessarily permit bulk collection, repr
 
 ## Project status and independence
 
-NROKS is an independent research initiative. It does not represent an official product, endorsement or interpretation of IAEA, OECD-NEA, EU, NRC or any other source organization. The current repository contains design and development instructions, not a validated operational system.
+NROKS is an independent research initiative. It does not represent an official product, endorsement or interpretation of IAEA, OECD-NEA, EU, NRC or any other source organization. [PROJECT_STATE.md](PROJECT_STATE.md) records implementation and validation progress.
 
 ## Architecture baseline
 

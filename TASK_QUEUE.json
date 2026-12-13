@@ -1,22 +1,28 @@
 {
   "schema_version": 1,
-  "notes": "Initial stage-level backlog. Split into atomic tasks after audit. Dependencies are provisional stage gates; permit parallel work after explicit dependency review. No tasks completed.",
+  "notes": "Stage backlog with source foundation subtasks. Stage gates and acceptance evidence are in IMPLEMENTATION_PLAN.md and TRACEABILITY_MATRIX.md.",
   "tasks": [
     {
       "id": "TASK-000",
       "title": "Audit baseline and environment",
       "priority": 100,
-      "status": "ready",
+      "status": "completed",
       "dependencies": [],
       "requirement_ids": [
         "REQ-ARCH-001",
-        "REQ-ARCH-002",
+        "REQ-ARCH-008",
         "REQ-ARCH-004",
         "REQ-ARCH-005"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
-      "implementation_refs": [],
-      "test_refs": [],
+      "implementation_refs": [
+        "documentation/BASELINE_AUDIT.md",
+        "REQUIREMENTS.md",
+        "TRACEABILITY_MATRIX.md"
+      ],
+      "test_refs": [
+        "tests/test_project_records.py"
+      ],
       "blockers": [],
       "subtasks": []
     },
@@ -24,7 +30,7 @@
       "id": "TASK-001",
       "title": "Knowledge foundation",
       "priority": 95,
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
         "TASK-000"
       ],
@@ -42,13 +48,69 @@
         "REQ-TKN-001",
         "REQ-WFL-001",
         "REQ-VAL-001",
-        "REQ-TST-001"
+        "REQ-TST-001",
+        "REQ-DB-005",
+        "REQ-SEC-006",
+        "REQ-WFL-007"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
-      "implementation_refs": [],
-      "test_refs": [],
+      "implementation_refs": [
+        "core/knowledge_model/source.py",
+        "infrastructure/postgresql/migrations/0001_source_records.sql",
+        "infrastructure/postgresql/source_repository.py"
+      ],
+      "test_refs": [
+        "tests/test_source_records.py",
+        "tests/test_postgresql_source_repository.py"
+      ],
       "blockers": [],
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": "TASK-001-A",
+          "title": "Immutable source records and version-specific text anchors",
+          "status": "completed",
+          "dependencies": [],
+          "acceptance": "Write and retrieve a source, revision and exact UTF-8 fragment. Verify concurrent retries, rollback of a failed event write and restore of source records."
+        },
+        {
+          "id": "TASK-001-B",
+          "title": "Original object storage and source access",
+          "status": "ready",
+          "dependencies": [
+            "TASK-001-A"
+          ],
+          "acceptance": "Store exact bytes through the S3-compatible adapter by digest, test denied and allowed reads with least-privilege roles, and restore the original and its DB reference."
+        },
+        {
+          "id": "TASK-001-C",
+          "title": "Canonical meta-ontology and event history",
+          "status": "pending",
+          "dependencies": [
+            "TASK-001-A"
+          ],
+          "acceptance": "Persist the full meta-ontology with stable IDs, many-to-many evidence, typed propositions and distinct origin and validation. Test reversible change events and retained evidence."
+        },
+        {
+          "id": "TASK-001-D",
+          "title": "Durable jobs and development budget ledger",
+          "status": "pending",
+          "dependencies": [
+            "TASK-001-A"
+          ],
+          "acceptance": "Persist job metadata and recover jobs across Temporal restart. Reject unauthorized external spend through the persistent ledger."
+        },
+        {
+          "id": "TASK-001-E",
+          "title": "Authorized services, derived stores and foundation verification",
+          "status": "pending",
+          "dependencies": [
+            "TASK-001-B",
+            "TASK-001-C",
+            "TASK-001-D"
+          ],
+          "acceptance": "Verify authenticated access, the untrusted input boundary, role permissions, replay/rebuild of derived stores, tested configuration and the foundation exit gate."
+        }
+      ]
     },
     {
       "id": "TASK-002",
@@ -66,7 +128,8 @@
         "REQ-DOC-005",
         "REQ-DOC-006",
         "REQ-DOC-007",
-        "REQ-ARCH-007"
+        "REQ-ARCH-007",
+        "REQ-DOC-008"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [],
@@ -88,7 +151,9 @@
         "REQ-SEM-003",
         "REQ-AI-001",
         "REQ-AI-003",
-        "REQ-SRH-001"
+        "REQ-SRH-001",
+        "REQ-SEM-005",
+        "REQ-SEC-005"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [],
@@ -113,7 +178,9 @@
         "REQ-CON-002",
         "REQ-ONT-001",
         "REQ-ONT-002",
-        "REQ-VAL-002"
+        "REQ-VAL-002",
+        "REQ-ONT-006",
+        "REQ-VAL-005"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [],
@@ -143,7 +210,8 @@
         "REQ-SRH-002",
         "REQ-SRC-001",
         "REQ-SRC-002",
-        "REQ-SRC-003"
+        "REQ-SRC-003",
+        "REQ-SRH-005"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [],
@@ -236,7 +304,9 @@
         "REQ-PER-002",
         "REQ-TST-002",
         "REQ-TST-003",
-        "REQ-ARCH-006"
+        "REQ-ARCH-006",
+        "REQ-ARCH-002",
+        "REQ-PER-003"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [],

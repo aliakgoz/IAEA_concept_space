@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — source foundation
+
+- Audited the full architecture and master prompt, added missing acceptance requirements and refined the Stage 1 task order.
+- Added deterministic document, revision and UTF-8 fragment identities. Retained separate collection, AI-processing and redistribution rights metadata.
+- Added PostgreSQL source storage and an atomic revision registration event, with tests for concurrent retries, historical anchors, rollback and native backup/restore.
+- Added a hash-locked Python environment and a runnable source example.
+
 ## 0.2.0 — NROKS project identity
 
 - Defined Nuclear and Radiation Open Knowledge Space (NROKS) as the project and retained ESKU as its underlying architecture.

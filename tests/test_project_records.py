@@ -1,0 +1,64 @@
+import json
+import re
+from graphlib import TopologicalSorter
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parents[1]
+_REQUIREMENT_ID = r"REQ-[A-Z]+-\d{3}"
+
+
+def _read(path):
+    return (_ROOT / path).read_text(encoding="utf-8")
+
+
+def _table_rows(path):
+    rows = []
+    for line in _read(path).splitlines():
+        if re.match(rf"^\| {_REQUIREMENT_ID} \|", line):
+            rows.append([cell.strip() for cell in line.strip("|").split("|")])
+    return rows
+
+
+def test_requirements_matrix_and_stage_queue_agree():
+    requirements = _table_rows("REQUIREMENTS.md")
+    traceability = _table_rows("TRACEABILITY_MATRIX.md")
+    queue = json.loads(_read("TASK_QUEUE.json"))["tasks"]
+
+    registered = {row[0]: row for row in requirements}
+    traced = {row[0]: row for row in traceability}
+    ownership = {
+        identifier: task["id"] for task in queue for identifier in task["requirement_ids"]
+    }
+    assert len(registered) == len(requirements)
+    assert len(traced) == len(traceability)
+    assert len(ownership) == sum(len(task["requirement_ids"]) for task in queue)
+    assert registered.keys() == traced.keys() == ownership.keys()
+
+    task_dependencies = {task["id"]: task["dependencies"] for task in queue}
+    assert len(task_dependencies) == len(queue)
+    assert all(dependency in task_dependencies for deps in task_dependencies.values() for dependency in deps)
+    assert set(TopologicalSorter(task_dependencies).static_order()) == set(task_dependencies)
+    for identifier, task_id in ownership.items():
+        requirement = registered[identifier]
+        trace = traced[identifier]
+        assert trace[2] == task_id
+        assert requirement[2] == str(int(task_id.removeprefix("TASK-")))
+        assert re.split(r"[.;]", trace[-1], maxsplit=1)[0] == requirement[-1]
+
+
+def test_source_documents_are_covered_by_the_baseline_audit():
+    audit = _read("documentation/BASELINE_AUDIT.md")
+    architecture, master_prompt = audit.split("## Master prompt coverage", 1)
+    master_prompt, _ = master_prompt.split("## NROKS scope", 1)
+    registered = {row[0] for row in _table_rows("REQUIREMENTS.md")}
+    for path, section in [("ARCHITECTURE.md", architecture), ("MASTER_PROMPT.md", master_prompt)]:
+        baseline = _read(path)
+        expected = set(re.findall(r"^## (\d+)\.", baseline, re.MULTILINE))
+        expected.update(re.findall(r"^## (Appendix [A-Z])\b", baseline, re.MULTILINE))
+        mapping = re.findall(r"^\| (\d+|Appendix [A-Z]) \| .*? \| (.*?) \|$", section, re.MULTILINE)
+        assert len(mapping) == len(expected)
+        assert {heading for heading, _ in mapping} == expected
+        for _, row in mapping:
+            identifiers = set(re.findall(_REQUIREMENT_ID, row))
+            assert identifiers
+            assert identifiers <= registered

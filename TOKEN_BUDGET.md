@@ -1,6 +1,6 @@
 # Token and computing budget
 
-Status: design only. No API calls, costs or benchmark results have been recorded. Default development authorization: no paid external calls until the owner configures an approved budget. Local compute use is subject to available hardware and permissions.
+The source foundation uses deterministic processing. The development authorization for paid external calls is zero. TASK-001-D owns the initial persistent ledger and the tests for unauthorized spend. Local compute use is subject to available hardware and permissions.
 
 ## Runtime controls
 
