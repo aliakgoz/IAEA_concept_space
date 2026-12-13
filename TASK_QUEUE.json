@@ -63,7 +63,11 @@
         "infrastructure/postgresql/migrations/0002_original_access.sql",
         "core/knowledge_model/knowledge.py",
         "infrastructure/postgresql/migrations/0003_knowledge_records.sql",
-        "infrastructure/postgresql/knowledge_repository.py"
+        "infrastructure/postgresql/knowledge_repository.py",
+        "core/knowledge_model/relations.py",
+        "core/knowledge_model/execution.py",
+        "core/knowledge_model/spatial.py",
+        "infrastructure/postgresql/migrations/0004_canonical_entities.sql"
       ],
       "test_refs": [
         "tests/test_source_records.py",
@@ -73,7 +77,9 @@
         "tests/test_postgresql_original_access.py",
         "tests/test_source_archive_integration.py",
         "tests/test_knowledge_records.py",
-        "tests/test_postgresql_knowledge_repository.py"
+        "tests/test_postgresql_knowledge_repository.py",
+        "tests/test_canonical_entities.py",
+        "tests/test_postgresql_canonical_entities.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -96,7 +102,7 @@
         {
           "id": "TASK-001-C",
           "title": "Canonical meta-ontology and event history",
-          "status": "in_progress",
+          "status": "completed",
           "dependencies": [
             "TASK-001-A"
           ],
@@ -114,7 +120,7 @@
             {
               "id": "TASK-001-C2",
               "title": "Remaining canonical entity records",
-              "status": "ready",
+              "status": "completed",
               "dependencies": [
                 "TASK-001-C1"
               ],
@@ -125,7 +131,7 @@
         {
           "id": "TASK-001-D",
           "title": "Durable jobs and development budget ledger",
-          "status": "pending",
+          "status": "ready",
           "dependencies": [
             "TASK-001-A"
           ],

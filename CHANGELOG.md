@@ -10,6 +10,8 @@
 - Verified cross-store retry recovery, PostgreSQL and object backup/restore and scoped PostgreSQL and MinIO reader roles.
 - Added source sections and exact statements, typed propositions, concepts and source-backed knowledge atoms.
 - Added append-only atom versions, transactional events, expected-version checks and auditable restoration of earlier evidence and validation state.
+- Added immutable relationship versions, exact inference dependencies and typed execution records with reported token usage and cost.
+- Added atomic visual map versions with concept coordinates and verified migration and backup restoration of the canonical records.
 
 ## 0.2.0 — NROKS project identity
 

@@ -1,13 +1,17 @@
-"""Persist knowledge atoms and their reversible PostgreSQL history."""
+"""Persist canonical knowledge and its PostgreSQL history."""
 
+from collections.abc import Sequence
 from uuid import UUID
 
 from psycopg import Connection
 from psycopg.rows import class_row
 from psycopg.types.json import Jsonb
 
+from core.knowledge_model.execution import ModelExecution
 from core.knowledge_model.knowledge import AtomChange, AtomEvent, AtomVersion, Concept, KnowledgeAtom
+from core.knowledge_model.relations import AtomReference, Inference, Relationship
 from core.knowledge_model.source import SourceIntegrityError
+from core.knowledge_model.spatial import SpatialMap, SpatialRepresentation
 from infrastructure.postgresql.records import insert_record, read_record
 
 _EVENT_SELECT = """
@@ -32,6 +36,111 @@ class KnowledgeRepository:
 
     def get_concept(self, concept_id: UUID) -> Concept | None:
         return read_record(self._connection, "concept", Concept, concept_id)
+
+    def register_model_execution(self, execution: ModelExecution) -> None:
+        execution = ModelExecution.model_validate_json(execution.model_dump_json())
+        insert_record(self._connection, "model_execution", execution)
+
+    def get_model_execution(self, execution_id: UUID) -> ModelExecution | None:
+        return read_record(self._connection, "model_execution", ModelExecution, execution_id)
+
+    def register_relationship(self, relationship: Relationship) -> None:
+        relationship = Relationship.model_validate_json(relationship.model_dump_json())
+        relationship_id = relationship.id
+        with self._connection.transaction(), self._connection.cursor() as cursor:
+            if insert_record(self._connection, "relationship", relationship):
+                cursor.executemany(
+                    """
+                    INSERT INTO esku.relationship_evidence (relationship_id, statement_id, role)
+                    VALUES (%s, %s, %s)
+                    """,
+                    [
+                        (relationship_id, evidence.statement_id, evidence.role.value)
+                        for evidence in relationship.evidence
+                    ],
+                )
+
+    def get_relationship(self, relationship_version_id: UUID) -> Relationship | None:
+        return read_record(self._connection, "relationship", Relationship, relationship_version_id)
+
+    def register_inference(self, inference: Inference) -> None:
+        inference = Inference.model_validate_json(inference.model_dump_json())
+        inference_id = inference.id
+        with self._connection.transaction(), self._connection.cursor() as cursor:
+            if insert_record(self._connection, "inference", inference):
+                cursor.executemany(
+                    """
+                    INSERT INTO esku.inference_premise (inference_id, atom_id, atom_version)
+                    VALUES (%s, %s, %s)
+                    """,
+                    [(inference_id, premise.atom_id, premise.version) for premise in inference.premises],
+                )
+                cursor.executemany(
+                    "INSERT INTO esku.inference_relationship (inference_id, relationship_id) VALUES (%s, %s)",
+                    [(inference_id, relationship_id) for relationship_id in inference.relationship_ids],
+                )
+
+    def get_inference(self, inference_id: UUID) -> Inference | None:
+        return read_record(self._connection, "inference", Inference, inference_id)
+
+    def dependent_inference_ids(self, premise: AtomReference) -> tuple[UUID, ...]:
+        rows = self._connection.execute(
+            """
+            SELECT inference_id FROM esku.inference_premise
+            WHERE atom_id = %s AND atom_version = %s ORDER BY inference_id
+            """,
+            (premise.atom_id, premise.version),
+        ).fetchall()
+        return tuple(inference_id for (inference_id,) in rows)
+
+    def inference_ids_using_relationship(self, relationship_version_id: UUID) -> tuple[UUID, ...]:
+        rows = self._connection.execute(
+            """
+            SELECT inference_id FROM esku.inference_relationship
+            WHERE relationship_id = %s ORDER BY inference_id
+            """,
+            (relationship_version_id,),
+        ).fetchall()
+        return tuple(inference_id for (inference_id,) in rows)
+
+    def register_spatial_map(
+        self, spatial_map: SpatialMap, positions: Sequence[SpatialRepresentation]
+    ) -> None:
+        spatial_map = SpatialMap.model_validate_json(spatial_map.model_dump_json())
+        positions = tuple(sorted(
+            (SpatialRepresentation.model_validate_json(position.model_dump_json()) for position in positions),
+            key=lambda position: position.concept_id,
+        ))
+        if any(position.map_id != spatial_map.id for position in positions):
+            raise SourceIntegrityError("Each position must refer to the registered map version")
+        if len({position.concept_id for position in positions}) != len(positions):
+            raise SourceIntegrityError("A concept can have one position per map version")
+
+        with self._connection.transaction():
+            if insert_record(self._connection, "spatial_map", spatial_map):
+                for position in positions:
+                    insert_record(self._connection, "spatial_representation", position)
+            elif self.spatial_positions(spatial_map.id) != positions:
+                raise SourceIntegrityError("Conflicting positions for an existing map version")
+
+    def get_spatial_map(self, map_id: UUID) -> SpatialMap | None:
+        return read_record(self._connection, "spatial_map", SpatialMap, map_id)
+
+    def spatial_positions(self, map_id: UUID) -> tuple[SpatialRepresentation, ...]:
+        rows = self._connection.execute(
+            """
+            SELECT id, record::text FROM esku.spatial_representation
+            WHERE map_id = %s ORDER BY concept_id
+            """,
+            (map_id,),
+        ).fetchall()
+        positions = []
+        for record_id, payload in rows:
+            position = SpatialRepresentation.model_validate_json(payload)
+            if position.id != record_id:
+                raise SourceIntegrityError("Stored position identity does not match its key")
+            positions.append(position)
+        return tuple(positions)
 
     def save_atom(self, atom: KnowledgeAtom, change: AtomChange) -> AtomVersion:
         atom = KnowledgeAtom.model_validate_json(atom.model_dump_json())

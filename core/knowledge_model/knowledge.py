@@ -6,12 +6,11 @@ from enum import StrEnum
 from typing import Annotated, Self
 from uuid import UUID
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import AfterValidator, Field, field_validator, model_validator
 
-from core.knowledge_model.records import IdentifiedRecord, Label, Record, RecordKey, record_id
-
-_Version = Annotated[int, Field(gt=0)]
-_Confidence = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
+from core.knowledge_model.records import (
+    Confidence, IdentifiedRecord, Label, Record, RecordKey, Version, record_id,
+)
 
 
 class Modality(StrEnum):
@@ -102,6 +101,7 @@ class ModelReference(Record):
     name: Label
     version: Label
     prompt_version: Label | None = None
+    execution_id: UUID | None = None
 
 
 class EvidenceRole(StrEnum):
@@ -115,25 +115,27 @@ class Evidence(Record):
     note: Label | None = None
 
 
+def _canonical_evidence_order(evidence: tuple[Evidence, ...]) -> tuple[Evidence, ...]:
+    keys = {(item.statement_id, item.role) for item in evidence}
+    if len(keys) != len(evidence):
+        raise ValueError("Each statement can have each evidence role once per version")
+    return tuple(sorted(evidence, key=lambda item: (item.statement_id, item.role)))
+
+
+EvidenceSet = Annotated[tuple[Evidence, ...], Field(min_length=1), AfterValidator(_canonical_evidence_order)]
+
+
 class KnowledgeAtom(IdentifiedRecord):
     key: RecordKey
     proposition: Proposition
     origin: Origin
-    evidence: Annotated[tuple[Evidence, ...], Field(min_length=1)]
+    evidence: EvidenceSet
     concept_ids: tuple[UUID, ...] = ()
     validation: Validation = Field(default_factory=Validation)
-    confidence: _Confidence | None = None
+    confidence: Confidence | None = None
     applicability: Label | None = None
     regulatory_status: Label | None = None
     model: ModelReference | None = None
-
-    @field_validator("evidence")
-    @classmethod
-    def canonical_evidence_order(cls, evidence: tuple[Evidence, ...]) -> tuple[Evidence, ...]:
-        keys = {(item.statement_id, item.role) for item in evidence}
-        if len(keys) != len(evidence):
-            raise ValueError("Each statement can have each evidence role once per atom version")
-        return tuple(sorted(evidence, key=lambda item: (item.statement_id, item.role)))
 
     @field_validator("concept_ids")
     @classmethod
@@ -161,16 +163,16 @@ class AtomChange(Record):
 
 
 class AtomVersion(Record):
-    version: _Version
+    version: Version
     atom: KnowledgeAtom
 
 
 class AtomEvent(Record):
     id: UUID
     atom_id: UUID
-    before_version: _Version | None
-    after_version: _Version
-    restored_from_version: _Version | None
+    before_version: Version | None
+    after_version: Version
+    restored_from_version: Version | None
     actor_id: UUID
     reason: Label
     recorded_at: datetime

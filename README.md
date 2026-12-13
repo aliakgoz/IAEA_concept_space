@@ -10,7 +10,7 @@ The initial corpus consists of eligible public IAEA publications. Later sources 
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status** — Stage 0 audit complete. Stage 1 stores exact originals and revision-specific source anchors. PostgreSQL records sections, statements, propositions, concepts and atoms with source evidence and reversible atom history. See [PROJECT_STATE.md](PROJECT_STATE.md) for progress against the full plan.
+**Current status** — Stage 0 audit and the Stage 1 canonical data model are complete. Stage 1 stores exact originals and source anchors, versioned atoms and relationships, inference dependencies, model executions and versioned visual maps. See [PROJECT_STATE.md](PROJECT_STATE.md) for the remaining Stage 1 work.
 
 ## Start with these files
 
@@ -63,6 +63,7 @@ For a manual PostgreSQL smoke test, configure connection settings for an empty U
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0001_source_records.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0002_original_access.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0003_knowledge_records.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0004_canonical_entities.sql
 ```
 
 ```python

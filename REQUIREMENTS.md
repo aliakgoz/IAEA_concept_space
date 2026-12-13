@@ -7,7 +7,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ARCH-001 | 1–3, 23–25 | 0 | Keep the system domain-independent and preserve all baseline capabilities. | Audit confirms no fixed subject restriction and maps all baseline sections. | Verified |
 | REQ-ARCH-002 | 17–19 | 9 | Verify stack compatibility, licensing and hardware; pin versions and document substitutions. | Compatibility and license review plus reproducible lock files. | Partial |
 | REQ-ARCH-003 | 19, 21 | 1 | Keep the core independent of UI and model providers; use modular local-first architecture. | Adapter and module boundary tests; local deployment runs. | Partial |
-| REQ-KNW-001 | 5, 7.1 | 1 | Implement every meta-ontology entity with stable identifiers. | Schema and migration tests cover all entity types. | Partial |
+| REQ-KNW-001 | 5, 7.1 | 1 | Implement every meta-ontology entity with stable identifiers. | Schema and migration tests cover all entity types. | Verified |
 | REQ-KNW-002 | 5.2–5.3 | 1 | Preserve original fragments and many-to-many fragment/atom/concept links. | Round-trip test with multiple sources and atoms. | Verified |
 | REQ-KNW-003 | 5.3 | 1 | Preserve proposition context, modality, negation, conditions, exceptions, units and quantities. | Structured extraction and persistence regression cases. | Partial |
 | REQ-KNW-004 | 5.1, 7.3 | 4 | Support multiple parents and arbitrary abstraction depth. | Graph tests with multi-parent and deep structures. | Pending |
@@ -30,8 +30,8 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-SEM-002 | 6.1–6.2 | 3 | Implement approximate retrieval, hybrid candidates and cross-encoder reranking. | Retrieval benchmark and reranking test. | Pending |
 | REQ-SEM-003 | 6.3 | 3 | Use NLI and contextual checks to distinguish equivalent, contradictory and neutral statements. | Held-out paraphrase, polarity, modality and scope tests. | Pending |
 | REQ-SEM-004 | 6.1, 17 | 6 | Support embedding model migration without knowledge loss. | Dual-index migration and rollback test. | Pending |
-| REQ-REL-001 | 6.2 | 4 | Support all specified directed conditional relationship types. | Schema and integration tests for each listed type. | Pending |
-| REQ-REL-002 | 6.2 | 4 | Store evidence, contrary evidence, direction, scope, confidence, status and version history. | Round-trip and source-inspection tests. | Pending |
+| REQ-REL-001 | 6.2 | 4 | Support all specified directed conditional relationship types. | Schema and integration tests for each listed type. | Verified |
+| REQ-REL-002 | 6.2 | 4 | Store evidence, contrary evidence, direction, scope, confidence, status and version history. | Round-trip and source-inspection tests. | Verified |
 | REQ-REL-003 | 6.2–6.3 | 4 | Permit controlled new relation types and prevent unsupported transitivity and causality. | Logical property and negative inference tests. | Pending |
 | REQ-CON-001 | 7.2 | 4 | Discover candidate concepts using embeddings, clustering, graph communities and LLMs. | Multi-domain expert-reviewed concept identification. | Pending |
 | REQ-CON-002 | 7.2 | 4 | Keep concept profiles, aliases, senses, definitions, vectors and evidence. | Alias/homonym and profile tests. | Pending |
@@ -55,8 +55,8 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-WFL-004 | 9.5 | 6 | Implement priority scoring, age, budget-aware scheduling and bounded recursive jobs. | Queue simulation and starvation tests under sustainable load. | Pending |
 | REQ-WFL-005 | 8, 22 | 7 | Coordinate continuous acquisition and consolidation independently; process affected records and periodic global analysis. | New and no-new-document workflows run with recoverable state. | Pending |
 | REQ-WFL-006 | 8 | 7 | Keep search available during updates and test ingestion order. | Concurrent query and order-permutation tests. | Pending |
-| REQ-SPA-001 | 11.1 | 5 | Separate high-dimensional search vectors from the visual 3D projection. | Search results independent of visual coordinates. | Pending |
-| REQ-SPA-002 | 11.2 | 5 | Implement UMAP projection, incremental placement, anchors, alignment, versioning and global layout. | Spatial drift and map history tests. | Pending |
+| REQ-SPA-001 | 11.1 | 5 | Separate high-dimensional search vectors from the visual 3D projection. | Search results independent of visual coordinates. | Partial |
+| REQ-SPA-002 | 11.2 | 5 | Implement UMAP projection, incremental placement, anchors, alignment, versioning and global layout. | Spatial drift and map history tests. | Partial |
 | REQ-SPA-003 | 11.2 | 5 | Discover knowledge regions and subregions automatically. | Multi-domain region discovery test. | Pending |
 | REQ-UI-001 | 12.1 | 5 | Provide interactive 3D rotation, pan, zoom, movement, focus and smooth navigation. | Playwright interaction tests with real graph data. | Pending |
 | REQ-UI-002 | 12.1 | 5 | Provide search-to-node, history, bookmarks, deep links, selections, filters, legend and full screen. | E2E navigation and state persistence tests. | Pending |
@@ -74,11 +74,11 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-SRC-003 | 14 | 5 | Preserve stable source references and distinguish explicit from inferred links. | Ontology change and cross-reference regression tests. | Pending |
 | REQ-VAL-001 | 15 | 1 | Separate information origin, validation, confidence, scope and regulatory status. | Schema and display separation tests. | Partial |
 | REQ-VAL-002 | 15 | 4 | Apply deterministic schema, source, semantic and logical validation. | Positive and negative evidence tests. | Pending |
-| REQ-VAL-003 | 15 | 7 | Preserve contradictions and re-evaluate dependent inferences after changes. | Contradiction and dependency invalidation tests. | Pending |
+| REQ-VAL-003 | 15 | 7 | Preserve contradictions and re-evaluate dependent inferences after changes. | Contradiction and dependency invalidation tests. | Partial |
 | REQ-VAL-004 | 15 | 8 | Provide expert review, uncertainty display, audit and reversible corrections. | Review workflow E2E and audit checks. | Pending |
 | REQ-OPS-001 | 16 | 8 | Display actual document, knowledge, validation, queue, cost, resource and performance metrics. | Dashboard values reconcile with telemetry. | Pending |
 | REQ-OPS-002 | 16 | 8 | Provide authorized administration of budgets, priorities, schedules, models and task controls. | Role and control integration tests. | Pending |
-| REQ-OPS-003 | 16 | 8 | Record every AI execution with model/config, references, time, usage and cost. | Execution log and ledger reconciliation tests. | Pending |
+| REQ-OPS-003 | 16 | 8 | Record every AI execution with model/config, references, time, usage and cost. | Execution log and ledger reconciliation tests. | Partial |
 | REQ-PER-001 | 18–20 | 9 | Benchmark processing, search, graph, model and spatial UI performance; measure actual hardware. | Reproducible benchmark report with real measurements. | Pending |
 | REQ-PER-002 | 9.3, 12.3, 18 | 9 | Scale incrementally without exhaustive comparisons or rendering full graph; distribute when justified. | Load tests and capacity analysis. | Pending |
 | REQ-TST-001 | 20, 21 | 1 | Set up unit, integration, regression, workflow, DB, security and E2E testing infrastructure. | CI executes applicable real tests. | Partial |
