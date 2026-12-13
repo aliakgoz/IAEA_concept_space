@@ -1,6 +1,6 @@
 # Token and computing budget
 
-The source foundation uses deterministic processing. The canonical execution record stores reported token categories and cost when available. The development authorization for paid external calls is zero. TASK-001-D owns the initial persistent ledger and the tests for unauthorized spend. Local compute use is subject to available hardware and permissions.
+The source foundation uses deterministic processing. The canonical execution record stores reported token categories and cost when available. The development authorization for paid external calls is zero. The PostgreSQL ledger now checks explicitly authorized external budgets, holds capacity before a single dispatch claim and reconciles a matching execution. The full routing and time-window controls remain in Stage 6. Local compute use is subject to available hardware and permissions. [Durable jobs and external budgets](documentation/DURABLE_JOBS.md)
 
 ## Runtime controls
 

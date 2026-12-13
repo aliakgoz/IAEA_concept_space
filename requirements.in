@@ -2,3 +2,4 @@ boto3==1.44.23
 pydantic==2.13.4
 psycopg[binary]==3.2.12
 pytest==8.4.2
+temporalio==1.38.0

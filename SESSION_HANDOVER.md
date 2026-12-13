@@ -10,12 +10,14 @@ TASK-001-C1 adds migration 0003 for sections, statements, propositions, concepts
 
 TASK-001-C2 adds migration 0004 for relationship versions, inference dependencies, model executions and visual map snapshots. References pin exact atom or relationship versions and keep source evidence traceable. The migration retains legacy atom history and allows an atom to identify the matching model execution. [Canonical knowledge records](documentation/KNOWLEDGE_RECORDS.md)
 
+TASK-001-D adds migration 0005 for verification jobs and external budget reservations. The workflow verifies access and exact original bytes and retains its receipt. The ledger requires an explicit budget and commits each dispatch claim once. Model observations use the reservation ID to reconcile the hold. [Durable jobs and external budgets](documentation/DURABLE_JOBS.md)
+
 ## Next actions
 
 1. Read the repository instructions and current project records. Run the tests using the setup in README.md.
-2. Start TASK-001-D. Verify a compatible local Temporal server and Python SDK. Persist a stable job identity and demonstrate worker restart and recovery of the same job.
-3. Add the PostgreSQL budget ledger. Test a zero external allowance, concurrent reservations, retry identity and reconciliation against a recorded execution. Keep unknown outcomes reserved until reconciliation.
-4. Complete TASK-001-E with authenticated service roles, derived-store rebuild checks and the rest of the Stage 1 gate before enabling acquisition.
+2. Start TASK-001-E. Define authenticated service identities and least-privilege PostgreSQL roles for source, knowledge, worker and budget administration. Test the untrusted-input boundary and role permissions.
+3. Set up the initial derived-store rebuild path with the baseline Neo4j and Qdrant stores and non-authoritative cache. Verify event replay and recoverability against PostgreSQL.
+4. Complete Stage 1 job metadata and remaining acceptance checks before enabling acquisition. Preserve zero default external spend and condition provider dispatch on a committed budget claim.
 
 ## Retained verification
 
@@ -26,5 +28,6 @@ TASK-001-C2 adds migration 0004 for relationship versions, inference dependencie
 - Confirmed an upgrade from migration 0001, one object version under concurrent writes, recovery from an unsuccessful database commit, and byte-for-byte restoration into a new bucket linked to the restored revision and grant. Verified PostgreSQL role restrictions and a real MinIO reader without write, list or delete permissions.
 - At TASK-001-C1, ran the full suite with the existing hash-locked Python environment, PostgreSQL 17.12, the loopback MinIO build and both administration clients. Result 41 passed with no skips. Exercised migration of pre-existing source rows, exact links to more than one source revision, competing edits, failed event writes and native PostgreSQL backup and restore of atom versions. Stopped both test servers after verification.
 - At TASK-001-C2, ran the full suite with the same local infrastructure. Result 51 passed with no skips. Tests persisted all 19 baseline relationship types, pinned inference dependencies to exact versions, validated execution provenance, rejected broken references and restored the new records from a PostgreSQL backup. Model and spatial values were test fixtures. Stopped the test servers after verification.
+- At TASK-001-D, installed the updated hash-locked Python dependencies and verified the Temporal CLI 1.10.2 archive SHA-256. Ran the full local suite with PostgreSQL 17.12, loopback MinIO, Temporal Server 1.32.3 and Python SDK 1.38.0. Result 57 passed with no skips. The restart test interrupted a running activity with a temporary storage failure, restarted the Temporal server and worker, and recovered the same run. Budget tests verified zero allowance, racing requests, a single committed claim and restoration of a pending hold followed by reconciliation. The local services were stopped after verification.
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

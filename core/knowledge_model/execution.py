@@ -22,6 +22,7 @@ class TokenUsage(Record):
     output_tokens: NonNegativeInt | None = None
     cached_input_tokens: NonNegativeInt | None = None
     other_billable_tokens: NonNegativeInt | None = None
+    total_tokens: NonNegativeInt | None = None
 
 
 class ExecutionCost(Record):
@@ -31,6 +32,7 @@ class ExecutionCost(Record):
 
 class ModelExecution(IdentifiedRecord):
     key: RecordKey
+    reservation_id: UUID | None = None
     provider: Label
     model_name: Label
     model_version: Label

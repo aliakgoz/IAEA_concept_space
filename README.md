@@ -10,7 +10,7 @@ The initial corpus consists of eligible public IAEA publications. Later sources 
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status** — Stage 0 audit and the Stage 1 canonical data model are complete. Stage 1 stores exact originals and source anchors, versioned atoms and relationships, inference dependencies, model executions and versioned visual maps. See [PROJECT_STATE.md](PROJECT_STATE.md) for the remaining Stage 1 work.
+**Current status** — Stage 0 audit and the Stage 1 canonical data model are complete. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. See [PROJECT_STATE.md](PROJECT_STATE.md) for the remaining Stage 1 work.
 
 ## Start with these files
 
@@ -25,6 +25,7 @@ NROKS is an independent research initiative. It is not an official product or in
 | documentation/BASELINE_AUDIT.md | Baseline coverage, host inventory and compatibility findings |
 | documentation/SOURCE_ARCHIVE.md | Original storage, source access and cross-store restore |
 | documentation/KNOWLEDGE_RECORDS.md | Canonical propositions, evidence and atom versions |
+| documentation/DURABLE_JOBS.md | Temporal recovery and external budget reservations |
 | IMPLEMENTATION_PLAN.md | Staged implementation and exit gates |
 | TASK_QUEUE.json | Machine-readable persistent implementation backlog |
 | PROJECT_STATE.md | Verified current state |
@@ -64,6 +65,7 @@ psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0001_source_r
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0002_original_access.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0003_knowledge_records.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0004_canonical_entities.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0005_jobs_and_budget.sql
 ```
 
 ```python

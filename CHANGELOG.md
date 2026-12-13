@@ -12,6 +12,8 @@
 - Added append-only atom versions, transactional events, expected-version checks and auditable restoration of earlier evidence and validation state.
 - Added immutable relationship versions, exact inference dependencies and typed execution records with reported token usage and cost.
 - Added atomic visual map versions with concept coordinates and verified migration and backup restoration of the canonical records.
+- Added a Temporal workflow that resumes source verification after a worker and server restart and persists the receipt in PostgreSQL.
+- Added explicit external budget authorizations, atomic reservations, single dispatch claims and reconciliation against recorded model executions.
 
 ## 0.2.0 — NROKS project identity
 

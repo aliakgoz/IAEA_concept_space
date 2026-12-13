@@ -7,67 +7,14 @@ from contextlib import closing
 from urllib.parse import quote, urlsplit, urlunsplit
 from uuid import uuid4
 
-import boto3
 import psycopg
 import pytest
-from botocore.config import Config
 from botocore.exceptions import ClientError
 from psycopg import errors
 
 from core.source_traceability.archive import SourceAccessDenied, SourceArchive
 from infrastructure.object_storage.s3 import S3OriginalStore
 from infrastructure.postgresql.source_repository import SourceRepository
-
-
-def _s3_client(endpoint, key, secret):
-    return boto3.client(
-        "s3",
-        endpoint_url=endpoint,
-        aws_access_key_id=key,
-        aws_secret_access_key=secret,
-        region_name="us-east-1",
-        config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),
-    )
-
-
-@pytest.fixture
-def s3_credentials():
-    endpoint = os.environ.get("ESKU_TEST_S3_ENDPOINT")
-    if not endpoint:
-        pytest.skip("Set ESKU_TEST_S3_ENDPOINT to a disposable S3-compatible test server")
-    key = os.environ.get("ESKU_TEST_S3_ACCESS_KEY")
-    secret = os.environ.get("ESKU_TEST_S3_SECRET_KEY")
-    if not key or not secret:
-        pytest.fail("Set both S3 test credentials explicitly")
-    return endpoint, key, secret
-
-
-@pytest.fixture
-def s3(s3_credentials):
-    with closing(_s3_client(*s3_credentials)) as client:
-        yield client
-
-
-@pytest.fixture
-def create_bucket(s3):
-    buckets = []
-
-    def create(*, versioned=False):
-        name = f"esku-test-{uuid4().hex}"
-        s3.create_bucket(Bucket=name)
-        buckets.append(name)
-        if versioned:
-            s3.put_bucket_versioning(Bucket=name, VersioningConfiguration={"Status": "Enabled"})
-        return name
-
-    try:
-        yield create
-    finally:
-        for name in buckets:
-            objects = s3.list_object_versions(Bucket=name)
-            for item in objects.get("Versions", []) + objects.get("DeleteMarkers", []):
-                s3.delete_object(Bucket=name, Key=item["Key"], VersionId=item["VersionId"])
-            s3.delete_bucket(Bucket=name)
 
 
 def test_s3_concurrent_put_preserves_one_original_version(s3, create_bucket, source, original):
@@ -165,7 +112,7 @@ def test_archive_restores_exact_bytes_revision_anchor_and_grant(
 
 
 def test_minio_reader_role_cannot_write_list_or_delete(
-    s3_credentials, s3, create_bucket, tmp_path, source, original
+    s3_credentials, s3_client_factory, s3, create_bucket, tmp_path, source, original
 ):
     cli = os.environ.get("ESKU_TEST_MINIO_CLI")
     if not cli:
@@ -205,7 +152,7 @@ def test_minio_reader_role_cannot_write_list_or_delete(
         administer("user", "add", "esku", user, user_secret)
         try:
             administer("policy", "attach", "esku", user, "--user", user)
-            with closing(_s3_client(endpoint, user, user_secret)) as client:
+            with closing(s3_client_factory(endpoint, user, user_secret)) as client:
                 assert S3OriginalStore(client, bucket).get(fingerprint) == original
                 with pytest.raises(ClientError, match="AccessDenied"):
                     client.put_object(Bucket=bucket, Key="sha256/example", Body=b"test")

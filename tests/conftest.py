@@ -1,12 +1,15 @@
 import os
 import shutil
 import subprocess
+from contextlib import closing
 from datetime import date
 from pathlib import Path
 from uuid import uuid4
 
+import boto3
 import psycopg
 import pytest
+from botocore.config import Config
 from psycopg import sql
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
@@ -144,3 +147,59 @@ def restore_database(create_database):
         return restored_dsn
 
     return restore
+
+
+def _s3_client(endpoint, key, secret):
+    return boto3.client(
+        "s3",
+        endpoint_url=endpoint,
+        aws_access_key_id=key,
+        aws_secret_access_key=secret,
+        region_name="us-east-1",
+        config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),
+    )
+
+
+@pytest.fixture
+def s3_credentials():
+    endpoint = os.environ.get("ESKU_TEST_S3_ENDPOINT")
+    if not endpoint:
+        pytest.skip("Set ESKU_TEST_S3_ENDPOINT to a disposable S3-compatible test server")
+    key = os.environ.get("ESKU_TEST_S3_ACCESS_KEY")
+    secret = os.environ.get("ESKU_TEST_S3_SECRET_KEY")
+    if not key or not secret:
+        pytest.fail("Set both S3 test credentials explicitly")
+    return endpoint, key, secret
+
+
+@pytest.fixture
+def s3_client_factory():
+    return _s3_client
+
+
+@pytest.fixture
+def s3(s3_credentials, s3_client_factory):
+    with closing(s3_client_factory(*s3_credentials)) as client:
+        yield client
+
+
+@pytest.fixture
+def create_bucket(s3):
+    buckets = []
+
+    def create(*, versioned=False):
+        name = f"esku-test-{uuid4().hex}"
+        s3.create_bucket(Bucket=name)
+        buckets.append(name)
+        if versioned:
+            s3.put_bucket_versioning(Bucket=name, VersioningConfiguration={"Status": "Enabled"})
+        return name
+
+    try:
+        yield create
+    finally:
+        for name in buckets:
+            objects = s3.list_object_versions(Bucket=name)
+            for item in objects.get("Versions", []) + objects.get("DeleteMarkers", []):
+                s3.delete_object(Bucket=name, Key=item["Key"], VersionId=item["VersionId"])
+            s3.delete_bucket(Bucket=name)

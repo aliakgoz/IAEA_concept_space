@@ -67,7 +67,12 @@
         "core/knowledge_model/relations.py",
         "core/knowledge_model/execution.py",
         "core/knowledge_model/spatial.py",
-        "infrastructure/postgresql/migrations/0004_canonical_entities.sql"
+        "infrastructure/postgresql/migrations/0004_canonical_entities.sql",
+        "infrastructure/postgresql/migrations/0005_jobs_and_budget.sql",
+        "infrastructure/postgresql/job_repository.py",
+        "infrastructure/postgresql/budget_ledger.py",
+        "infrastructure/temporal/source_verification.py",
+        "workflows/source_verification.py"
       ],
       "test_refs": [
         "tests/test_source_records.py",
@@ -79,7 +84,9 @@
         "tests/test_knowledge_records.py",
         "tests/test_postgresql_knowledge_repository.py",
         "tests/test_canonical_entities.py",
-        "tests/test_postgresql_canonical_entities.py"
+        "tests/test_postgresql_canonical_entities.py",
+        "tests/test_postgresql_budget_ledger.py",
+        "tests/test_temporal_source_verification.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -131,7 +138,7 @@
         {
           "id": "TASK-001-D",
           "title": "Durable jobs and development budget ledger",
-          "status": "ready",
+          "status": "completed",
           "dependencies": [
             "TASK-001-A"
           ],
@@ -140,7 +147,7 @@
         {
           "id": "TASK-001-E",
           "title": "Authorized services, derived stores and foundation verification",
-          "status": "pending",
+          "status": "ready",
           "dependencies": [
             "TASK-001-B",
             "TASK-001-C",

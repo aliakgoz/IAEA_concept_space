@@ -43,15 +43,15 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-AI-001 | 9.2, 17 | 3 | Implement deterministic, local embedding, economical LLM and advanced reasoning tiers. | Router test covers each tier and structured outputs. | Pending |
 | REQ-AI-002 | 9.2, 17 | 6 | Implement interchangeable model adapters and routing by cost, privacy, complexity and quality. | Provider substitution, escalation and local-only tests. | Pending |
 | REQ-AI-003 | 9.1 | 3 | Use permanent external memory and task-specific source context. | Restart and evidence retrieval tests without conversation history. | Pending |
-| REQ-TKN-001 | 9.4 | 1 | Implement basic persistent budget ledger with external spend disabled until authorized. | Unauthorized cost attempt rejected. | Pending |
-| REQ-TKN-002 | 9.4 | 6 | Control provider/model/time/request/concurrency limits and billable token categories. | Limit enforcement tests for each category. | Pending |
-| REQ-TKN-003 | 9.4 | 6 | Reserve and reconcile token/cost budgets atomically, including retries and uncertain outcomes. | Concurrent budget and failure tests. | Pending |
+| REQ-TKN-001 | 9.4 | 1 | Implement basic persistent budget ledger with external spend disabled until authorized. | Unauthorized cost attempt rejected. | Verified |
+| REQ-TKN-002 | 9.4 | 6 | Control provider/model/time/request/concurrency limits and billable token categories. | Limit enforcement tests for each category. | Partial |
+| REQ-TKN-003 | 9.4 | 6 | Reserve and reconcile token/cost budgets atomically, including retries and uncertain outcomes. | Concurrent budget and failure tests. | Verified |
 | REQ-TKN-004 | 9.4 | 6 | Separate interactive/background pools, persistent deferral, batch and local processing. | Budget exhaustion and resumption tests. | Pending |
 | REQ-TKN-005 | 9.1, 9.4 | 6 | Split oversized tasks and store intermediate results without source loss. | Long-input regression and context ceiling tests. | Pending |
 | REQ-TKN-006 | 9.4 | 6 | Cache by input/model/prompt/config/permissions and invalidate affected results. | Cache reuse and invalidation tests. | Pending |
-| REQ-WFL-001 | 8, 9.5 | 1 | Establish Temporal durable workflow infrastructure and task identity. | Restart smoke test and duplicate prevention. | Pending |
+| REQ-WFL-001 | 8, 9.5 | 1 | Establish Temporal durable workflow infrastructure and task identity. | Restart smoke test and duplicate prevention. | Verified |
 | REQ-WFL-002 | 8, 9.5 | 6 | Implement durable workflows for all acquisition, evolution, validation, spatial, migration and index activities. | Workflow integration tests cover each pipeline. | Pending |
-| REQ-WFL-003 | 9.5 | 6 | Support checkpoints, retries, cancellation, pause, resume and dead-letter recovery. | Failure injection tests; completed work retained. | Pending |
+| REQ-WFL-003 | 9.5 | 6 | Support checkpoints, retries, cancellation, pause, resume and dead-letter recovery. | Failure injection tests; completed work retained. | Partial |
 | REQ-WFL-004 | 9.5 | 6 | Implement priority scoring, age, budget-aware scheduling and bounded recursive jobs. | Queue simulation and starvation tests under sustainable load. | Pending |
 | REQ-WFL-005 | 8, 22 | 7 | Coordinate continuous acquisition and consolidation independently; process affected records and periodic global analysis. | New and no-new-document workflows run with recoverable state. | Pending |
 | REQ-WFL-006 | 8 | 7 | Keep search available during updates and test ingestion order. | Concurrent query and order-permutation tests. | Pending |
@@ -96,6 +96,6 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-SRH-005 | 13 | 5 | Combine retrieval rankings and filter results by scope, revision, source, language and validation. | Ranking and search API/UI tests verify every filter and combined results. | Pending |
 | REQ-SEC-005 | App A; MASTER_PROMPT.md §18 | 3 | Keep imported text as data and stop it from authorizing tool or external actions. | Tests verify document text cannot grant permissions or trigger tool calls or external dispatch. | Pending |
 | REQ-SEC-006 | App A | 1 | Default database and service roles to least privilege. | Permission tests verify that each role has only the access needed for its operations. | Partial |
-| REQ-WFL-007 | 9.5; MASTER_PROMPT.md §12 | 1 | Persist job identity, context, input/output references, dependencies, resource estimates, priority, completion criteria, status and retry policy. | A restart test recovers the job and its metadata. | Pending |
+| REQ-WFL-007 | 9.5; MASTER_PROMPT.md §12 | 1 | Persist job identity, context, input/output references, dependencies, resource estimates, priority, completion criteria, status and retry policy. | A restart test recovers the job and its metadata. | Partial |
 | REQ-PER-003 | 18 | 9 | Allocate compute to available hardware and provide a CPU fallback where suitable. | Measured model/worker runs verify hardware allocation and supported CPU fallback. | Pending |
 | REQ-VAL-005 | 15, 23; PROJECT_SCOPE.md | 4 | Preserve source authority and applicability when assessing similarities across jurisdictions. | Cross-source cases preserve distinct obligations and do not infer regulatory equivalence from similarity. | Pending |
