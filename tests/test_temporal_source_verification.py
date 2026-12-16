@@ -18,6 +18,7 @@ from core.jobs import JobStatus, VerificationJob
 from core.source_traceability.archive import OriginalStore, SourceArchive
 from infrastructure.object_storage.s3 import S3OriginalStore
 from infrastructure.postgresql.job_repository import JobRepository
+from infrastructure.postgresql.services import Service
 from infrastructure.postgresql.source_repository import SourceRepository
 from infrastructure.temporal.source_verification import VerificationActivities, start_source_verification
 from workflows.source_verification import SourceVerificationWorkflow
@@ -76,19 +77,30 @@ def temporal_server(tmp_path):
 
 
 def test_temporal_restarts_same_workflow_and_checks_source_access(
-    temporal_server, source_database, s3, create_bucket, document, source, original,
+    temporal_server, source_database, service_factory, s3, create_bucket, document, source, original,
 ):
     objects = S3OriginalStore(s3, create_bucket())
+    principal, reader = service_factory(Service.READER)
+    denied_principal, denied_reader = service_factory(Service.READER)
+    _, verifier = service_factory(Service.WORKER)
+    prerequisite = VerificationJob(
+        key="example:previous", revision_id=source.revision.id, principal_id=principal
+    )
     job = VerificationJob(
         key="example:verify-after-restart",
         revision_id=source.revision.id,
-        principal_id=uuid4(),
+        principal_id=principal, dependencies=(prerequisite.id,), priority=75, estimated_seconds=45,
         task_queue=f"nroks-test-{uuid4().hex}",
     )
     with psycopg.connect(source_database, autocommit=True) as connection:
         sources = SourceRepository(connection)
         SourceArchive(sources, objects).register_text_source(document, source.revision, original)
         sources.grant_original_read(revision_id=job.revision_id, principal_id=job.principal_id)
+        jobs = JobRepository(connection)
+        jobs.register(prerequisite)
+        jobs.begin(prerequisite.id)
+        jobs.complete(prerequisite.id, source.revision.original)
+    with reader.connect(Service.READER) as connection:
         JobRepository(connection).register(job)
 
     async def interrupted_run():
@@ -96,7 +108,7 @@ def test_temporal_restarts_same_workflow_and_checks_source_access(
             client = await Client.connect(address)
             unavailable = Mock(spec=OriginalStore)
             unavailable.get.side_effect = ConnectionError("Temporary object-storage outage")
-            activities = VerificationActivities(source_database, unavailable)
+            activities = VerificationActivities(verifier, unavailable)
             with ThreadPoolExecutor(max_workers=2) as executor:
                 async with Worker(
                     client, task_queue=job.task_queue, workflows=[SourceVerificationWorkflow],
@@ -108,7 +120,7 @@ def test_temporal_restarts_same_workflow_and_checks_source_access(
                         id=job.workflow_id, task_queue=job.task_queue,
                         id_reuse_policy=WorkflowIDReusePolicy.REJECT_DUPLICATE,
                     )
-                    handle = await start_source_verification(client, source_database, job)
+                    handle = await start_source_verification(client, reader, job)
 
                     async def wait_for_retry():
                         while True:
@@ -125,28 +137,31 @@ def test_temporal_restarts_same_workflow_and_checks_source_access(
     first_run = asyncio.run(interrupted_run())
     with psycopg.connect(source_database, autocommit=True) as connection:
         running = JobRepository(connection).get(job.id)
+        assert running.job == job
         assert running.status is JobStatus.RUNNING
         assert str(running.temporal_run_id) == first_run
 
     async def finish_after_restart():
         with temporal_server() as address:
             client = await Client.connect(address)
-            activities = VerificationActivities(source_database, objects)
+            activities = VerificationActivities(verifier, objects)
             with ThreadPoolExecutor(max_workers=2) as executor:
                 async with Worker(
                     client, task_queue=job.task_queue, workflows=[SourceVerificationWorkflow],
                     activities=[activities.verify_source, activities.fail_verification],
                     activity_executor=executor,
                 ):
-                    handle = await start_source_verification(client, source_database, job)
+                    handle = await start_source_verification(client, reader, job)
                     assert (await handle.describe()).run_id == first_run
                     assert await asyncio.wait_for(handle.result(), timeout=20) == str(job.id)
-                    retried = await start_source_verification(client, source_database, job)
+                    retried = await start_source_verification(client, reader, job)
                     assert (await retried.describe()).run_id == first_run
                     assert await asyncio.wait_for(retried.result(), timeout=20) == str(job.id)
 
-                    denied = job.model_copy(update={"key": "example:denied", "principal_id": uuid4()})
-                    denied_handle = await start_source_verification(client, source_database, denied)
+                    denied = job.model_copy(update={
+                        "key": "example:denied", "principal_id": denied_principal, "dependencies": (),
+                    })
+                    denied_handle = await start_source_verification(client, denied_reader, denied)
                     with pytest.raises(WorkflowFailureError):
                         await asyncio.wait_for(denied_handle.result(), timeout=20)
                     return denied.id

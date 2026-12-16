@@ -210,8 +210,12 @@ class KnowledgeRepository:
                 """,
                 (atom_id, atom.key, atom.origin.value),
             )
+            # Serialize edits without granting UPDATE on immutable atom identities.
+            self._connection.execute(
+                "SELECT pg_advisory_xact_lock(hashtextextended(%s, 1))", (str(atom_id),)
+            )
             identity = self._connection.execute(
-                "SELECT atom_key, origin FROM esku.knowledge_atom WHERE id = %s FOR UPDATE",
+                "SELECT atom_key, origin FROM esku.knowledge_atom WHERE id = %s",
                 (atom_id,),
             ).fetchone()
             if identity != (atom.key, atom.origin.value):

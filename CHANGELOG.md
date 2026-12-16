@@ -14,6 +14,10 @@
 - Added atomic visual map versions with concept coordinates and verified migration and backup restoration of the canonical records.
 - Added a Temporal workflow that resumes source verification after a worker and server restart and persists the receipt in PostgreSQL.
 - Added explicit external budget authorizations, atomic reservations, single dispatch claims and reconciliation against recorded model executions.
+- Added SCRAM service logins, role-specific grants, job ownership and bounded UTF-8 input. Kept untrusted document text separate from administrative actions.
+- Recorded verification dependencies, runtime estimates, priority, completion checks and retry limits. The restart test uses separate reader and worker identities.
+- Replayed revision, concept, atom and relationship events into Neo4j and sparse concept memberships into Qdrant. Tested the loss of Redis and recovery in a fresh generation after database restore.
+- Added a local runner that starts disposable services, checks for secrets and rejects skipped integration tests.
 
 ## 0.2.0 — NROKS project identity
 

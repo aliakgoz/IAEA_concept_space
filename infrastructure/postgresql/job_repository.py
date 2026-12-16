@@ -16,6 +16,11 @@ class JobRepository:
 
     def register(self, job: VerificationJob) -> VerificationState:
         job = VerificationJob.model_validate_json(job.model_dump_json())
+        for dependency_id in job.dependencies:
+            dependency = self.get(dependency_id)
+            if (dependency is None or dependency.status is not JobStatus.SUCCEEDED
+                    or dependency.job.principal_id != job.principal_id):
+                raise ValueError("Verification needs completed dependencies for the same principal")
         insert_record(self._connection, "verification_job", job)
         return self._require_job(job.id)
 

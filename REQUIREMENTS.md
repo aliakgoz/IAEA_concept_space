@@ -6,17 +6,17 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 |---|---|---:|---|---|---|
 | REQ-ARCH-001 | 1–3, 23–25 | 0 | Keep the system domain-independent and preserve all baseline capabilities. | Audit confirms no fixed subject restriction and maps all baseline sections. | Verified |
 | REQ-ARCH-002 | 17–19 | 9 | Verify stack compatibility, licensing and hardware; pin versions and document substitutions. | Compatibility and license review plus reproducible lock files. | Partial |
-| REQ-ARCH-003 | 19, 21 | 1 | Keep the core independent of UI and model providers; use modular local-first architecture. | Adapter and module boundary tests; local deployment runs. | Partial |
+| REQ-ARCH-003 | 19, 21 | 1 | Keep the core independent of UI and model providers; use modular local-first architecture. | Adapter and module boundary tests; local deployment runs. | Verified |
 | REQ-KNW-001 | 5, 7.1 | 1 | Implement every meta-ontology entity with stable identifiers. | Schema and migration tests cover all entity types. | Verified |
 | REQ-KNW-002 | 5.2–5.3 | 1 | Preserve original fragments and many-to-many fragment/atom/concept links. | Round-trip test with multiple sources and atoms. | Verified |
 | REQ-KNW-003 | 5.3 | 1 | Preserve proposition context, modality, negation, conditions, exceptions, units and quantities. | Structured extraction and persistence regression cases. | Partial |
 | REQ-KNW-004 | 5.1, 7.3 | 4 | Support multiple parents and arbitrary abstraction depth. | Graph tests with multi-parent and deep structures. | Pending |
 | REQ-DB-001 | 10 | 1 | Use PostgreSQL canonical records and immutable original object storage. | Canonical and object-store round-trip checks. | Verified |
-| REQ-DB-002 | 10 | 1 | Use Neo4j and Qdrant as rebuildable representations; Redis as cache only. | Rebuild derived stores from canonical records and compare. | Pending |
-| REQ-DB-003 | 10 | 1 | Implement durable event history, outbox synchronization and stable cross-store IDs. | Replay and failure-injection consistency tests. | Partial |
-| REQ-DB-004 | 10, 18 | 1 | Implement migrations, backups, restoration and reversible changes. | Restore and migration tests; original source integrity retained. | Partial |
-| REQ-SEC-001 | App A | 1 | Keep secrets out of source and provide authentication and authorization. | Secret scanning and access control tests. | Partial |
-| REQ-SEC-002 | App A | 1 | Treat document data as untrusted and protect parsing and model instructions. | Malicious document and prompt-injection regression tests. | Pending |
+| REQ-DB-002 | 10 | 1 | Use Neo4j and Qdrant as rebuildable representations; Redis as cache only. | Rebuild derived stores from canonical records and compare. | Verified |
+| REQ-DB-003 | 10 | 1 | Implement durable event history, outbox synchronization and stable cross-store IDs. | Replay and failure-injection consistency tests. | Verified |
+| REQ-DB-004 | 10, 18 | 1 | Implement migrations, backups, restoration and reversible changes. | Restore and migration tests; original source integrity retained. | Verified |
+| REQ-SEC-001 | App A | 1 | Keep secrets out of source and provide authentication and authorization. | Secret scanning and access control tests. | Verified |
+| REQ-SEC-002 | App A | 1 | Treat document data as untrusted and protect parsing and model instructions. | Malicious document and prompt-injection regression tests. | Partial |
 | REQ-SEC-003 | App A | 8 | Enforce access restrictions on sources, derived knowledge, graph, vectors, caches and model requests. | Cross-user leakage and restricted-provider tests. | Partial |
 | REQ-SEC-004 | App A | 8 | Provide audit, local-only routes, retention, deletion and rights controls. | Audit and deletion tests; licensing review. | Pending |
 | REQ-DOC-001 | 4.1 | 2 | Support PDF, DOCX, HTML, XML, text and extensible input adapters. | Representative files from every supported format import. | Pending |
@@ -77,7 +77,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-VAL-003 | 15 | 7 | Preserve contradictions and re-evaluate dependent inferences after changes. | Contradiction and dependency invalidation tests. | Partial |
 | REQ-VAL-004 | 15 | 8 | Provide expert review, uncertainty display, audit and reversible corrections. | Review workflow E2E and audit checks. | Pending |
 | REQ-OPS-001 | 16 | 8 | Display actual document, knowledge, validation, queue, cost, resource and performance metrics. | Dashboard values reconcile with telemetry. | Pending |
-| REQ-OPS-002 | 16 | 8 | Provide authorized administration of budgets, priorities, schedules, models and task controls. | Role and control integration tests. | Pending |
+| REQ-OPS-002 | 16 | 8 | Provide authorized administration of budgets, priorities, schedules, models and task controls. | Role and control integration tests. | Partial |
 | REQ-OPS-003 | 16 | 8 | Record every AI execution with model/config, references, time, usage and cost. | Execution log and ledger reconciliation tests. | Partial |
 | REQ-PER-001 | 18–20 | 9 | Benchmark processing, search, graph, model and spatial UI performance; measure actual hardware. | Reproducible benchmark report with real measurements. | Pending |
 | REQ-PER-002 | 9.3, 12.3, 18 | 9 | Scale incrementally without exhaustive comparisons or rendering full graph; distribute when justified. | Load tests and capacity analysis. | Pending |
@@ -94,8 +94,8 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-SEM-005 | 6.3; MASTER_PROMPT.md §7 | 3 | Require two-way entailment and applicability checks before proposing equivalence. Consider context before proposing contradiction. | One-way entailment and differing conditions do not produce equivalence or false contradiction. | Pending |
 | REQ-ONT-006 | 17 | 4 | Provide RDF, OWL and SKOS interchange and W3C PROV-O provenance with stable source and knowledge references. | Export fixtures validate against the selected representations and retain IDs, evidence links and provenance. | Pending |
 | REQ-SRH-005 | 13 | 5 | Combine retrieval rankings and filter results by scope, revision, source, language and validation. | Ranking and search API/UI tests verify every filter and combined results. | Pending |
-| REQ-SEC-005 | App A; MASTER_PROMPT.md §18 | 3 | Keep imported text as data and stop it from authorizing tool or external actions. | Tests verify document text cannot grant permissions or trigger tool calls or external dispatch. | Pending |
+| REQ-SEC-005 | App A; MASTER_PROMPT.md §18 | 3 | Keep imported text as data and stop it from authorizing tool or external actions. | Tests verify document text cannot grant permissions or trigger tool calls or external dispatch. | Partial |
 | REQ-SEC-006 | App A | 1 | Default database and service roles to least privilege. | Permission tests verify that each role has only the access needed for its operations. | Partial |
-| REQ-WFL-007 | 9.5; MASTER_PROMPT.md §12 | 1 | Persist job identity, context, input/output references, dependencies, resource estimates, priority, completion criteria, status and retry policy. | A restart test recovers the job and its metadata. | Partial |
+| REQ-WFL-007 | 9.5; MASTER_PROMPT.md §12 | 1 | Persist job identity, context, input/output references, dependencies, resource estimates, priority, completion criteria, status and retry policy. | A restart test recovers the job and its metadata. | Verified |
 | REQ-PER-003 | 18 | 9 | Allocate compute to available hardware and provide a CPU fallback where suitable. | Measured model/worker runs verify hardware allocation and supported CPU fallback. | Pending |
 | REQ-VAL-005 | 15, 23; PROJECT_SCOPE.md | 4 | Preserve source authority and applicability when assessing similarities across jurisdictions. | Cross-source cases preserve distinct obligations and do not infer regulatory equivalence from similarity. | Pending |

@@ -72,7 +72,15 @@
         "infrastructure/postgresql/job_repository.py",
         "infrastructure/postgresql/budget_ledger.py",
         "infrastructure/temporal/source_verification.py",
-        "workflows/source_verification.py"
+        "workflows/source_verification.py",
+        "core/source_traceability/text_input.py",
+        "core/verification_policy.py",
+        "infrastructure/postgresql/migrations/0006_service_access.sql",
+        "infrastructure/postgresql/migrations/0007_index_replay.sql",
+        "infrastructure/postgresql/services.py",
+        "infrastructure/index_replay.py",
+        "scripts/check_foundation.py",
+        "documentation/FOUNDATION_CHECKS.md"
       ],
       "test_refs": [
         "tests/test_source_records.py",
@@ -86,7 +94,10 @@
         "tests/test_canonical_entities.py",
         "tests/test_postgresql_canonical_entities.py",
         "tests/test_postgresql_budget_ledger.py",
-        "tests/test_temporal_source_verification.py"
+        "tests/test_temporal_source_verification.py",
+        "tests/test_service_access.py",
+        "tests/test_index_replay.py",
+        "tests/test_project_records.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -147,13 +158,23 @@
         {
           "id": "TASK-001-E",
           "title": "Authorized services, derived stores and foundation verification",
-          "status": "ready",
+          "status": "completed",
           "dependencies": [
             "TASK-001-B",
             "TASK-001-C",
             "TASK-001-D"
           ],
-          "acceptance": "Verify authenticated access, the untrusted input boundary, role permissions, replay/rebuild of derived stores, tested configuration and the foundation exit gate."
+          "acceptance": "Verify authenticated access, the untrusted input boundary, role permissions, replay/rebuild of derived stores, tested configuration and the foundation exit gate.",
+          "evidence": "Local gate passed on 2026-12-16. All 77 tests ran with six local services. See documentation/FOUNDATION_CHECKS.md and SESSION_HANDOVER.md. Stage 1 still has open acceptance items."
+        },
+        {
+          "id": "TASK-001-F",
+          "title": "Complete change history and continuous foundation checks",
+          "status": "ready",
+          "dependencies": [
+            "TASK-001-E"
+          ],
+          "acceptance": "Verify auditable before and after versions, actor, reason and reversal for relationship edits. Run the full local checks in continuous integration and record any remaining Stage 1 gaps against the register. Retain the source, workflow and index recovery tests."
         }
       ]
     },

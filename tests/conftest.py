@@ -203,3 +203,32 @@ def create_bucket(s3):
             for item in objects.get("Versions", []) + objects.get("DeleteMarkers", []):
                 s3.delete_object(Bucket=name, Key=item["Key"], VersionId=item["VersionId"])
             s3.delete_bucket(Bucket=name)
+
+
+@pytest.fixture
+def service_factory(source_database):
+    """Use fresh SCRAM logins on the disposable cluster. Keep passwords out of test output."""
+    from secrets import token_urlsafe
+
+    from pydantic import SecretStr
+
+    from infrastructure.postgresql.services import ServiceDatabase, provision_service
+
+    users = []
+
+    def make(service, principal_id=None, *, database=source_database):
+        user_id = principal_id or uuid4()
+        secret = SecretStr(token_urlsafe(40))
+        with psycopg.connect(database, autocommit=True) as admin:
+            login = provision_service(admin, service, user_id, secret)
+        users.append((database, sql.Identifier(login)))
+        dsn = make_conninfo(database, user=login, password=secret.get_secret_value())
+        return user_id, ServiceDatabase(SecretStr(dsn))
+
+    try:
+        yield make
+    finally:
+        for database, user in users:
+            with psycopg.connect(database, autocommit=True) as admin:
+                admin.execute(sql.SQL("DROP OWNED BY {}").format(user))
+                admin.execute(sql.SQL("DROP ROLE {}").format(user))

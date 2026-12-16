@@ -1,6 +1,6 @@
 # Session handover
 
-## Checkpoint 2026-12-13
+## Checkpoint 2026-12-16
 
 TASK-000 completed on the audit of architecture 1.1. TASK-001-A added source records, the initial PostgreSQL migration and an atomic revision outbox event. The source-record code and Python dependency lock are in the implementation branch. [Baseline audit](documentation/BASELINE_AUDIT.md) · [Traceability matrix](TRACEABILITY_MATRIX.md)
 
@@ -12,12 +12,14 @@ TASK-001-C2 adds migration 0004 for relationship versions, inference dependencie
 
 TASK-001-D adds migration 0005 for verification jobs and external budget reservations. The workflow verifies access and exact original bytes and retains its receipt. The ledger requires an explicit budget and commits each dispatch claim once. Model observations use the reservation ID to reconcile the hold. [Durable jobs and external budgets](documentation/DURABLE_JOBS.md)
 
+TASK-001-E adds migration 0006 for authenticated service profiles and migration 0007 for index replay. PostgreSQL remains the authority for delivery receipts and sparse concept coordinates. The local runner exercises all six services with temporary credentials. [Foundation checks](documentation/FOUNDATION_CHECKS.md)
+
 ## Next actions
 
-1. Read the repository instructions and current project records. Run the tests using the setup in README.md.
-2. Start TASK-001-E. Define authenticated service identities and least-privilege PostgreSQL roles for source, knowledge, worker and budget administration. Test the untrusted-input boundary and role permissions.
-3. Set up the initial derived-store rebuild path with the baseline Neo4j and Qdrant stores and non-authoritative cache. Verify event replay and recoverability against PostgreSQL.
-4. Complete Stage 1 job metadata and remaining acceptance checks before enabling acquisition. Preserve zero default external spend and condition provider dispatch on a committed budget claim.
+1. Read the project instructions, baseline and control files. Inspect the current branch. Reproduce the full check with `python scripts/check_foundation.py` using the documented binaries.
+2. Start TASK-001-F. Extend the existing immutable relationship versions with auditable change requests, prior references, actor, reason and restoration. Preserve historical IDs. Test concurrent edits, backward migration, failure recovery, exact evidence, inference dependencies and graph replay.
+3. Connect the local runner to continuous integration with a reviewed service setup and no paid model calls. Track binary provenance, the MinIO maintenance risk and actual runner results. Retain the requirement for a later Compose and production review.
+4. Recheck every Stage 1 row. Keep incomplete evidence for richer parser and model input protection, verified extraction, display and per-user derived access in the register. Keep source collection disabled until applicable rights are confirmed.
 
 ## Retained verification
 
@@ -29,5 +31,9 @@ TASK-001-D adds migration 0005 for verification jobs and external budget reserva
 - At TASK-001-C1, ran the full suite with the existing hash-locked Python environment, PostgreSQL 17.12, the loopback MinIO build and both administration clients. Result 41 passed with no skips. Exercised migration of pre-existing source rows, exact links to more than one source revision, competing edits, failed event writes and native PostgreSQL backup and restore of atom versions. Stopped both test servers after verification.
 - At TASK-001-C2, ran the full suite with the same local infrastructure. Result 51 passed with no skips. Tests persisted all 19 baseline relationship types, pinned inference dependencies to exact versions, validated execution provenance, rejected broken references and restored the new records from a PostgreSQL backup. Model and spatial values were test fixtures. Stopped the test servers after verification.
 - At TASK-001-D, installed the updated hash-locked Python dependencies and verified the Temporal CLI 1.10.2 archive SHA-256. Ran the full local suite with PostgreSQL 17.12, loopback MinIO, Temporal Server 1.32.3 and Python SDK 1.38.0. Result 57 passed with no skips. The restart test interrupted a running activity with a temporary storage failure, restarted the Temporal server and worker, and recovered the same run. Budget tests verified zero allowance, racing requests, a single committed claim and restoration of a pending hold followed by reconciliation. The local services were stopped after verification.
+
+- At TASK-001-E, installed all 39 locked packages with hash verification in a clean Python 3.12.16 environment. The dependency check passed. The disposable local runner scanned the working tree and current branch history with Gitleaks 8.30.1. It reported no findings. The suite passed 77 tests with no skips and stopped the services.
+- Six fresh PostgreSQL SCRAM logins passed positive and negative access checks. An authenticated reader retained its revision grant in a restored database. Revocation prevented another object read. A text fixture that contained instructions and a fake tool request created no grant, job, execution or budget.
+- The Temporal restart recovered the original job with a completed dependency, nondefault priority and runtime estimate. Replay survived an interrupted vector write, a lost database acknowledgment and a late commit. A fresh generation from a PostgreSQL backup reproduced the expected graph and concept coordinates while the Redis write failed. Missing collections and missing graph generations require a fresh rebuild.
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

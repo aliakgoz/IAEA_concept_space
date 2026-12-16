@@ -14,7 +14,7 @@ Register referenced concepts and source statements before saving an atom. `Knowl
 
 Use `get_atom` to read the current or a numbered version and `atom_history` to read the links between versions. A history record identifies the prior and next version, actor, reason and time. Each version retains the proposition, original statements, origin, model reference and validation state that applied to it. `restore_atom` copies an earlier version into a new version and records the version it restored. The history, outbox and retained source evidence accompany the PostgreSQL backup.
 
-These methods are for trusted service and development connections. Service authentication, derived-record authorization, concept evolution and independent review have their own tasks in the implementation plan. [Task queue](../TASK_QUEUE.json) · [Test setup](../README.md#verify-the-source-records)
+Use an authenticated KNOWLEDGE connection and its registered principal as the atom actor. The [service guide](FOUNDATION_CHECKS.md) describes database permissions and the private index projection. User-facing derived-record authorization, concept evolution and independent review remain in the implementation plan. [Task queue](../TASK_QUEUE.json) · [Test setup](../README.md#verify-the-source-records)
 
 ## Relationship and inference records
 

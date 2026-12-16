@@ -10,7 +10,7 @@ The initial corpus consists of eligible public IAEA publications. Later sources 
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status** — Stage 0 audit and the Stage 1 canonical data model are complete. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. See [PROJECT_STATE.md](PROJECT_STATE.md) for the remaining Stage 1 work.
+**Current status** — Stage 0 audit and the Stage 1 canonical data model are complete. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. Authenticated services and replay into private Neo4j, Qdrant and Redis instances passed local checks. [Project state](PROJECT_STATE.md) lists the open Stage 1 requirements.
 
 ## Start with these files
 
@@ -26,6 +26,7 @@ NROKS is an independent research initiative. It is not an official product or in
 | documentation/SOURCE_ARCHIVE.md | Original storage, source access and cross-store restore |
 | documentation/KNOWLEDGE_RECORDS.md | Canonical propositions, evidence and atom versions |
 | documentation/DURABLE_JOBS.md | Temporal recovery and external budget reservations |
+| documentation/FOUNDATION_CHECKS.md | Service accounts, untrusted text, index rebuild and the full local test command |
 | IMPLEMENTATION_PLAN.md | Staged implementation and exit gates |
 | TASK_QUEUE.json | Machine-readable persistent implementation backlog |
 | PROJECT_STATE.md | Verified current state |
@@ -52,10 +53,12 @@ python -m pip install --require-hashes -r requirements.lock
 python -m pytest -q
 ```
 
-To run the PostgreSQL integration tests, use a disposable local server with an administrative role that can create test databases and temporary roles. Include matching PostgreSQL `pg_dump` and `psql` clients in `PATH` for restore tests. The tests create uniquely named databases and remove them after each case.
+The default test run skips integrations when their services are absent. For the full check, install the local test binaries and set `ESKU_NEO4J_DIST` as described in [Foundation checks](documentation/FOUNDATION_CHECKS.md). Run `python scripts/check_foundation.py` to create disposable services, scan for secrets and reject skipped tests.
+
+To run the PostgreSQL integration tests, use a disposable local server with an administrative role that can create test databases and temporary roles. Include matching PostgreSQL `pg_dump` and `psql` clients in `PATH` for restore tests. Use SCRAM authentication for the temporary logins. Supply the administrator password in private configuration. The tests create uniquely named databases and remove them after each case.
 
 ```sh
-ESKU_TEST_POSTGRES_DSN='host=127.0.0.1 dbname=postgres port=5432' python -m pytest -q
+ESKU_TEST_POSTGRES_DSN='host=127.0.0.1 dbname=postgres port=5432 sslmode=disable require_auth=scram-sha-256' python -m pytest -q
 ```
 
 For a manual PostgreSQL smoke test, configure connection settings for an empty UTF-8 development database. Apply migrations in order.
@@ -66,6 +69,8 @@ psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0002_original
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0003_knowledge_records.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0004_canonical_entities.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0005_jobs_and_budget.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0006_service_access.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0007_index_replay.sql
 ```
 
 ```python

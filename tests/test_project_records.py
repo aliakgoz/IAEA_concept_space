@@ -1,4 +1,6 @@
+import ast
 import json
+import sys
 import re
 from graphlib import TopologicalSorter
 from pathlib import Path
@@ -62,3 +64,16 @@ def test_source_documents_are_covered_by_the_baseline_audit():
             identifiers = set(re.findall(_REQUIREMENT_ID, row))
             assert identifiers
             assert identifiers <= registered
+
+
+def test_core_has_no_provider_ui_or_storage_imports():
+    allowed = sys.stdlib_module_names | {"core", "pydantic"}
+    for path in (_ROOT / "core").rglob("*.py"):
+        for statement in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(statement, ast.Import):
+                modules = [item.name for item in statement.names]
+            elif isinstance(statement, ast.ImportFrom) and statement.module and not statement.level:
+                modules = [statement.module]
+            else:
+                continue
+            assert {module.split(".")[0] for module in modules} <= allowed, str(path)
