@@ -72,6 +72,7 @@ class Concept(IdentifiedRecord):
 
 class Origin(StrEnum):
     ORIGINAL_SOURCE = "original_source"
+    RULE_EXTRACTED = "rule_extracted"
     AI_EXTRACTED = "ai_extracted"
     AI_INFERRED = "ai_inferred"
 
@@ -145,7 +146,7 @@ class KnowledgeAtom(IdentifiedRecord):
     @model_validator(mode="after")
     def check_model_provenance(self) -> Self:
         if (self.origin is Origin.ORIGINAL_SOURCE) != (self.model is None):
-            raise ValueError("AI-derived atoms require model provenance. Original-source atoms use their source")
+            raise ValueError("Derived atoms require model provenance. Original-source atoms use their source")
         return self
 
     @property

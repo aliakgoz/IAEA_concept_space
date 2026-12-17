@@ -23,6 +23,10 @@
 - Added the Foundation workflow for isolated service checks on GitHub. Verified migration from sparse history, rejected incomplete evidence and reproduced a reversed relationship in a new index generation.
 - Recorded the IAEA references on the illustrative site separately from the count of imported publications.
 
+- Restricted index replay to assigned generations, pre-created Qdrant collections and Redis membership keys. The private graph writer accepts only canonical event identifiers and generation checks over authenticated TLS.
+- Added controlled English extraction with explicit rule provenance and a permission-checked offline selector. Verified 17 local Stage 1 requirements.
+- Registered 18 IAEA bibliographic editions with publisher links and added literal catalogue search. Verified duplicate handling, rollback and restore without registering full texts or granting processing permissions.
+
 ## 0.2.0 — NROKS project identity
 
 - Defined Nuclear and Radiation Open Knowledge Space (NROKS) as the project and retained ESKU as its underlying architecture.

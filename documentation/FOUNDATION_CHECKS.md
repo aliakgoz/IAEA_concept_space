@@ -42,11 +42,11 @@ bash scripts/run_ci.sh "$root"
 
 The [installer](../scripts/ci_services.sh) requires a new target directory outside the checkout. It checks archive SHA-256 values, builds PostgreSQL and Redis, and builds the unmodified MinIO module with Go 1.24.8, a pinned module digest and the Go checksum database. It also installs the MinIO client, Neo4j, Qdrant, Temporal and Gitleaks. A local archive cache in `ESKU_CI_ARCHIVES` uses the same digest checks. The [runner](../scripts/run_ci.sh) installs hash-locked dependencies in a virtual environment, checks the dependency set and runs the full local command. Discard the runner after use.
 
-[Run 49996150336](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49996150336) passed all 84 tests at commit `9478c08` with upstream MinIO. The subsequent internal review test brings the local total to 85. The restricted local host uses the [loopback test build](SOURCE_ARCHIVE.md) because it denies network interface enumeration. These tests use controlled fixtures. The Compose profile, deployment licensing, and browser tests for the future explorer remain open.
+[Run 49996150336](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49996150336) passed all 84 tests at commit `9478c08` with upstream MinIO. The [internal review run](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49997593091) passed 85 tests. See the [latest checkpoint](../SESSION_HANDOVER.md) for subsequent results. The restricted local host uses the [loopback test build](SOURCE_ARCHIVE.md) because it denies network interface enumeration. These tests use controlled fixtures. The Compose profile, deployment licensing, and browser tests for the future explorer remain open.
 
 ## Database access
 
-Back up the database and original objects before an upgrade. Apply migrations 0001 through 0008 as the schema owner. Migration 0006 binds each service to a dedicated PostgreSQL login and principal UUID. Migration 0007 adds concept dimensions, extends the outbox and backfills existing concepts and relationship versions. Migration 0008 preserves prior relationship identities and adds [auditable edits and restoration](KNOWLEDGE_RECORDS.md#edit-or-restore-a-relationship). Migrate before switching the starter and worker to their service accounts. Review and retire any prior manual grants to the two-argument original lookup. The migration does not revoke existing administrator grants.
+Back up the database and original objects before an upgrade. Apply migrations 0001 through 0011 as the schema owner. Migration 0006 binds each service to a dedicated PostgreSQL login and principal UUID. Migration 0007 adds concept dimensions, extends the outbox and backfills existing concepts and relationship versions. Migration 0008 preserves prior relationship identities and adds [auditable edits and restoration](KNOWLEDGE_RECORDS.md#edit-or-restore-a-relationship). Migration 0009 restricts index receipts. Migration 0010 records rule-derived atoms. Migration 0011 adds a separate public citation catalogue. Migrate before switching the starter and worker to their service accounts. Review and retire any prior manual grants to the two-argument original lookup. The migration does not revoke existing administrator grants.
 
 Configure [SCRAM authentication](https://www.postgresql.org/docs/17/auth-password.html) and a separate login per principal. Only the administrator calls `provision_service(admin, service, principal_id, password)` in [services.py](../infrastructure/postgresql/services.py). Supply a generated secret as a Pydantic `SecretStr`. Keep the returned login and its secret in private configuration. The provisioner refuses an existing login. PostgreSQL stores a SCRAM verifier. Disable access through PostgreSQL account management and close active connections when revoking a login.
 
@@ -59,9 +59,11 @@ Create `ServiceDatabase(SecretStr(dsn))` with an explicit host, database and use
 | READER | Use `read_original` with a revision UUID and a read-only object store. Register and inspect the principal's own jobs. Bind the run ID once. |
 | WORKER | Read verification requests, advance job status and look up an original for a running job. Successful completion checks the current grant and expected fingerprint. |
 | BUDGET_ADMIN | Register an authorization in the principal's own name and read budgets. No counter updates or dispatch. |
-| INDEXER | Read the internal projection view and record delivery receipts. Source text, execution prompts and grants are excluded. |
+| INDEXER | Read the projection view and record receipts for assigned generations. Source text, prompts and grants are excluded. |
+| GRAPH_READER | Read only the internal projection view to resolve canonical events. |
+| CATALOGUE | Read and insert [public bibliographic entries](IAEA_CATALOGUE.md). |
 
-Use `SourceRepository.grant_original_read` and `revoke_original_read` from the trusted administration path. The reader cannot choose a principal for the lookup. The worker checks the principal of a stored job. The six service profiles have no grant to the older two-argument lookup or the reservation table. Live provider dispatch remains disabled.
+Use `SourceRepository.grant_original_read` and `revoke_original_read` from the trusted administration path. The reader cannot choose a principal for the lookup. The worker checks the principal of a stored job. The application service profiles have no grant to the older two-argument lookup or the reservation table. Live provider dispatch remains disabled.
 
 A database dump includes service mappings and permissions. Back up cluster roles separately under administrator control. Ensure corresponding roles exist when restoring grants on another cluster. The restore test uses two databases in one isolated cluster. Keep the original database and objects available during migration. For rollback, stop new writers, retain all new records and restore into a separate database for reconciliation.
 
@@ -71,23 +73,41 @@ Pass only the supplied byte stream to the untrusted input channel in `import_pla
 
 ## Replay a generation
 
-Keep all three derived services on a private test host. The local profile uses authenticated Neo4j Bolt and Redis on loopback and verifies the Qdrant HTTPS certificate. It uses dedicated test instances. No derived data is exposed to users. Configure these private settings outside Git.
+Keep the services on an isolated local host. Use three separate credential sets. The [test fixture](../tests/test_index_replay.py) shows the setup with disposable databases. The harness alone receives all test secrets so that it can verify the results and clean up.
+
+### Trusted provisioning
+
+1. Apply migrations through 0011. Provision an INDEXER and a separate GRAPH_READER login. Use a fresh UUID for a full rebuild and retain it for retries.
+2. As the administrator, call `assign_generation(admin, generation, indexer_principal)` from [index_setup.py](../infrastructure/index_setup.py). After migration 0009, explicitly assign each existing generation before resuming it. The migration keeps older receipts. Remove the assignment to deny further receipt access.
+3. On a dedicated Qdrant instance, enable TLS and `QDRANT__SERVICE__JWT_RBAC=true`. Use `prepare_vectors(qdrant_admin, generation)` once for a new generation. Supply `vector_token(SecretStr(admin_key), generation)` to the worker. This [collection grant](https://qdrant.tech/documentation/security/#granular-access-api-keys) expires after 15 minutes by default. Refresh it before expiry. Keep the admin key in provisioning.
+4. Call `provision_cache(redis_admin, generation)` to set up a generation-specific [Redis ACL](https://redis.io/docs/latest/commands/acl-setuser/). Give its returned password to the replay process. It can use SET only under its membership prefix. Retire obsolete ACL users and close old sessions during rotation.
+
+### Trusted graph writer
+
+Use a private Neo4j Community instance. Only the trusted writer and administrator have the Bolt credentials. The writer retains broad native database access on this edition, so isolate it from the replay process. The replay client can check for its generation or submit an event number. The writer retrieves the event through GRAPH_READER and applies fixed, parameterized queries. It rejects another generation, arbitrary query text, unknown events and invalid credentials.
+
+Configure `ESKU_GRAPH_READER_DSN`, `ESKU_NEO4J_PORT`, `ESKU_NEO4J_PASSWORD`, `ESKU_GRAPH_CERT`, `ESKU_GRAPH_KEY` and a fresh `ESKU_GRAPH_TOKEN` of 32 random bytes encoded as lowercase hexadecimal. Use a certificate valid for 127.0.0.1. Run the writer under a dedicated account. In the following commands, `generation` and `port` identify the assigned UUID and local TLS listener.
+
+```sh
+python -m infrastructure.graph_writer --generation "$generation" --port "$port"
+```
+
+### Replay process
+
+Do not pass setup secrets, the graph private key, the Bolt password or the Qdrant administrator key into this process. Configure only the following private values.
 
 | Setting | Value |
 |---|---|
-| ESKU_INDEXER_DSN | PostgreSQL connection string for the INDEXER login |
-| ESKU_NEO4J_PORT, ESKU_NEO4J_PASSWORD | Bolt listener and password for the dedicated local Neo4j test instance |
-| ESKU_QDRANT_PORT, ESKU_QDRANT_API_KEY, ESKU_QDRANT_CA | HTTPS port, private API key and trusted certificate file for 127.0.0.1 |
-| ESKU_REDIS_PORT, ESKU_REDIS_PASSWORD | Local Redis listener and password |
-
-Choose a fresh UUID for each full rebuild. Keep that UUID for incremental batches or retries.
+| ESKU_INDEXER_DSN, ESKU_INDEX_GENERATION | Assigned PostgreSQL login and generation UUID |
+| ESKU_GRAPH_PORT, ESKU_GRAPH_CA, ESKU_GRAPH_TOKEN | Local TLS port, certificate trust file and generation-specific credential |
+| ESKU_QDRANT_PORT, ESKU_QDRANT_TOKEN, ESKU_QDRANT_CA | Local HTTPS port, short-lived collection token and certificate trust file |
+| ESKU_REDIS_PORT, ESKU_REDIS_PASSWORD | Local Redis port and password for the scoped user |
 
 ```sh
-generation="$(python -c 'import uuid; print(uuid.uuid4())')"
-python -m infrastructure.index_replay --generation "$generation" --limit 100
+python -m infrastructure.index_replay --generation "$ESKU_INDEX_GENERATION" --limit 100
 ```
 
-Run the second command again until it reports zero deliveries. Each pass checks for earlier event IDs that committed late. PostgreSQL serializes each generation's delivery and records a receipt only after the graph and any applicable vector have been written. If either store fails, repeat the batch with the same generation. Neo4j merges the same identifiers and Qdrant upserts the same atom event. The Redis cache expires after five minutes and is optional during replay.
+Run this command again until it reports zero deliveries. Each pass checks for earlier event IDs that committed late. PostgreSQL serializes each generation's delivery and records a receipt only after the graph and any applicable vector have been written. If either store fails, repeat the batch with the same generation. Neo4j merges the same identifiers and Qdrant upserts the same atom event. The Redis cache expires after five minutes and is optional during replay.
 
 The graph represents revisions, concepts, atom versions, their evidence revisions, explicit concept links and directed relationship versions. Use the canonical records for scope, conditions, evidence roles and validation. Each Qdrant point uses the UUID of an immutable atom event. Its sparse coordinates indicate exact concept memberships. An atom without memberships has no point. Model embeddings, ranking quality and search remain in Stage 3. Visual coordinates are excluded.
 

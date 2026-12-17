@@ -1,6 +1,6 @@
 # Project state
 
-**Current state** — Stage 0 audit complete. Stage 1 source foundation in progress. Checkpoint 2026-12-17.
+**Current state** — Stage 0 audit and local Stage 1 foundation checks complete. Stage 2 document processing in progress. Checkpoint 2026-12-17.
 
 - TASK-000 mapped the reference architecture, both appendices, the master prompt and NROKS scope. The audit recorded added requirements, available hardware and integration risks. [Baseline audit](documentation/BASELINE_AUDIT.md)
 - TASK-001-A implements stable document, revision and fragment IDs, payload fingerprints and exact UTF-8 text anchors. PostgreSQL stores these records with a transactional revision outbox event. A repeated write of the same record makes no extra event. A conflicting payload with the same ID is rejected.
@@ -11,11 +11,14 @@
 - TASK-001-E implements six authenticated PostgreSQL service profiles, bounded plain-text input, verification job metadata and replay into private local indexes. [Foundation checks](documentation/FOUNDATION_CHECKS.md)
 - At TASK-001-E the clean local run passed 77 tests with no skips. PostgreSQL 17.12, MinIO, Temporal Server 1.32.3, Neo4j 5.26.35, Qdrant 1.20.4 and Redis 8.12.2 ran locally. A new index generation from a PostgreSQL backup reproduced five nodes, six edges and two sparse membership vectors from the test fixture. [Session handover](SESSION_HANDOVER.md)
 - TASK-001-F preserves relationship change history through edits, reversal, database recovery and index replay. The [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact records. The [first hosted run](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49996150336) passed 84 tests. The suite with the review command passed 85 locally without skips.
-- The [register](REQUIREMENTS.md) has 14 verified and three partial Stage 1 requirements. TASK-001-G covers structured extraction (REQ-KNW-003), untrusted parser and model inputs (REQ-SEC-002), and restricted derived service accounts (REQ-SEC-006). [Task queue](TASK_QUEUE.json) · [Implementation branch](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
+- TASK-001-G completes local acceptance for the 17 Stage 1 [requirements](REQUIREMENTS.md). Controlled English test clauses retain their original meaning fields after persistence. The local selector is limited to the supplied evidence. The replay process uses restricted graph, vector and cache operations. The trusted Neo4j writer is isolated from replay. Production roles and live model tests remain open.
+- TASK-002-A adds the first [searchable IAEA catalogue](documentation/IAEA_CATALOGUE.md). The combined suite passed 110 tests locally without skips. TASK-002-B is ready for authorized file intake and page anchors. [Task queue](TASK_QUEUE.json) · [Draft pull request](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
 
 ## IAEA coverage
 
-As of 2026-12-17, the research corpus contains **zero imported IAEA publications**. No IAEA full text has been processed, indexed or used for automatic extraction. The service tests use fixtures. The [introduction site](https://nroks.aliakgoz.chatgpt.site/) is a separate static demonstration. Its second version has 15 curated concepts and 17 connections. It cites 11 distinct publications.
+The 2026-12-17 pilot registered **18 citations, zero full texts and zero extracted IAEA claims** in a local PostgreSQL database. Repeating the import inserted zero records. A title search for “safety case” returned GSG-3, SSG-23 and IAEA-TECDOC-1814. All seven GSR parts are present. The catalogue contains no abstracts or publication text. It has no collection or model permissions.
+
+The [introduction site](https://nroks.aliakgoz.chatgpt.site/) remains a separate static demonstration. Its second version has 15 curated concepts and 17 connections. It cites 11 of the 18 catalogued editions.
 
 | Map topic | References in the demonstration | Concept count |
 |---|---|---|

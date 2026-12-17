@@ -116,7 +116,7 @@ def run_services(directory: Path, stack: ExitStack) -> dict[str, str]:
         "Qdrant", http, [executable("qdrant"), "--disable-telemetry"],
         QDRANT__SERVICE__HOST="127.0.0.1", QDRANT__SERVICE__HTTP_PORT=str(http),
         QDRANT__SERVICE__GRPC_PORT=str(grpc), QDRANT__SERVICE__API_KEY=key,
-        QDRANT__SERVICE__ENABLE_TLS="true", QDRANT__TLS__CERT=str(directory / "qdrant.pem"),
+        QDRANT__SERVICE__JWT_RBAC="true", QDRANT__SERVICE__ENABLE_TLS="true", QDRANT__TLS__CERT=str(directory / "qdrant.pem"),
         QDRANT__TLS__KEY=str(directory / "qdrant.key"),
     )
     env.update(ESKU_TEST_QDRANT_PORT=str(http), ESKU_TEST_QDRANT_API_KEY=key,

@@ -5,13 +5,11 @@ import json
 import logging
 import os
 from contextlib import contextmanager
-from dataclasses import dataclass
 from importlib.metadata import version
 from ssl import create_default_context
 from typing import Iterator
 from uuid import UUID
 
-from neo4j import Driver, GraphDatabase
 from psycopg import Connection
 from psycopg.rows import class_row
 from pydantic import SecretStr
@@ -19,37 +17,17 @@ from qdrant_client import QdrantClient, models
 from qdrant_client.common.version_check import is_compatible
 from redis import Redis, RedisError
 
+from infrastructure.graph_writer import GraphClient, ProjectionEvent
 from infrastructure.postgresql.services import Service, ServiceDatabase
 
 _LOG = logging.getLogger(__name__)
 _MEMBERSHIP = "concepts"
 
 
-@dataclass(frozen=True)
-class ProjectionEvent:
-    id: int
-    event_type: str
-    revision_id: UUID | None
-    concept_id: UUID | None
-    atom_event_id: UUID | None
-    atom_id: UUID | None
-    atom_version: int | None
-    concepts: list[UUID]
-    dimensions: list[int]
-    revisions: list[UUID]
-    relationship_id: UUID | None
-    relationship_version: int | None
-    relationship_type: str | None
-    source_kind: str | None
-    source_id: UUID | None
-    target_kind: str | None
-    target_id: UUID | None
-
-
 class LocalIndexes:
     """Use dedicated, private stores. No user-facing queries run on these clients."""
 
-    def __init__(self, graph: Driver, vectors: QdrantClient, cache: Redis, generation: UUID):
+    def __init__(self, graph: GraphClient, vectors: QdrantClient, cache: Redis, generation: UUID):
         self.graph = graph
         self.vectors = vectors
         self.cache = cache
@@ -58,61 +36,12 @@ class LocalIndexes:
 
     def prepare(self, *, resumed: bool) -> None:
         if not self.vectors.collection_exists(self.collection):
-            if resumed:
-                raise RuntimeError("Missing vector collection. Rebuild with a fresh generation")
-            self.vectors.create_collection(
-                self.collection, vectors_config={},
-                sparse_vectors_config={_MEMBERSHIP: models.SparseVectorParams()},
-            )
-        if resumed:
-            rows, _, _ = self.graph.execute_query(
-                "MATCH (n:EskuRecord {generation: $generation}) RETURN n.uid LIMIT 1",
-                generation=str(self.generation), database_="neo4j",
-            )
-            if not rows:
-                raise RuntimeError("Missing graph generation. Rebuild with a fresh generation")
+            raise RuntimeError("Missing vector collection. Provision or rebuild with a fresh generation")
+        if resumed and not self.graph.has_records():
+            raise RuntimeError("Missing graph generation. Rebuild with a fresh generation")
 
     def write_graph(self, event: ProjectionEvent) -> None:
-        if event.event_type == "knowledge_atom_changed":
-            query = """
-                MERGE (a:EskuRecord {generation: $generation, kind: 'atom', uid: $uid})
-                SET a.atom_id = $atom, a.version = $version
-                FOREACH (cid IN $concepts |
-                    MERGE (c:EskuRecord {generation: $generation, kind: 'concept', uid: cid})
-                    MERGE (a)-[:ABOUT]->(c))
-                FOREACH (rid IN $revisions |
-                    MERGE (r:EskuRecord {generation: $generation, kind: 'revision', uid: rid})
-                    MERGE (a)-[:EVIDENCE_REVISION]->(r))
-            """
-            params = {
-                "uid": str(event.atom_event_id), "atom": str(event.atom_id),
-                "version": event.atom_version, "concepts": list(map(str, event.concepts)),
-                "revisions": list(map(str, event.revisions)),
-            }
-        elif event.event_type == "relationship_registered":
-            query = """
-                MERGE (s:EskuRecord {generation: $generation, kind: $src_kind, uid: $src})
-                MERGE (t:EskuRecord {generation: $generation, kind: $dst_kind, uid: $dst})
-                MERGE (s)-[e:RELATION {uid: $uid}]->(t)
-                SET e.relationship_type = $rel, e.version = $version
-            """
-            params = {
-                "src_kind": event.source_kind, "src": str(event.source_id),
-                "dst_kind": event.target_kind, "dst": str(event.target_id),
-                "uid": str(event.relationship_id), "rel": event.relationship_type,
-                "version": event.relationship_version,
-            }
-        elif event.event_type in ("source_revision_registered", "concept_registered"):
-            query = "MERGE (:EskuRecord {generation: $generation, kind: $kind, uid: $uid})"
-            params = {
-                "kind": "revision" if event.revision_id else "concept",
-                "uid": str(event.revision_id or event.concept_id),
-            }
-        else:
-            raise ValueError("Unknown outbox event type")
-        self.graph.execute_query(
-            query, parameters_={**params, "generation": str(self.generation)}, database_="neo4j",
-        )
+        self.graph.apply(event.id)
 
     def write_vector(self, event: ProjectionEvent) -> None:
         if len(event.dimensions) != len(event.concepts):
@@ -175,6 +104,10 @@ def replay(database: ServiceDatabase, indexes: LocalIndexes, *, limit: int = 100
                     "SELECT pg_advisory_xact_lock(hashtextextended(%s, 2))", (str(indexes.generation),)
                 )
                 if delivered == 0:
+                    if not connection.execute(
+                        "SELECT esku.assigned_projection(%s)", (indexes.generation,)
+                    ).fetchone()[0]:
+                        raise PermissionError("No assignment for this generation")
                     (resumed,) = connection.execute(
                         "SELECT EXISTS (SELECT 1 FROM esku.projection_receipt WHERE generation = %s)",
                         (indexes.generation,),
@@ -210,16 +143,18 @@ def local_indexes(generation: UUID, *, prefix: str = "ESKU_") -> Iterator[LocalI
             raise ValueError(f"Invalid {name}")
         return value
 
-    with (
-        GraphDatabase.driver(
-            f"bolt://127.0.0.1:{port('NEO4J_PORT')}",
-            auth=("neo4j", setting("NEO4J_PASSWORD")), connection_timeout=5,
-        ) as graph,
-        Redis(host="127.0.0.1", port=port("REDIS_PORT"), password=setting("REDIS_PASSWORD"),
-              socket_timeout=2, socket_connect_timeout=2) as cache,
-    ):
+    if UUID(setting("INDEX_GENERATION")) != generation:
+        raise PermissionError("Wrong generation for these credentials")
+    graph = GraphClient(
+        port("GRAPH_PORT"), generation, SecretStr(setting("GRAPH_TOKEN")),
+        create_default_context(cafile=setting("GRAPH_CA")),
+    )
+    with Redis(
+        host="127.0.0.1", port=port("REDIS_PORT"), username=f"esku_{generation.hex}",
+        password=setting("REDIS_PASSWORD"), socket_timeout=2, socket_connect_timeout=2,
+    ) as cache:
         vectors = QdrantClient(
-            host="127.0.0.1", port=port("QDRANT_PORT"), https=True, api_key=setting("QDRANT_API_KEY"),
+            host="127.0.0.1", port=port("QDRANT_PORT"), https=True, api_key=setting("QDRANT_TOKEN"),
             verify=create_default_context(cafile=setting("QDRANT_CA")), timeout=10, trust_env=False,
             check_compatibility=False,
         )

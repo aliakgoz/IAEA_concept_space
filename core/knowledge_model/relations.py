@@ -67,6 +67,8 @@ class Relationship(IdentifiedRecord):
 
     @model_validator(mode="after")
     def require_model_provenance(self) -> Self:
+        if self.origin is Origin.RULE_EXTRACTED:
+            raise ValueError("Rule extraction currently applies to atoms only")
         if self.origin is not Origin.ORIGINAL_SOURCE and self.model_execution_id is None:
             raise ValueError("An AI relationship requires a model execution reference")
         return self

@@ -30,7 +30,7 @@
       "id": "TASK-001",
       "title": "Knowledge foundation",
       "priority": 95,
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "TASK-000"
       ],
@@ -85,7 +85,12 @@
         "infrastructure/review_relationship.py",
         "scripts/ci_services.sh",
         "scripts/run_ci.sh",
-        ".github/workflows/foundation.yml"
+        ".github/workflows/foundation.yml",
+        "core/source_traceability/extraction.py",
+        "infrastructure/graph_writer.py",
+        "infrastructure/index_setup.py",
+        "infrastructure/postgresql/migrations/0009_projection_access.sql",
+        "infrastructure/postgresql/migrations/0010_rule_extraction.sql"
       ],
       "test_refs": [
         "tests/test_source_records.py",
@@ -102,7 +107,8 @@
         "tests/test_temporal_source_verification.py",
         "tests/test_service_access.py",
         "tests/test_index_replay.py",
-        "tests/test_project_records.py"
+        "tests/test_project_records.py",
+        "tests/test_extraction.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -185,11 +191,12 @@
         {
           "id": "TASK-001-G",
           "title": "Verify restricted index access, untrusted inputs and structured extraction",
-          "status": "ready",
+          "status": "completed",
           "dependencies": [
             "TASK-001-F"
           ],
-          "acceptance": "Verify least privilege for derived services including denial of unrelated operations (REQ-SEC-006). Exercise hostile parser inputs and embedded model instructions without external dispatch (REQ-SEC-002). Compare extracted context, scope, modality, negation, conditions, exceptions, units and quantities with expected values after persistence (REQ-KNW-003). Retain full recovery tests and report open Stage 1 evidence."
+          "acceptance": "Verify least privilege for derived services including denial of unrelated operations (REQ-SEC-006). Exercise hostile parser inputs and embedded model instructions without external dispatch (REQ-SEC-002). Compare extracted context, scope, modality, negation, conditions, exceptions, units and quantities with expected values after persistence (REQ-KNW-003). Retain full recovery tests and report open Stage 1 evidence.",
+          "evidence": "2026-12-17. Four controlled-language persistence cases, negative parsing and selection tests, restricted replay and old-login migration tests passed. See TRACEABILITY_MATRIX.md and SESSION_HANDOVER.md."
         }
       ]
     },
@@ -197,7 +204,7 @@
       "id": "TASK-002",
       "title": "Universal document processing",
       "priority": 90,
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
         "TASK-001"
       ],
@@ -213,10 +220,38 @@
         "REQ-DOC-008"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
-      "implementation_refs": [],
-      "test_refs": [],
+      "implementation_refs": [
+        "core/knowledge_model/bibliography.py",
+        "data/iaea/publications.jsonl",
+        "infrastructure/publications.py",
+        "infrastructure/postgresql/migrations/0011_bibliography.sql",
+        "documentation/IAEA_CATALOGUE.md"
+      ],
+      "test_refs": [
+        "tests/test_publications.py"
+      ],
       "blockers": [],
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": "TASK-002-A",
+          "title": "Register and search reviewed IAEA citations",
+          "status": "completed",
+          "dependencies": [
+            "TASK-001"
+          ],
+          "acceptance": "Register real bibliographic editions separately from publication content and grants. Verify input checks, exact search, safe retries, conflict rollback and restore.",
+          "evidence": "2026-12-17. The pilot added 18 citations and zero publication texts. The exact repeat added no rows. See documentation/IAEA_CATALOGUE.md."
+        },
+        {
+          "id": "TASK-002-B",
+          "title": "Import authorized original files with verified page anchors",
+          "status": "ready",
+          "dependencies": [
+            "TASK-002-A"
+          ],
+          "acceptance": "Verify file-specific permission before collection. Link an authorized source revision to a citation, preserve the original object, record the parser version and quality, and verify exact page and paragraph locations. Use a permitted fixture while publication rights are unresolved. Test duplicate imports, changed revisions and malformed files."
+        }
+      ]
     },
     {
       "id": "TASK-003",

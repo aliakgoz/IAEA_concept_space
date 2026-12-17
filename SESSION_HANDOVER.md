@@ -16,12 +16,16 @@ TASK-001-E adds migration 0006 for authenticated service profiles and migration 
 
 TASK-001-F adds migration 0008, attributed edits, exact restoration, an [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) and the [Foundation workflow](.github/workflows/foundation.yml). The [IAEA coverage table](PROJECT_STATE.md#iaea-coverage) records 11 references in the site demonstration and zero documents in the research corpus. No production or site deployment was part of this task.
 
+TASK-001-G adds migrations 0009 and 0010. The local service tests cover restricted replay and privileged setup, authenticated graph writes, explicit receipt assignments and recovery. Controlled English extraction stores proposed atoms under their own rule origin. The selection interface makes no model calls.
+
+TASK-002-A adds migration 0011 and an independent [IAEA catalogue](documentation/IAEA_CATALOGUE.md). The pilot registered 18 English editions locally. The catalogue stores bibliographic information only. The public demonstration has no connection to this database. No website, main branch or production changes were made.
+
 ## Next actions
 
 1. Read the project instructions, baseline and control files. Inspect the current branch. Reproduce the full check with `python scripts/check_foundation.py` using the documented binaries.
-2. Start TASK-001-G. Separate bootstrap and replay privileges in the local indexes. Test permitted replay, rejected administrative and unrelated operations, interrupted writes and recovery. Record any service limitation explicitly.
-3. Use permitted fixtures to test structured extraction of conditions, exceptions, modality, negation, quantity, unit and scope. Verify the result after persistence. Exercise malformed inputs and embedded instructions against the parser and model request boundary without provider dispatch.
-4. Recheck REQ-SEC-006, REQ-KNW-003 and REQ-SEC-002 against actual results. Keep Stage 1 open while acceptance evidence is incomplete. TASK-002 covers real source processing after the foundation and rights checks.
+2. Start TASK-002-B. Review Docling compatibility, license, local model artifacts and resource requirements. Use an isolated parser with file, time, page and memory limits. Disable external resource acquisition during parsing.
+3. Use an authorized PDF or a self-authored fixture to test original storage, page anchors, coordinates, reading order, parser identity, quality and revision differences. Reject malformed or unauthorized files before storage and verify rollback and recovery.
+4. Link the exact authorized edition to the separate catalogue. Keep approval for collection, processing and redistribution independent. Keep all remaining format adapters, revision impact analysis and source monitoring in TASK-002. Do not count a title or link as an imported publication.
 
 ## Retained verification
 
@@ -41,5 +45,10 @@ TASK-001-F adds migration 0008, attributed edits, exact restoration, an [interna
 - At TASK-001-F, the isolated local push check and [GitHub Actions run 49996150336](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49996150336) each passed 84 tests with no skips. The hosted worker used unmodified MinIO. Both secret scans reported no findings. Service setup and teardown completed. The restricted local host required the loopback build described in the source archive guide.
 - Verified sparse historical numbering, concurrent changes, retry conflicts, invalid actors, failed commits, restoration from PostgreSQL backup and retention of the original inference version. A fresh projection matched incremental replay for three directed versions and two unchanged membership vectors.
 - With the internal review command, the full local suite passed 85 tests with no skips. The new test compares version 2 to version 1 after a restoration creates version 3. It checks provenance, validation, confidence, applicability, scope and regulatory status independently, and rejects a reader login.
+
+- At TASK-001-G and TASK-002-A the local six-service suite passed 110 tests, with zero skips and no Gitleaks findings. All disposable services stopped. The previous hosted run passed 85 tests at e64d4f0. Check the latest Foundation job on the draft branch for current hosted evidence.
+- Replay tests verified PostgreSQL receipt isolation, explicit reassignment of a legacy login, revocation without data loss, Redis write-only keys, collection restrictions in Qdrant, TLS graph credentials, failed writes and complete recovery. The writer can read projection events but cannot read source text or update receipts.
+- Four controlled-language cases retained modality, polarity, scope, context, condition, exception, evidence and exact quantity precision after PostgreSQL retrieval. Invalid statements, role injection, unauthorized AI use and conflicting catalogue fields were rejected.
+- A separate local PostgreSQL 17.12 run registered 18 citations, then zero on retry. Title search returned three safety case references. The isolated test also restored all 18 ISBN identities from a backup. All 18 source links returned HTTP 200 with a PDF media type. No full texts entered the corpus. The persistent local test cluster was shut down after verification.
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

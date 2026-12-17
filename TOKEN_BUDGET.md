@@ -6,6 +6,8 @@ Source verification jobs persist an external token allowance of zero. The budget
 
 Relationship history, review and continuous checks use deterministic code and test fixtures. TASK-001-F made no project model calls and required no provider budget.
 
+TASK-001-G and TASK-002-A use local rules and bibliographic queries. No project model calls, provider reservations or external model charges occurred. The selector accepts a nomination only and does not dispatch a job.
+
 ## Runtime controls
 
 - Use a common provider/model registry and configured limits for request context, input/output, request rate, concurrency, minute/hour/day/month tokens, and currency cost. Separate interactive and background pools. Track cached and other billable categories when reported.

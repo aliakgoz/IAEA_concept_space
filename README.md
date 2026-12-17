@@ -10,9 +10,9 @@ The planned initial corpus will use eligible public IAEA publications. Later sou
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status** — Stage 0 audit and the Stage 1 canonical data model are complete. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. The [continuous checks](documentation/FOUNDATION_CHECKS.md#continuous-integration) exercise six services, including recovery after interruption. An [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact relationship versions and their evidence.
+**Current status** — The local Stage 1 foundation checks are complete. Stage 2 has started with a public citation catalogue. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. The [continuous checks](documentation/FOUNDATION_CHECKS.md#continuous-integration) exercise six services, including recovery after interruption. An [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact relationship versions and their evidence.
 
-**Corpus status at 2026-12-17** — No IAEA document has been imported or indexed. The [concept map](https://nroks.aliakgoz.chatgpt.site/) contains curated references. See [project state](PROJECT_STATE.md#iaea-coverage) for the publication list, the distinction between links and imported sources, and the remaining Stage 1 checks.
+**Corpus status at 2026-12-17** — The [IAEA catalogue](documentation/IAEA_CATALOGUE.md) contains 18 verified publication references with links to the official PDFs. There are zero full texts and zero claims extracted from these IAEA editions. Search the local catalogue by title, series, publication code or ISBN. The [concept map](https://nroks.aliakgoz.chatgpt.site/) remains a separate curated demonstration. [Project state](PROJECT_STATE.md#iaea-coverage)
 
 ## Start with these files
 
@@ -25,6 +25,7 @@ NROKS is an independent research initiative. It is not an official product or in
 | REQUIREMENTS.md | Requirement register with permanent IDs and acceptance criteria |
 | TRACEABILITY_MATRIX.md | Links from requirements to implementation and test evidence |
 | documentation/BASELINE_AUDIT.md | Baseline coverage, host inventory and compatibility findings |
+| documentation/IAEA_CATALOGUE.md | Pilot publication links, metadata search, reuse limits and import procedure |
 | documentation/SOURCE_ARCHIVE.md | Original storage, source access and cross-store restore |
 | documentation/KNOWLEDGE_RECORDS.md | Canonical propositions, evidence and atom versions |
 | documentation/DURABLE_JOBS.md | Temporal recovery and external budget reservations |
@@ -74,6 +75,9 @@ psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0005_jobs_and
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0006_service_access.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0007_index_replay.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0008_relationship_history.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0009_projection_access.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0010_rule_extraction.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0011_bibliography.sql
 ```
 
 ```python

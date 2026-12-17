@@ -22,6 +22,8 @@ class Service(StrEnum):
     WORKER = "worker"
     BUDGET_ADMIN = "budget_admin"
     INDEXER = "indexer"
+    GRAPH_READER = "graph_reader"
+    CATALOGUE = "catalogue"
 
 
 # Only fixed statements are used. Role names are always quoted as identifiers.
@@ -47,7 +49,10 @@ _GRANTS = {
         "SELECT, UPDATE (status, result, failure_code, finished_at) ON esku.verification_job",
     ),
     Service.BUDGET_ADMIN: ("SELECT, INSERT (id, record) ON esku.external_budget",),
+    Service.CATALOGUE: ("SELECT, INSERT ON esku.public_citation",),
+    Service.GRAPH_READER: ("SELECT ON esku.projection_event",),
     Service.INDEXER: (
+        "EXECUTE ON FUNCTION esku.assigned_projection(uuid)",
         "SELECT ON esku.projection_event",
         "SELECT, INSERT (generation, event_id) ON esku.projection_receipt",
     ),
