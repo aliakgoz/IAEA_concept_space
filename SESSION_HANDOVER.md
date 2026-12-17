@@ -1,6 +1,6 @@
 # Session handover
 
-## Checkpoint 2026-12-16
+## Checkpoint 2026-12-17
 
 TASK-000 completed on the audit of architecture 1.1. TASK-001-A added source records, the initial PostgreSQL migration and an atomic revision outbox event. The source-record code and Python dependency lock are in the implementation branch. [Baseline audit](documentation/BASELINE_AUDIT.md) · [Traceability matrix](TRACEABILITY_MATRIX.md)
 
@@ -14,12 +14,14 @@ TASK-001-D adds migration 0005 for verification jobs and external budget reserva
 
 TASK-001-E adds migration 0006 for authenticated service profiles and migration 0007 for index replay. PostgreSQL remains the authority for delivery receipts and sparse concept coordinates. The local runner exercises all six services with temporary credentials. [Foundation checks](documentation/FOUNDATION_CHECKS.md)
 
+TASK-001-F adds migration 0008, attributed edits, exact restoration, an [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) and the [Foundation workflow](.github/workflows/foundation.yml). The [IAEA coverage table](PROJECT_STATE.md#iaea-coverage) records 11 references in the site demonstration and zero documents in the research corpus. No production or site deployment was part of this task.
+
 ## Next actions
 
 1. Read the project instructions, baseline and control files. Inspect the current branch. Reproduce the full check with `python scripts/check_foundation.py` using the documented binaries.
-2. Start TASK-001-F. Extend the existing immutable relationship versions with auditable change requests, prior references, actor, reason and restoration. Preserve historical IDs. Test concurrent edits, backward migration, failure recovery, exact evidence, inference dependencies and graph replay.
-3. Connect the local runner to continuous integration with a reviewed service setup and no paid model calls. Track binary provenance, the MinIO maintenance risk and actual runner results. Retain the requirement for a later Compose and production review.
-4. Recheck every Stage 1 row. Keep incomplete evidence for richer parser and model input protection, verified extraction, display and per-user derived access in the register. Keep source collection disabled until applicable rights are confirmed.
+2. Start TASK-001-G. Separate bootstrap and replay privileges in the local indexes. Test permitted replay, rejected administrative and unrelated operations, interrupted writes and recovery. Record any service limitation explicitly.
+3. Use permitted fixtures to test structured extraction of conditions, exceptions, modality, negation, quantity, unit and scope. Verify the result after persistence. Exercise malformed inputs and embedded instructions against the parser and model request boundary without provider dispatch.
+4. Recheck REQ-SEC-006, REQ-KNW-003 and REQ-SEC-002 against actual results. Keep Stage 1 open while acceptance evidence is incomplete. TASK-002 covers real source processing after the foundation and rights checks.
 
 ## Retained verification
 
@@ -35,5 +37,9 @@ TASK-001-E adds migration 0006 for authenticated service profiles and migration 
 - At TASK-001-E, installed all 39 locked packages with hash verification in a clean Python 3.12.16 environment. The dependency check passed. The disposable local runner scanned the working tree and current branch history with Gitleaks 8.30.1. It reported no findings. The suite passed 77 tests with no skips and stopped the services.
 - Six fresh PostgreSQL SCRAM logins passed positive and negative access checks. An authenticated reader retained its revision grant in a restored database. Revocation prevented another object read. A text fixture that contained instructions and a fake tool request created no grant, job, execution or budget.
 - The Temporal restart recovered the original job with a completed dependency, nondefault priority and runtime estimate. Replay survived an interrupted vector write, a lost database acknowledgment and a late commit. A fresh generation from a PostgreSQL backup reproduced the expected graph and concept coordinates while the Redis write failed. Missing collections and missing graph generations require a fresh rebuild.
+
+- At TASK-001-F, the isolated local push check and [GitHub Actions run 49996150336](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49996150336) each passed 84 tests with no skips. The hosted worker used unmodified MinIO. Both secret scans reported no findings. Service setup and teardown completed. The restricted local host required the loopback build described in the source archive guide.
+- Verified sparse historical numbering, concurrent changes, retry conflicts, invalid actors, failed commits, restoration from PostgreSQL backup and retention of the original inference version. A fresh projection matched incremental replay for three directed versions and two unchanged membership vectors.
+- With the internal review command, the full local suite passed 85 tests with no skips. The new test compares version 2 to version 1 after a restoration creates version 3. It checks provenance, validation, confidence, applicability, scope and regulatory status independently, and rejects a reader login.
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

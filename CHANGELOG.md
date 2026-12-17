@@ -19,6 +19,10 @@
 - Replayed revision, concept, atom and relationship events into Neo4j and sparse concept memberships into Qdrant. Tested the loss of Redis and recovery in a fresh generation after database restore.
 - Added a local runner that starts disposable services, checks for secrets and rejects skipped integration tests.
 
+- Added auditable relationship edits and restoration without changing historical evidence, version IDs or inference dependencies. Added an authenticated command to compare exact snapshots.
+- Added the Foundation workflow for isolated service checks on GitHub. Verified migration from sparse history, rejected incomplete evidence and reproduced a reversed relationship in a new index generation.
+- Recorded the IAEA references on the illustrative site separately from the count of imported publications.
+
 ## 0.2.0 — NROKS project identity
 
 - Defined Nuclear and Radiation Open Knowledge Space (NROKS) as the project and retained ESKU as its underlying architecture.

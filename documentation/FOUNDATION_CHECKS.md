@@ -28,9 +28,25 @@ The SHA-256 checks used these archive fingerprints. Verify downloads against the
 | redis-8.12.2.tar.gz | `4e8d8d5d9922eff2357a1c091bf1dc88438c3cded5dd1a826b38d0a8dd667c00` |
 | gitleaks_8.30.1_linux_x64.tar.gz | `551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb` |
 
+## Continuous integration
+
+The [Foundation workflow](../.github/workflows/foundation.yml) runs on pushes to main and the implementation branch, on other pull requests to main and by manual dispatch. A push to the active implementation branch supplies the check for its pull request. The duplicate pull request job is skipped. Inspect the push job and its test total. Any skipped test fails the integration check.
+
+Use a clean checkout with Git history on a disposable Ubuntu 24.04 x86-64 runner. The workflow selects Python 3.12 and Java 21 and installs the build tools. It grants read access to repository contents and does not persist checkout credentials. No application secrets, publication files, deployment steps or model calls are required.
+
+```sh
+root="$(mktemp -d)/foundation"
+bash scripts/ci_services.sh "$root"
+bash scripts/run_ci.sh "$root"
+```
+
+The [installer](../scripts/ci_services.sh) requires a new target directory outside the checkout. It checks archive SHA-256 values, builds PostgreSQL and Redis, and builds the unmodified MinIO module with Go 1.24.8, a pinned module digest and the Go checksum database. It also installs the MinIO client, Neo4j, Qdrant, Temporal and Gitleaks. A local archive cache in `ESKU_CI_ARCHIVES` uses the same digest checks. The [runner](../scripts/run_ci.sh) installs hash-locked dependencies in a virtual environment, checks the dependency set and runs the full local command. Discard the runner after use.
+
+[Run 49996150336](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49996150336) passed all 84 tests at commit `9478c08` with upstream MinIO. The subsequent internal review test brings the local total to 85. The restricted local host uses the [loopback test build](SOURCE_ARCHIVE.md) because it denies network interface enumeration. These tests use controlled fixtures. The Compose profile, deployment licensing, and browser tests for the future explorer remain open.
+
 ## Database access
 
-Back up the database and original objects before an upgrade. Apply migrations 0001 through 0007 as the schema owner. Migration 0006 binds each service to a dedicated PostgreSQL login and principal UUID. Migration 0007 adds concept dimensions, extends the outbox and backfills existing concepts and relationship versions. Migrate before switching the starter and worker to their service accounts. Review and retire any prior manual grants to the two-argument original lookup. The migration does not revoke existing administrator grants.
+Back up the database and original objects before an upgrade. Apply migrations 0001 through 0008 as the schema owner. Migration 0006 binds each service to a dedicated PostgreSQL login and principal UUID. Migration 0007 adds concept dimensions, extends the outbox and backfills existing concepts and relationship versions. Migration 0008 preserves prior relationship identities and adds [auditable edits and restoration](KNOWLEDGE_RECORDS.md#edit-or-restore-a-relationship). Migrate before switching the starter and worker to their service accounts. Review and retire any prior manual grants to the two-argument original lookup. The migration does not revoke existing administrator grants.
 
 Configure [SCRAM authentication](https://www.postgresql.org/docs/17/auth-password.html) and a separate login per principal. Only the administrator calls `provision_service(admin, service, principal_id, password)` in [services.py](../infrastructure/postgresql/services.py). Supply a generated secret as a Pydantic `SecretStr`. Keep the returned login and its secret in private configuration. The provisioner refuses an existing login. PostgreSQL stores a SCRAM verifier. Disable access through PostgreSQL account management and close active connections when revoking a login.
 
@@ -39,7 +55,7 @@ Create `ServiceDatabase(SecretStr(dsn))` with an explicit host, database and use
 | Login purpose | Allowed operations |
 |---|---|
 | SOURCE | Register source metadata, text anchors, sections and statements. Append revision notices. |
-| KNOWLEDGE | Insert and read knowledge records. Append atom versions as the authenticated actor. |
+| KNOWLEDGE | Insert and read knowledge records. Append atom and relationship versions as the authenticated actor. Review exact changes. |
 | READER | Use `read_original` with a revision UUID and a read-only object store. Register and inspect the principal's own jobs. Bind the run ID once. |
 | WORKER | Read verification requests, advance job status and look up an original for a running job. Successful completion checks the current grant and expected fingerprint. |
 | BUDGET_ADMIN | Register an authorization in the principal's own name and read budgets. No counter updates or dispatch. |

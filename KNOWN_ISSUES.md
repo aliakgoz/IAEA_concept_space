@@ -2,7 +2,7 @@
 
 | ID | Issue | Status / planned action |
 |---|---|---|
-| KI-001 | Integrated application runtime pending | Six local test services run with disposable credentials. Hosted CI, the application API and deployment are pending. |
+| KI-001 | Integrated application runtime pending | Six services pass local and hosted tests with disposable credentials. The application API, Compose profile and deployment are pending. |
 | KI-002 | Exact ontology evolution accuracy unknown | Open; expert-labelled benchmark, merge/split checks |
 | KI-003 | False equivalence, modality loss, context loss | Structured atom fields now preserve modality, negation and context. Extraction quality, NLI and expert evaluation remain open. |
 | KI-004 | Inference error propagation | Exact premise and relationship dependencies are recorded. Automatic invalidation and re-evaluation remain in TASK-007. |
@@ -19,8 +19,8 @@
 | KI-015 | Object-store maintenance and retention | The MinIO community release is an isolated compatibility target. Verify a maintained distribution and the applicable license before deployment. Design reference-aware retention for shared and unreferenced objects under REQ-SEC-004. |
 | KI-016 | Canonical entity coverage and derived access | TASK-001-C2 verified storage of the remaining entity records. Authenticated services passed local checks. User-facing derived reads remain in TASK-008. |
 | KI-017 | General job scheduling and operational recovery | Local source verification resumes the same run after restart. Service roles and dependency metadata passed restart checks. General priority scheduling and coordinated production recovery remain open. |
-| KI-018 | Stage 1 verification coverage | TASK-001-F tracks relationship change context, reversal and CI execution. Local tests do not establish production readiness. |
+| KI-018 | Stage 1 verification coverage | TASK-001-F verified relationship history, internal review and continuous checks. TASK-001-G covers remaining extraction, untrusted input and service privilege evidence. |
 | KI-019 | Input formats and instruction handling | Bounded UTF-8 text is data only. Test each future parser and model tool path before enabling it. Keep acquisition and external processing subject to separate rights checks. |
-| KI-020 | Local service credentials | Use the test runner only on an isolated host. PostgreSQL service roles are scoped. The test Neo4j instance uses its initial account and Redis uses a test password. Review credentials, secure transport and role separation before deployment. |
+| KI-020 | Local service credentials | Use the test runner only on an isolated host. PostgreSQL service roles are scoped. The test Neo4j instance uses its initial account and Redis uses a test password. Qdrant uses a private test API key. Limit the indexer to its own data and required operations. Test denial of unrelated reads, writes and administrative actions in TASK-001-G. |
 
 Record new risks, owners, mitigation and verification evidence here. Do not close issues without evidence.

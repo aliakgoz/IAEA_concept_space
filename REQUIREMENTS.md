@@ -72,7 +72,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-SRC-001 | 14 | 5 | Open exact original revisions and highlight source text, table, figure or equation. | Source coordinates and PDF.js E2E tests. | Pending |
 | REQ-SRC-002 | 14 | 5 | Show surrounding context, side-by-side comparisons and non-PDF source viewers. | Viewer interaction and revision compare tests. | Pending |
 | REQ-SRC-003 | 14 | 5 | Preserve stable source references and distinguish explicit from inferred links. | Ontology change and cross-reference regression tests. | Pending |
-| REQ-VAL-001 | 15 | 1 | Separate information origin, validation, confidence, scope and regulatory status. | Schema and display separation tests. | Partial |
+| REQ-VAL-001 | 15 | 1 | Separate information origin, validation, confidence, scope and regulatory status. | Schema and display separation tests. | Verified |
 | REQ-VAL-002 | 15 | 4 | Apply deterministic schema, source, semantic and logical validation. | Positive and negative evidence tests. | Pending |
 | REQ-VAL-003 | 15 | 7 | Preserve contradictions and re-evaluate dependent inferences after changes. | Contradiction and dependency invalidation tests. | Partial |
 | REQ-VAL-004 | 15 | 8 | Provide expert review, uncertainty display, audit and reversible corrections. | Review workflow E2E and audit checks. | Pending |
@@ -81,7 +81,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-OPS-003 | 16 | 8 | Record every AI execution with model/config, references, time, usage and cost. | Execution log and ledger reconciliation tests. | Partial |
 | REQ-PER-001 | 18–20 | 9 | Benchmark processing, search, graph, model and spatial UI performance; measure actual hardware. | Reproducible benchmark report with real measurements. | Pending |
 | REQ-PER-002 | 9.3, 12.3, 18 | 9 | Scale incrementally without exhaustive comparisons or rendering full graph; distribute when justified. | Load tests and capacity analysis. | Pending |
-| REQ-TST-001 | 20, 21 | 1 | Set up unit, integration, regression, workflow, DB, security and E2E testing infrastructure. | CI executes applicable real tests. | Partial |
+| REQ-TST-001 | 20, 21 | 1 | Set up unit, integration, regression, workflow, DB, security and E2E testing infrastructure. | CI executes applicable real tests. | Verified |
 | REQ-TST-002 | 20 | 9 | Measure all specified quality, resource, search and evolution metrics with expert-reviewed multi-domain data. | Versioned evaluation report with baseline and held-out results. | Pending |
 | REQ-TST-003 | 20 | 9 | Verify order independence, retention, map stability and improvement across versions. | Comparative evaluation and regression report. | Pending |
 | REQ-ARCH-004 | 21, App B | 0 | Maintain persistent project memory, requirement traceability and scope preservation. | Repository audit and handover files consistent. | Verified |
@@ -89,7 +89,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ARCH-006 | 21, 25 | 9 | Verify every applicable requirement before production readiness claim. | Traceability audit and explicit approved open items. | Pending |
 | REQ-ARCH-007 | PROJECT_SCOPE.md; 1, 23 | 2 | Apply the NROKS nuclear and radiation scope, IAEA-first source priorities, source rights, issuer/jurisdiction/applicability metadata and independent-project identity without restricting the ESKU core. | Test configurable source priority and rights gating, preservation of issuer and applicability metadata, and verify the independent-project notice. | Partial |
 | REQ-ARCH-008 | 17–21; MASTER_PROMPT.md §25 | 0 | Inventory the starting repository, available development hardware and runtime, and risks to implementation. | Baseline commit, tracked capabilities, host observations and compatibility risks recorded and reviewed. | Verified |
-| REQ-DB-005 | 10 | 1 | Keep evidence, before and after states, reason, model and validation data for knowledge changes where applicable. | Replay and reversal tests retain the change history and all applicable metadata. | Partial |
+| REQ-DB-005 | 10 | 1 | Keep evidence, before and after states, reason, model and validation data for knowledge changes where applicable. | Replay and reversal tests retain the change history and all applicable metadata. | Verified |
 | REQ-DOC-008 | 4.3 | 2 | Record the parser and version, OCR use and extraction quality with parsed output. | A fixture retains parser metadata and quality information from parsing through retrieval. | Pending |
 | REQ-SEM-005 | 6.3; MASTER_PROMPT.md §7 | 3 | Require two-way entailment and applicability checks before proposing equivalence. Consider context before proposing contradiction. | One-way entailment and differing conditions do not produce equivalence or false contradiction. | Pending |
 | REQ-ONT-006 | 17 | 4 | Provide RDF, OWL and SKOS interchange and W3C PROV-O provenance with stable source and knowledge references. | Export fixtures validate against the selected representations and retain IDs, evidence links and provenance. | Pending |

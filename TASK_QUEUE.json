@@ -80,7 +80,12 @@
         "infrastructure/postgresql/services.py",
         "infrastructure/index_replay.py",
         "scripts/check_foundation.py",
-        "documentation/FOUNDATION_CHECKS.md"
+        "documentation/FOUNDATION_CHECKS.md",
+        "infrastructure/postgresql/migrations/0008_relationship_history.sql",
+        "infrastructure/review_relationship.py",
+        "scripts/ci_services.sh",
+        "scripts/run_ci.sh",
+        ".github/workflows/foundation.yml"
       ],
       "test_refs": [
         "tests/test_source_records.py",
@@ -170,11 +175,21 @@
         {
           "id": "TASK-001-F",
           "title": "Complete change history and continuous foundation checks",
-          "status": "ready",
+          "status": "completed",
           "dependencies": [
             "TASK-001-E"
           ],
-          "acceptance": "Verify auditable before and after versions, actor, reason and reversal for relationship edits. Run the full local checks in continuous integration and record any remaining Stage 1 gaps against the register. Retain the source, workflow and index recovery tests."
+          "acceptance": "Verify auditable before and after versions, actor, reason and reversal for relationship edits. Run the full local checks in continuous integration and record any remaining Stage 1 gaps against the register. Retain the source, workflow and index recovery tests.",
+          "evidence": "2026-12-17. GitHub Actions run 49996150336 passed 84 tests. The full local suite with internal review passed 85. See SESSION_HANDOVER.md for migration, reversal, replay and recovery results. Three Stage 1 requirements remain partial."
+        },
+        {
+          "id": "TASK-001-G",
+          "title": "Verify restricted index access, untrusted inputs and structured extraction",
+          "status": "ready",
+          "dependencies": [
+            "TASK-001-F"
+          ],
+          "acceptance": "Verify least privilege for derived services including denial of unrelated operations (REQ-SEC-006). Exercise hostile parser inputs and embedded model instructions without external dispatch (REQ-SEC-002). Compare extracted context, scope, modality, negation, conditions, exceptions, units and quantities with expected values after persistence (REQ-KNW-003). Retain full recovery tests and report open Stage 1 evidence."
         }
       ]
     },

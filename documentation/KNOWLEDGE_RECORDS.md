@@ -18,12 +18,30 @@ Use an authenticated KNOWLEDGE connection and its registered principal as the at
 
 ## Relationship and inference records
 
-Apply migration 0004 after migration 0003. A `Relationship` keeps one logical ID for its qualified key and one distinct ID for each stored version. Its ordered endpoints identify concepts or exact atom versions. Register it through `KnowledgeRepository.register_relationship`. Retrieve a snapshot with `get_relationship` and its version ID. Supporting evidence and counterevidence point to registered source statements. A recorded AI relationship requires a model execution reference. The relation's validation status remains independent of its origin.
+Apply migration 0004 after migration 0003. A `Relationship` keeps one logical ID for its qualified key and one distinct ID for each stored version. Its ordered endpoints identify concepts or exact atom versions. Use `KnowledgeRepository.register_relationship` for initial registration or an identical retry. Use the change API below for edits. Retrieve a snapshot with `get_relationship` and its version ID. Supporting evidence and counterevidence point to registered source statements. A recorded AI relationship requires a model execution reference. The relation's validation status remains independent of its origin.
 
 Register an `Inference` with the exact versions of its premises, conclusion and any relationship used. Read the registered derivation with `get_inference`. Use `dependent_inference_ids` with an atom version and `inference_ids_using_relationship` with a relationship version to locate dependent records. PostgreSQL validates the references when it commits the record and its links. Semantic validation and automatic re-evaluation follow the ontology and consolidation stages.
 
+## Edit or restore a relationship
+
+Back up the database, roles and original objects. Pause writers and apply migration 0008 as the schema owner after 0007. The migration preserves existing version IDs, evidence, dependencies and outbox references. It links each older record to its actual predecessor, even if earlier numbering has gaps. Historical requests, actors, reasons and dates that were never recorded remain unknown. To roll back, retain all new writes and reconcile them against a separately restored backup.
+
+Use the authenticated KNOWLEDGE service. Call `save_relationship(relationship, change)` with a `RelationshipChange` containing a unique request UUID, the expected current version, the service principal UUID and a reason. Start at expected version zero. The proposed version must be one greater. PostgreSQL records the login and time. A conflicting writer must read the new state before trying a new request. An identical retry with the same request ID returns the original result. The version, evidence and outbox event commit together.
+
+Call `restore_relationship(key, version, change)` to copy a version earlier than the expected current version. This appends a new snapshot with the selected direction, evidence, model reference and validation. Prior inferences continue to cite the exact snapshots they used. Read the ordered events with `relationship_history(key)`. Use `relationship_version(key, version)` to retrieve a snapshot.
+
+## Review a relationship change
+
+Set `ESKU_KNOWLEDGE_DSN` in private configuration to the connection string for the [KNOWLEDGE login](FOUNDATION_CHECKS.md#database-access). Set `VERSION_ID` to a relationship **version** UUID from an event. From the repository root, run the following command.
+
+```sh
+python -m infrastructure.review_relationship "$VERSION_ID"
+```
+
+The command reads the selected version and its predecessor in one read-only transaction. The JSON result contains the event, both snapshots and changed field names. The first snapshot has no predecessor or difference list. For older records, `legacy` identifies missing request history. Atom endpoints show their exact version's origin, validation, confidence, scope, applicability and regulatory status separately. The report includes internal account and evidence identifiers. Keep it in the authorized environment.
+
 ## Model executions and visual maps
 
-`register_model_execution` stores the reported model, provider, configuration, prompt version, timestamps, input and output references, token categories and decimal cost when available. Unavailable usage and cost retain null values. Each execution has a stable key. Atoms may retain an execution ID alongside their model reference. PostgreSQL checks that the referenced run has the recorded model name and version. Use `get_model_execution` to retrieve the recorded attempt. The durable budget ledger and runtime capture are later work.
+`register_model_execution` stores the reported model, provider, configuration, prompt version, timestamps, input and output references, token categories and decimal cost when available. Unavailable usage and cost retain null values. Each execution has a stable key. Atoms may retain an execution ID alongside their model reference. PostgreSQL checks that the referenced run has the recorded model name and version. Use `get_model_execution` to retrieve the recorded attempt. The [budget ledger](DURABLE_JOBS.md) tracks reservations. Live provider dispatch is disabled.
 
 Use `register_spatial_map` to store a complete visual map version and its positions in one transaction. Each position contains finite three-dimensional coordinates for one concept. The map records its semantic space and projection provenance. Use `get_spatial_map` and `spatial_positions` with the map's version ID to retrieve it. The projection engine and navigation use these records in Stage 5.

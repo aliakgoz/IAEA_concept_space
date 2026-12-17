@@ -4,6 +4,8 @@ The source foundation uses deterministic processing. The canonical execution rec
 
 Source verification jobs persist an external token allowance of zero. The budget administrator can create a budget only under its own principal. The verification worker and indexer have no dispatch access. Structural index replay uses explicit PostgreSQL links and makes no model requests.
 
+Relationship history, review and continuous checks use deterministic code and test fixtures. TASK-001-F made no project model calls and required no provider budget.
+
 ## Runtime controls
 
 - Use a common provider/model registry and configured limits for request context, input/output, request rate, concurrency, minute/hour/day/month tokens, and currency cost. Separate interactive and background pools. Track cached and other billable categories when reported.

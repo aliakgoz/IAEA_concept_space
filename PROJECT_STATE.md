@@ -1,6 +1,6 @@
 # Project state
 
-**Current state** — Stage 0 audit complete. Stage 1 source foundation in progress. Checkpoint 2026-12-16.
+**Current state** — Stage 0 audit complete. Stage 1 source foundation in progress. Checkpoint 2026-12-17.
 
 - TASK-000 mapped the reference architecture, both appendices, the master prompt and NROKS scope. The audit recorded added requirements, available hardware and integration risks. [Baseline audit](documentation/BASELINE_AUDIT.md)
 - TASK-001-A implements stable document, revision and fragment IDs, payload fingerprints and exact UTF-8 text anchors. PostgreSQL stores these records with a transactional revision outbox event. A repeated write of the same record makes no extra event. A conflicting payload with the same ID is rejected.
@@ -9,8 +9,23 @@
 - TASK-001-C2 completes the canonical data model with directed relationship versions, inference dependencies, model executions and versioned visual maps. The PostgreSQL migration preserves the existing source and atom history. [Canonical knowledge records](documentation/KNOWLEDGE_RECORDS.md)
 - TASK-001-D adds durable source verification and a PostgreSQL ledger for explicit external budgets. A Temporal workflow resumed the same run after a transient object-store failure and restart. The ledger serializes competing claims and retains unresolved reservations. [Durable jobs](documentation/DURABLE_JOBS.md)
 - TASK-001-E implements six authenticated PostgreSQL service profiles, bounded plain-text input, verification job metadata and replay into private local indexes. [Foundation checks](documentation/FOUNDATION_CHECKS.md)
-- The clean local run passed 77 tests with no skips. PostgreSQL 17.12, MinIO, Temporal Server 1.32.3, Neo4j 5.26.35, Qdrant 1.20.4 and Redis 8.12.2 ran locally. A new index generation from a PostgreSQL backup reproduced five nodes, six edges and two sparse membership vectors from the test fixture. [Session handover](SESSION_HANDOVER.md)
-- TASK-001-F is ready for relationship change history and continuous integration. Further checks of complex parsers, model instructions, derived permissions, extraction and presentation remain open in the register. Corpus acquisition, expert evaluation and deployment are pending. [Task queue](TASK_QUEUE.json)
-- Public repository [aliakgoz/IAEA_concept_space](https://github.com/aliakgoz/IAEA_concept_space). The separate project introduction site uses illustrative concept data.
+- At TASK-001-E the clean local run passed 77 tests with no skips. PostgreSQL 17.12, MinIO, Temporal Server 1.32.3, Neo4j 5.26.35, Qdrant 1.20.4 and Redis 8.12.2 ran locally. A new index generation from a PostgreSQL backup reproduced five nodes, six edges and two sparse membership vectors from the test fixture. [Session handover](SESSION_HANDOVER.md)
+- TASK-001-F preserves relationship change history through edits, reversal, database recovery and index replay. The [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact records. The [first hosted run](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49996150336) passed 84 tests. The suite with the review command passed 85 locally without skips.
+- The [register](REQUIREMENTS.md) has 14 verified and three partial Stage 1 requirements. TASK-001-G covers structured extraction (REQ-KNW-003), untrusted parser and model inputs (REQ-SEC-002), and restricted derived service accounts (REQ-SEC-006). [Task queue](TASK_QUEUE.json) · [Implementation branch](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
+
+## IAEA coverage
+
+As of 2026-12-17, the research corpus contains **zero imported IAEA publications**. No IAEA full text has been processed, indexed or used for automatic extraction. The service tests use fixtures. The [introduction site](https://nroks.aliakgoz.chatgpt.site/) is a separate static demonstration. Its second version has 15 curated concepts and 17 connections. It cites 11 distinct publications.
+
+| Map topic | References in the demonstration | Concept count |
+|---|---|---|
+| Safety | SF-1, GSR Part 2, SSR-2/1 (Rev. 1), SSG-68 | 6 |
+| Security | Nuclear Security Series Nos. 7, 13 and 20 | 3 |
+| Radiation protection | GSR Part 3 | 2 |
+| Waste management | SSG-40, SSR-5, GSR Part 6 | 4 |
+
+The link for Nuclear Security Series No. 7 goes to a catalogue. The management examples refer to GSR Part 2 requirements 6, 7 and 12. The SSR-5 examples include requirements 12, 13 and 20. These are reference links only.
+
+For the first real import in TASK-002, check collection, processing and redistribution rights separately. Record the exact edition, original digest and verified source anchors. Count imported documents separately from revisions, indexed passages and website references. Track automated extraction and retrieval in TASK-003.
 
 Update this file after each significant change. Use verified facts and exact evidence only.

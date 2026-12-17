@@ -1,3 +1,5 @@
+import json
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -19,6 +21,7 @@ from core.knowledge_model.relations import (
 )
 from core.knowledge_model.source import SourceIntegrityError, SourceStatement
 from core.knowledge_model.spatial import SpatialMap, SpatialRepresentation
+from infrastructure import review_relationship
 from infrastructure.postgresql.knowledge_repository import KnowledgeRepository, RelationshipConflictError
 from infrastructure.postgresql.services import Service
 from infrastructure.postgresql.source_repository import SourceRepository
@@ -470,3 +473,47 @@ def test_incomplete_relationship_evidence_cannot_commit(service_factory, linked)
                     (linked.id, linked.evidence[0].statement_id, linked.evidence[0].role.value),
                 )
         assert KnowledgeRepository(db).get_relationship(linked.id) is None
+
+
+def test_internal_review_shows_changes_and_exact_atom_provenance(
+    graph, linked, service_factory, monkeypatch, capsys,
+):
+    principal, writer = service_factory(Service.KNOWLEDGE)
+    _, reader = service_factory(Service.READER)
+    with writer.connect(Service.KNOWLEDGE) as db:
+        repo = KnowledgeRepository(db)
+        premise = graph[3]
+        updated = premise.model_copy(update={
+            "proposition": premise.proposition.model_copy(update={"scope": "Training archive"}),
+            "regulatory_status": "Non-binding example", "applicability": "Local test",
+            "confidence": 0.3, "validation": Validation(status=ValidationStatus.CHECKED),
+        })
+        repo.save_atom(updated, _change(1).model_copy(update={"actor_id": principal}))
+        repo.save_relationship(linked, _edit(0, principal))
+        next_version = linked.model_copy(update={
+            "version": 2, "source": AtomReference(atom_id=premise.id, version=2),
+            "confidence": 0.6, "scope": "Training archive",
+        })
+        repo.save_relationship(next_version, _edit(1, principal))
+        repo.restore_relationship(linked.key, 1, _edit(2, principal))
+    with pytest.raises(PermissionError):
+        review_relationship.review(reader, next_version.id)
+    with pytest.raises(LookupError):
+        review_relationship.review(writer, uuid4())
+    initial = review_relationship.review(writer, linked.id)
+    assert initial["before"] is None and initial["changed_fields"] is None
+    monkeypatch.setenv("ESKU_KNOWLEDGE_DSN", writer.dsn.get_secret_value())
+    monkeypatch.setattr(sys, "argv", ["review_relationship", str(next_version.id)])
+    review_relationship.main()
+    report = json.loads(capsys.readouterr().out)
+    assert report["event"]["actor_id"] == str(principal)
+    assert report["event"]["after_version"] == 2
+    assert report["before"]["fields"]["source"]["provenance"]["regulatory_status"] is None
+    assert report["changed_fields"] == ["confidence", "scope", "source"]
+    after = report["after"]["fields"]
+    assert after["origin"] == "ai_extracted" and after["confidence"] == 0.6
+    assert after["source"]["provenance"] == {
+        "origin": "original_source", "validation": "checked", "scope": "Training archive",
+        "applicability": "Local test", "regulatory_status": "Non-binding example", "confidence": 0.3,
+    }
+    assert {row["role"] for row in after["evidence"]} == {"supports", "counterevidence"}

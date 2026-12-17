@@ -88,6 +88,10 @@ class KnowledgeRepository:
         ).fetchone()
         return self.get_relationship(row[0]) if row else None
 
+    def relationship_event(self, version_id: UUID) -> RelationshipEvent | None:
+        with self._connection.cursor(row_factory=class_row(RelationshipEvent)) as cursor:
+            return cursor.execute(_RELATIONSHIP_HISTORY + " WHERE id = %s", (version_id,)).fetchone()
+
     def relationship_history(self, key: str) -> tuple[RelationshipEvent, ...]:
         with self._connection.cursor(row_factory=class_row(RelationshipEvent)) as cursor:
             cursor.execute(_RELATIONSHIP_HISTORY + " WHERE relationship_key = %s ORDER BY version", (key,))

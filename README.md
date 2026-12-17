@@ -6,11 +6,13 @@ NROKS is a proposed AI-based research infrastructure for nuclear and radiation k
 
 NROKS uses **ESKU (Evolving Semantic Knowledge Universe)** as its underlying, domain-independent knowledge-processing architecture. ESKU supports dynamic ontologies, semantic search, source traceability, knowledge consolidation and budget-controlled AI workflows.
 
-The initial corpus consists of eligible public IAEA publications. Later sources include OECD-NEA, EU and Euratom, NRC, ICRP, UNSCEAR, WENRA, ENSREG, national regulators and research institutions. See [PROJECT_SCOPE.md](PROJECT_SCOPE.md) for scope, source priorities and rights controls.
+The planned initial corpus will use eligible public IAEA publications. Later sources include OECD-NEA, EU and Euratom, NRC, ICRP, UNSCEAR, WENRA, ENSREG, national regulators and research institutions. See [PROJECT_SCOPE.md](PROJECT_SCOPE.md) for scope, source priorities and rights controls.
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status** — Stage 0 audit and the Stage 1 canonical data model are complete. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. Authenticated services and replay into private Neo4j, Qdrant and Redis instances passed local checks. [Project state](PROJECT_STATE.md) lists the open Stage 1 requirements.
+**Current status** — Stage 0 audit and the Stage 1 canonical data model are complete. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. The [continuous checks](documentation/FOUNDATION_CHECKS.md#continuous-integration) exercise six services, including recovery after interruption. An [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact relationship versions and their evidence.
+
+**Corpus status at 2026-12-17** — No IAEA document has been imported or indexed. The [concept map](https://nroks.aliakgoz.chatgpt.site/) contains curated references. See [project state](PROJECT_STATE.md#iaea-coverage) for the publication list, the distinction between links and imported sources, and the remaining Stage 1 checks.
 
 ## Start with these files
 
@@ -71,6 +73,7 @@ psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0004_canonica
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0005_jobs_and_budget.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0006_service_access.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0007_index_replay.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0008_relationship_history.sql
 ```
 
 ```python

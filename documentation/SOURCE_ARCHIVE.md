@@ -8,7 +8,7 @@ Use a private bucket. Supply a configured Boto3 S3 client to `S3OriginalStore`. 
 
 An administrator grants or revokes read access through `SourceRepository.grant_original_read` and `revoke_original_read`. The grant applies to one principal and one revision. Use the authenticated `read_original` entry point in [services.py](../infrastructure/postgresql/services.py). PostgreSQL supplies the principal from the login. The service checks the grant and collection permission before reading from S3 and verifies size and SHA-256 before returning the bytes. Collection, AI processing and redistribution retain separate permission fields.
 
-Apply migrations 0001 through 0007 as the schema owner. The older two-argument lookup accepts an explicit principal. Keep it restricted to the administrator and trusted database functions. Use separate service logins for ingestion, reads and verification. [Service profiles and restore procedure](FOUNDATION_CHECKS.md)
+Apply migrations 0001 through 0008 as the schema owner. The older two-argument lookup accepts an explicit principal. Keep it restricted to the administrator and trusted database functions. Use separate service logins for ingestion, reads and verification. [Service profiles and restore procedure](FOUNDATION_CHECKS.md)
 
 ## Recovery
 
