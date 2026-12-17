@@ -15,6 +15,20 @@ All stages retain the complete ESKU architecture and the NROKS application scope
 | 8 | Advanced validation, security, observability and operations | Access restrictions on derived data, review queues, audits and real metrics verified |
 | 9 | Capacity evaluation and production readiness | Benchmarks, regression, backup/recovery and all applicable requirements verified or explicitly approved as open |
 
+## Execution order for digital publications
+
+The stage numbers identify acceptance gates. A subtask can start when its own inputs and its parent start dependencies are ready. Stage 3 can start after the foundation. It still requires Stage 2 for completion. This lets a search expose a missing paragraph or wrong source line while the parser is being built. All 95 requirement IDs retain their owners and acceptance criteria.
+
+| Order | Task | Dependency and benefit |
+|---|---|---|
+| 1 | 002-C, 003-A | Build a reversible reading order over native PDF evidence. Verify it with literal phrase retrieval before adding models. |
+| 2 | 002-D, 002-E | Rank editions and check rights before opening a batch. Process the first eligible IAEA edition when the exact file is cleared. Count actual sources separately from citations. |
+| 3 | 002-F, 003-B | Use permitted fixtures to check revision impact and freeze a retrieval baseline even while source permissions are pending. |
+| 4 | 002-G, 002-H, 003-C, 003-D | Extend format and acquisition coverage. Compare semantic search with the literal baseline under the same rights and revision rules. |
+| 5 | 002-J, 002-I | Route missing text to review. Use OCR only where required. Obtain independent evaluation of the supported layouts and formats before accepting the document stage. |
+
+Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. An eligible edition becomes the top priority when its rights and manifest are recorded and the block is cleared. Use local fixtures while it is blocked. Standard digital PDFs use native text without OCR.
+
 ## Working method
 
 Implement vertical slices with permitted data and tests. Keep the application executable. Start basic validation, budget management, provenance, auth and test infrastructure in stage 1. Review each dependency's version, compatibility and license before pinning. Verify the full adopted stack at the production gate. Use local Docker Compose first for the integrated stack. Distribute workers and add Kubernetes when justified. Keep failed and blocked requirements in the queue.

@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "notes": "Stage backlog with source foundation subtasks. Stage gates and acceptance evidence are in IMPLEMENTATION_PLAN.md and TRACEABILITY_MATRIX.md.",
+  "schema_version": 2,
+  "notes": "Dependencies control when work can start. Completion dependencies also control stage acceptance. Stage completion requires all children and all requirement evidence. Local priorities rank actionable subtasks. Blocked items stay visible.",
   "tasks": [
     {
       "id": "TASK-000",
@@ -233,11 +233,17 @@
         "infrastructure/pdf_worker.py",
         "infrastructure/postgresql/migrations/0012_pdf_import.sql",
         "requirements-pdf.lock",
-        "documentation/PDF_IMPORT.md"
+        "documentation/PDF_IMPORT.md",
+        "core/knowledge_model/reading.py",
+        "core/source_traceability/reading.py",
+        "infrastructure/postgresql/migrations/0013_pdf_reading.sql",
+        "documentation/PDF_READING.md"
       ],
       "test_refs": [
         "tests/test_publications.py",
-        "tests/test_pdf_import.py"
+        "tests/test_pdf_import.py",
+        "evaluation/layout_reference.py",
+        "tests/test_pdf_reading.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -263,12 +269,89 @@
         },
         {
           "id": "TASK-002-C",
-          "title": "Validate reading order and logical PDF structure",
-          "status": "ready",
+          "title": "Validate reading order and logical structure on controlled digital PDFs",
+          "status": "completed",
           "dependencies": [
             "TASK-002-B"
           ],
-          "acceptance": "Compare a reviewed reference set with multi-line and multi-column paragraphs, headings, repeating headers and footers, page breaks and scans. Retain physical evidence, mark uncertain cases and route pages without text for OCR review. Preserve native-lines/1 evidence and test compatibility. Keep tables, equations, figures, other adapters, authorized monitoring, OCR and revision impact analysis in TASK-002."
+          "acceptance": "Compare a reviewed reference set with multi-line and multi-column paragraphs, headings, repeating headers and footers, page breaks and a raster page. Retain physical evidence, mark uncertain cases and flag missing body text for inspection. Preserve native-lines/1 evidence. Review the page before deciding if OCR is necessary.",
+          "evidence": "2026-12-17. All 36 native lines on the five-page fixture were retained with their coordinates. The reference matched after reversing drawing order. This development check is separate from independent review in TASK-002-I."
+        },
+        {
+          "id": "TASK-002-D",
+          "title": "Rank catalogue editions and batch only permitted digital PDFs",
+          "status": "ready",
+          "priority": 94,
+          "dependencies": [
+            "TASK-002-A",
+            "TASK-002-B",
+            "TASK-002-C"
+          ],
+          "acceptance": "Use configurable source priorities. Show a per-edition readiness summary for the 18 IAEA citations under the designated importer. Keep collection, AI and redistribution separate. Test a mixed batch, retries, rollback per file and zero file opens for unapproved editions."
+        },
+        {
+          "id": "TASK-002-E",
+          "title": "Verify an eligible IAEA digital edition end to end",
+          "status": "blocked",
+          "priority": 96,
+          "dependencies": [
+            "TASK-002-D",
+            "TASK-003-A"
+          ],
+          "acceptance": "Check source terms, file identity and permitted processing. Import one eligible revision and verify its search results against the displayed source before increasing the actual corpus count.",
+          "blocker": "No file-specific permission and verified manifest are recorded for the 18 editions."
+        },
+        {
+          "id": "TASK-002-F",
+          "title": "Compare revision impact and retain historical applicability",
+          "status": "ready",
+          "priority": 90,
+          "dependencies": [
+            "TASK-002-C",
+            "TASK-003-A"
+          ],
+          "acceptance": "Separate moved evidence from changed meaning. Retain prior applicability, mark supersession, identify affected atoms, links and inferences, and test selective reprocessing. Use approved fixtures independently of publisher availability."
+        },
+        {
+          "id": "TASK-002-G",
+          "title": "Extend native layout coverage and format adapters",
+          "status": "ready",
+          "priority": 84,
+          "dependencies": [
+            "TASK-002-C"
+          ],
+          "acceptance": "Evaluate nested logical sections, tables, figures, footnotes, equations and references. Add DOCX, HTML and XML and verify all supported formats preserve original evidence."
+        },
+        {
+          "id": "TASK-002-H",
+          "title": "Add monitored acquisition and upload routes",
+          "status": "pending",
+          "priority": 79,
+          "dependencies": [
+            "TASK-002-D"
+          ],
+          "acceptance": "Test upload and directory ingestion, authorized external monitoring, batch restart and duplicate, change and withdrawal handling."
+        },
+        {
+          "id": "TASK-002-I",
+          "title": "Obtain independent review of layout and evidence",
+          "status": "pending",
+          "priority": 76,
+          "dependencies": [
+            "TASK-002-G",
+            "TASK-002-J"
+          ],
+          "acceptance": "Have an independent expert check a separate permitted evaluation set. Record transcription, order, boundaries, geometry, ambiguous cases and page coverage by format. Retain all errors and review decisions."
+        },
+        {
+          "id": "TASK-002-J",
+          "title": "Handle missing or unusable text only when necessary",
+          "status": "ready",
+          "priority": 65,
+          "dependencies": [
+            "TASK-002-C"
+          ],
+          "acceptance": "Keep native text as the default. Separate blank, raster and damaged pages. Test an explicit local OCR fallback only for eligible pages that need it. Record provenance and quality, preserve native text, and verify no OCR runs on good digital PDFs."
         }
       ]
     },
@@ -276,9 +359,9 @@
       "id": "TASK-003",
       "title": "Semantic intelligence",
       "priority": 85,
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
-        "TASK-002"
+        "TASK-001"
       ],
       "requirement_ids": [
         "REQ-SEM-001",
@@ -291,10 +374,61 @@
         "REQ-SEC-005"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
-      "implementation_refs": [],
-      "test_refs": [],
+      "implementation_refs": [
+        "infrastructure/pdf_search.py",
+        "infrastructure/pdf_import.py"
+      ],
+      "test_refs": [
+        "tests/test_pdf_reading.py"
+      ],
       "blockers": [],
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": "TASK-003-A",
+          "title": "Verify literal paragraph retrieval against the physical PDF",
+          "status": "completed",
+          "priority": 92,
+          "dependencies": [
+            "TASK-002-C"
+          ],
+          "acceptance": "Search one authorized revision across line and page boundaries. Retain original evidence, exclude uncertain joins, enforce revocation and reject corrupted order.",
+          "evidence": "2026-12-17. Verified an exact phrase across two physical pages, its section and paragraph, a negative recommendation and no matches across unrelated blocks."
+        },
+        {
+          "id": "TASK-003-B",
+          "title": "Set a retrieval baseline before adding models",
+          "status": "ready",
+          "priority": 88,
+          "dependencies": [
+            "TASK-003-A"
+          ],
+          "acceptance": "Freeze a permitted query set with paraphrases, negation, units, scope and exclusions. Record literal retrieval and abstention errors separately from model results. Keep identifiers and access constraints."
+        },
+        {
+          "id": "TASK-003-C",
+          "title": "Evaluate local embeddings and hybrid candidate retrieval",
+          "status": "pending",
+          "priority": 82,
+          "dependencies": [
+            "TASK-003-B",
+            "TASK-002-F"
+          ],
+          "acceptance": "Use approved model inputs only. Test versioned dense, sparse and supported multi-vector representations, approximate retrieval, graph candidates, reranking and evidence coverage against the baseline."
+        },
+        {
+          "id": "TASK-003-D",
+          "title": "Check entailment, applicability and controlled extraction",
+          "status": "pending",
+          "priority": 78,
+          "dependencies": [
+            "TASK-003-C"
+          ],
+          "acceptance": "Evaluate bidirectional entailment, false contradiction, applicability, negation, modality, persistent context and all AI tiers with privacy, injection and budget checks. Complete the remaining Stage 3 requirements."
+        }
+      ],
+      "completion_dependencies": [
+        "TASK-002"
+      ]
     },
     {
       "id": "TASK-004",

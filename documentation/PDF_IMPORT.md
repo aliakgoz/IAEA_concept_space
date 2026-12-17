@@ -17,7 +17,7 @@ The [worker](../infrastructure/pdf_worker.py) uses [docling-parse 7.29.1](https:
 
 ## Register, import and read
 
-1. Back up the database and original objects. Apply migrations 0001 through 0012. Configure separate [service accounts](FOUNDATION_CHECKS.md#database-access) and a private [original store](SOURCE_ARCHIVE.md). Register a reviewed citation through the catalogue role.
+1. Back up the database and original objects. Apply migrations 0001 through 0013. Configure separate [service accounts](FOUNDATION_CHECKS.md#database-access) and a private [original store](SOURCE_ARCHIVE.md). Register a reviewed citation through the catalogue role.
 2. Obtain a documented basis that covers acquisition, storage and local native text extraction. Verify the edition and obtain the SHA-256 and byte count from a trusted manifest before the importer opens the file. Keep AI processing and redistribution separate. The software cannot establish rights or verify the operator's decision.
 3. In a trusted setup session, use `approve_pdf` with the stored citation UUID, the SOURCE principal UUID, a stable document key and the verified manifest. Keep administrator credentials out of the importer. The citation preserves the publication year and ISBN. Do not invent a publication day or regulatory status.
 
@@ -76,8 +76,8 @@ Default limits are 32 MiB of input, 512 pages, 30,000 native lines, 12 MiB of ou
 
 The object store uses conditional writes. PostgreSQL commits the revision, layout, sections, fragments, statements and a single event together. A failed transaction may leave one private object. Retry the approved import with the same bytes. Never delete a shared object without a reference check. A duplicate verifies both the supplied bytes and the archived object and reuses the saved layout. Back up permits, layouts, grants, service identities, logins and original objects together. Before rollback, disable ingestion and restore to a separate database. Reconcile new records and withdrawals before opening access.
 
-Use `compare_lines(before, after)` from `core.knowledge_model.pdf` for two revisions of one document. It pairs unique printed numbers first and otherwise uses exact text in occurrence order. The output distinguishes additions, removals, changed text, moved lines and unchanged lines. It does not infer semantic equivalence or schedule processing. Preserve this profile for old evidence when introducing new parsers. Multi-line paragraph reconstruction, logical sections, multi-column order, tables, graphics and OCR need separate evaluation.
+Use `compare_lines(before, after)` from `core.knowledge_model.pdf` for two revisions of one document. It pairs unique printed numbers first and otherwise uses exact text in occurrence order. The output distinguishes additions, removals, changed text, moved lines and unchanged lines. It does not infer semantic equivalence or schedule processing. Preserve this profile for old evidence when introducing new parsers. A separate [reading profile](PDF_READING.md) links native evidence into multi-line paragraphs with heading context. Review complex layouts independently. Tables, graphics and conditional OCR remain open.
 
 ## Reproduce
 
-With the [disposable services](FOUNDATION_CHECKS.md) configured, run `python -m pytest -q tests/test_pdf_import.py`. The complete foundation check fails on skipped tests. It uses synthetic content only and makes no AI requests.
+With the [disposable services](FOUNDATION_CHECKS.md) configured, run `python -m pytest -q tests/test_pdf_import.py`. See [reading order and paragraph search](PDF_READING.md) for the additional layout tests. The complete foundation check fails on skipped tests. It uses synthetic content only and makes no AI requests.

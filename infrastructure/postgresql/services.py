@@ -30,6 +30,7 @@ class Service(StrEnum):
 _GRANTS = {
     Service.SOURCE: (
         "EXECUTE ON FUNCTION esku.source_pdf(uuid)",
+        "EXECUTE ON FUNCTION esku.save_pdf_reading(uuid, jsonb)",
         "INSERT ON esku.pdf_layout",
         "SELECT, INSERT ON esku.source_document, esku.source_revision, esku.plain_text_fragment, "
         "esku.source_section, esku.source_statement",
@@ -44,6 +45,7 @@ _GRANTS = {
     ),
     Service.READER: (
         "EXECUTE ON FUNCTION esku.reader_pdf(uuid)",
+        "EXECUTE ON FUNCTION esku.reader_pdf_order(uuid, text)",
         "EXECUTE ON FUNCTION esku.reader_original(uuid)",
         "SELECT, INSERT (id, record), UPDATE (temporal_run_id) ON esku.verification_job",
     ),

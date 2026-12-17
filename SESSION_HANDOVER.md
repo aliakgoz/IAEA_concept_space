@@ -22,12 +22,14 @@ TASK-002-A adds migration 0011 and an independent [IAEA catalogue](documentation
 
 TASK-002-B adds migration 0012 and a [native PDF reader](documentation/PDF_IMPORT.md) in a second Python environment. The operator binds each imported file to its source login, ISBN citation, edition and original fingerprint. Retrieval checks the grant, active permission and original object. The stored PDF evidence uses physical pages and Unicode offsets in a frozen native text layer. It supports a printed paragraph prefix on one line. No IAEA text, new public site content, main-branch change or production deployment is part of this work.
 
+TASK-002-C and TASK-003-A add migration 0013, a separate [reading order and literal search](documentation/PDF_READING.md) and queue schema 2. No OCR runs on usable native text. A page without readable body text goes to inspection. The digital PDF development check remains separate from expert acceptance. Stage 3 can start with controlled evidence and still requires Stage 2 for completion.
+
 ## Next actions
 
-1. Read the baseline and control files. Inspect the actual branch, including the latest Foundation push check. Reproduce with both locked environments and disposable services in [Foundation checks](documentation/FOUNDATION_CHECKS.md).
-2. Start TASK-002-C. Build a reference set of self-authored multi-column and multi-line paragraphs. Include page breaks, repeated headers and footers, a numbered list, ambiguous text and pages without native text. Define expected physical boxes and logical sequence before testing the parser. Arrange independent review before marking the layout requirement verified.
-3. Preserve the native-lines/1 profile for earlier evidence. Add a versioned logical structure that can cite several physical fragments. Measure reading order, paragraph boundaries and unresolved cases. Keep ambiguous matches for review. Mark pages for OCR review without inventing text.
-4. Keep complex structures, OCR, other format adapters, upload, batch import, authorized monitoring, historical applicability, impact analysis and selective reprocessing in TASK-002. Check usage rights before acquiring publications. A title or source link does not count as an imported document.
+1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
+2. Start TASK-002-D. Rank the 18 catalogue editions with configurable issuer priorities outside the ESKU core. Report file readiness only to the designated service. Test mixed authorized and withheld fixtures, batch restart, duplicate handling and per-file rollback. Do not open an unapproved file.
+3. Use TASK-002-E for the first eligible IAEA digital PDF when its permissions and exact manifest are recorded. Compare the original with returned evidence before counting a publication. Preserve AI processing and redistribution as separate decisions.
+4. While collection is blocked, use TASK-002-F for historical applicability and selective revision impact. Freeze the query evaluation set under TASK-003-B before adding models. Keep complex structures, remaining adapters, independent review, conditional OCR and acquisition routes visible in the queue.
 
 ## Retained verification
 
@@ -56,5 +58,9 @@ TASK-002-B adds migration 0012 and a [native PDF reader](documentation/PDF_IMPOR
 - At TASK-002-B the full local check passed 124 tests with no skips. Both locked Python environments passed dependency checks. Gitleaks reported no findings. The disposable services stopped. Local MinIO used the loopback test build. This checkpoint includes 14 PDF tests.
 - The two-page fixture linked a stored rule-derived proposal to page 2, line 2 and printed paragraph 2.3. Its bounding box enclosed the known baseline. A separate 90-degree page test checked the transformed box and displayed dimensions. Empty pages retained their physical positions.
 - Concurrent retries used one parser call, one object version and one registration event. A failed database commit left no partial source rows. Retry reused the object. Database restore retained the original statement and permission. Withdrawal denied subsequent imports and reader lookups. A separate edition and a corrected file retained access to earlier evidence under its own grant.
+
+- At TASK-002-C and TASK-003-A, 141 local tests passed with no skips. Both Python environments passed dependency checks. Gitleaks found no issues in the history or working tree. All disposable services stopped. The local MinIO build uses the loopback test adjustment.
+- The PDF tests included a five-page development document, a drawing-order permutation, 36 exact locations, 23 logical blocks, one page without native text, cross-page phrase retrieval, withdrawal and backup recovery. Eleven uncertain blocks were excluded from ordinary search.
+- An isolated copy of the previous PostgreSQL pilot upgraded through migrations 0012 and 0013. All 18 citation IDs matched the reviewed batch. There were zero active PDF permissions, original revisions, parsed layouts, reading orders or claims. The copy was stopped after verification.
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

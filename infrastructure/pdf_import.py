@@ -9,10 +9,12 @@ from psycopg.types.json import Jsonb
 
 from core.knowledge_model.bibliography import Citation
 from core.knowledge_model.pdf import PdfLayout, PdfSource
+from core.knowledge_model.reading import PROFILE, ReadingOrder
 from core.knowledge_model.source import (
     OriginalContent, Permission, SourceDocument, SourceIntegrityError, SourceRevision, SourceRights,
 )
 from core.source_traceability.archive import OriginalStore, SourceAccessDenied
+from core.source_traceability.reading import build_order
 from infrastructure.pdf_parser import PdfLimits, parse_pdf
 from infrastructure.postgresql.records import insert_record, read_record
 from infrastructure.postgresql.services import Service, ServiceDatabase
@@ -66,6 +68,14 @@ def withdraw_pdf(admin: Connection, revision_id: UUID) -> bool:
     ).rowcount == 1
 
 
+def _save_order(db: Connection, source: PdfSource) -> bool:
+    plan = build_order(source)
+    return db.execute(
+        "SELECT esku.save_pdf_reading(%s, %s)",
+        (source.revision.id, Jsonb(plan.model_dump(mode="json"))),
+    ).fetchone()[0]
+
+
 def _persist(db: Connection, document: SourceDocument, source: PdfSource) -> None:
     repository = SourceRepository(db)
     insert_record(db, "source_document", document)
@@ -82,6 +92,7 @@ def _persist(db: Connection, document: SourceDocument, source: PdfSource) -> Non
         "INSERT INTO esku.pdf_layout (revision_id, record) VALUES (%s, %s)",
         (source.revision.id, Jsonb(source.layout.model_dump(mode="json"))),
     )
+    _save_order(db, source)
     db.execute(
         """INSERT INTO esku.outbox_event (revision_id, event_type)
            VALUES (%s, 'source_revision_registered')""", (source.revision.id,),
@@ -115,7 +126,9 @@ def import_pdf(
             layout = PdfLayout.model_validate_json(row[3])
             if layout.citation_id != row[2]:
                 raise SourceIntegrityError("Conflicting PDF citation")
-            return PdfSource(revision, originals.get(revision.original), layout)
+            prior = PdfSource(revision, originals.get(revision.original), layout)
+            _save_order(db, prior)
+            return prior
 
         parsed = parse_pdf(raw, limits)
         layout = PdfLayout(
@@ -132,6 +145,10 @@ def read_pdf(database: ServiceDatabase, originals: OriginalStore, revision_id: U
         row = db.execute(
             "SELECT revision::text, layout::text FROM esku.reader_pdf(%s)", (revision_id,),
         ).fetchone()
+    return _checked_source(row, originals, revision_id)
+
+
+def _checked_source(row, originals: OriginalStore, revision_id: UUID) -> PdfSource:
     if row is None:
         raise SourceAccessDenied("PDF access denied")
     revision = SourceRevision.model_validate_json(row[0])
@@ -139,3 +156,26 @@ def read_pdf(database: ServiceDatabase, originals: OriginalStore, revision_id: U
         raise SourceIntegrityError("Stored PDF revision mismatch")
     layout = PdfLayout.model_validate_json(row[1])
     return PdfSource(revision, originals.get(revision.original), layout)
+
+
+def read_order(
+    database: ServiceDatabase, originals: OriginalStore, revision_id: UUID,
+) -> tuple[PdfSource, ReadingOrder]:
+    """Resolve the original and check the stored order under one identity and snapshot."""
+    with database.connect(Service.READER) as db:
+        row = db.execute(
+            """SELECT revision::text, layout::text, reading::text
+               FROM esku.reader_pdf_order(%s, %s)""", (revision_id, PROFILE),
+        ).fetchone()
+    source = _checked_source(row, originals, revision_id)
+    order = build_order(source)
+    # Pre-0013 revisions have no derived row. A reader can derive it without writing.
+    if row[2] is not None:
+        try:
+            stored = ReadingOrder.model_validate_json(row[2])
+        except ValueError:
+            raise SourceIntegrityError("Invalid stored PDF order") from None
+        if stored != order:
+            raise SourceIntegrityError("PDF order does not match its source")
+        return source, stored
+    return source, order

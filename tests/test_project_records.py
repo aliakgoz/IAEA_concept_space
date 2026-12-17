@@ -2,8 +2,12 @@ import ast
 import json
 import sys
 import re
-from graphlib import TopologicalSorter
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
+
+import pytest
+
+from scripts.check_plan import inspect_plan
 
 _ROOT = Path(__file__).resolve().parents[1]
 _REQUIREMENT_ID = r"REQ-[A-Z]+-\d{3}"
@@ -77,3 +81,38 @@ def test_core_has_no_provider_ui_or_storage_imports():
             else:
                 continue
             assert {module.split(".")[0] for module in modules} <= allowed, str(path)
+
+
+def test_ready_queue_preserves_stage_gates_and_visible_blockers():
+    plan = json.loads(_read("TASK_QUEUE.json"))
+    stage = {item["id"]: item for item in plan["tasks"]}
+    result = inspect_plan(plan)
+    assert result["ready"][:3] == ["TASK-002-D", "TASK-002-F", "TASK-003-B"]
+    assert "TASK-002-E" in result["blocked"]
+    assert "TASK-002-E" not in result["ready"]
+    assert stage["TASK-003"]["completion_dependencies"] == ["TASK-002"]
+    assert stage["TASK-003"]["subtasks"][0]["dependencies"] == ["TASK-002-C"]
+    assert len(_table_rows("REQUIREMENTS.md")) >= 95
+
+
+def test_nested_dependencies_reject_bad_edits():
+    def tasks():
+        plan = json.loads(_read("TASK_QUEUE.json"))
+        return plan, {item["id"]: item for item in plan["tasks"]}
+
+    plan, stage = tasks()
+    stage["TASK-004"]["status"] = "ready"
+    with pytest.raises(ValueError, match="Premature start"):
+        inspect_plan(plan)
+    plan, stage = tasks()
+    stage["TASK-003"]["dependencies"] = ["TASK-002"]
+    with pytest.raises(CycleError):
+        inspect_plan(plan)
+    plan, stage = tasks()
+    stage["TASK-003"]["subtasks"][0]["dependencies"] = ["TASK-UNKNOWN"]
+    with pytest.raises(ValueError, match="Unknown task references"):
+        inspect_plan(plan)
+    plan, stage = tasks()
+    stage["TASK-003"]["status"] = "completed"
+    with pytest.raises(ValueError, match="Unfinished dependencies|Inactive parent"):
+        inspect_plan(plan)

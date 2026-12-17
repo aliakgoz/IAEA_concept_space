@@ -21,7 +21,7 @@ from core.knowledge_model.source import (
 from core.source_traceability.archive import SourceAccessDenied
 from core.source_traceability.extraction import LocalSelection, extract_atom
 from infrastructure.object_storage.s3 import S3OriginalStore
-from infrastructure.pdf_import import approve_pdf, import_pdf, read_pdf, withdraw_pdf
+from infrastructure.pdf_import import approve_pdf, import_pdf, read_order, read_pdf, withdraw_pdf
 from infrastructure.pdf_parser import PdfLimits, parse_pdf
 from infrastructure.postgresql.knowledge_repository import KnowledgeRepository
 from infrastructure.postgresql.records import insert_record
@@ -298,7 +298,7 @@ def test_failed_commit_retry_keeps_one_object(admin, service_factory, s3, create
     admin.execute("ALTER TABLE esku.outbox_event ADD CONSTRAINT interrupt CHECK (false)")
     with pytest.raises(errors.CheckViolation):
         import_pdf(importer, originals, revision.id, lambda: BytesIO(data))
-    for table in ("source_revision", "pdf_layout", "plain_text_fragment", "source_statement"):
+    for table in ("source_revision", "pdf_layout", "pdf_reading", "plain_text_fragment", "source_statement"):
         assert admin.execute(f"SELECT count(*) FROM esku.{table}").fetchone() == (0,)
     admin.execute("ALTER TABLE esku.outbox_event DROP CONSTRAINT interrupt")
     source = import_pdf(importer, originals, revision.id, lambda: BytesIO(data))
@@ -336,6 +336,7 @@ def test_restore_keeps_anchors_and_revocation(
     revision = permit(admin, principal)
     source = import_pdf(importer, store, revision.id, lambda: BytesIO(RAW))
     SourceRepository(admin).grant_original_read(revision_id=revision.id, principal_id=who)
+    _, order = read_order(reader, store, revision.id)
     restored = restore_database(source_database)
     recovered = ServiceDatabase(SecretStr(make_conninfo(
         reader.dsn.get_secret_value(), dbname=conninfo_to_dict(restored)["dbname"],
@@ -343,11 +344,15 @@ def test_restore_keeps_anchors_and_revocation(
     with psycopg.connect(restored, autocommit=True) as copy:
         try:
             assert read_pdf(recovered, store, revision.id) == source
+            assert read_order(recovered, store, revision.id) == (source, order)
+            assert copy.execute("SELECT count(*) FROM esku.pdf_reading").fetchone() == (1,)
             anchor = list(source.anchors())[-1]
             assert SourceRepository(copy).get_statement(anchor.statement.id) == anchor.statement
             assert withdraw_pdf(copy, revision.id)
             with pytest.raises(SourceAccessDenied):
                 read_pdf(recovered, store, revision.id)
+            with pytest.raises(SourceAccessDenied):
+                read_order(recovered, store, revision.id)
         finally:
             for account in (importer, reader):
                 role = conninfo_to_dict(account.dsn.get_secret_value())["user"]

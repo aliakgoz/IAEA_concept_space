@@ -30,6 +30,10 @@
 - Added an isolated native PDF reader, operator-approved file intake, citation links and access-controlled evidence retrieval. The tests use self-authored PDFs.
 - Preserved page coordinates, printed paragraph labels, text offsets, parser versions and quality measurements. Added revision comparisons and recovery checks.
 
+- Preserved native PDF evidence and added a versioned reading order with two-column and cross-page regression tests. Separated review items from searchable text.
+- Added authorized literal paragraph search with heading context and exact matched lines. Checked database restore, replay, corrupt records and revoked permissions.
+- Moved literal retrieval forward and assigned independent branches of work to edition readiness, revision impact and evaluation. Added a queue checker for cycles, blocked items, start conditions and acceptance gates.
+
 ## 0.2.0 — NROKS project identity
 
 - Defined Nuclear and Radiation Open Knowledge Space (NROKS) as the project and retained ESKU as its underlying architecture.
