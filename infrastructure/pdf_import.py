@@ -184,6 +184,10 @@ def read_order(
             """SELECT revision::text, layout::text, reading::text
                FROM esku.reader_pdf_order(%s, %s)""", (revision_id, PROFILE),
         ).fetchone()
+    return _checked_order(row, originals, revision_id)
+
+
+def _checked_order(row, originals: OriginalStore, revision_id: UUID) -> tuple[PdfSource, ReadingOrder]:
     source = _checked_source(row, originals, revision_id)
     order = build_order(source)
     # Pre-0013 revisions have no derived row. A reader can derive it without writing.

@@ -51,7 +51,13 @@ def _exact(source: ExactSource, anchor: PlainTextFragment) -> str:
 
 def extract_clause(source: ExactSource, anchor: PlainTextFragment) -> Proposition:
     """No model or side effects. Do not split ambiguous obligations or infer authority."""
-    text = _exact(source, anchor)
+    return _parse_clause(_exact(source, anchor))
+
+
+def _parse_clause(text: str) -> Proposition:
+    """Shared grammar for a verified fragment or an ordered set of verified lines."""
+    if not 0 < len(text) <= _LIMIT:
+        raise UnsupportedClause("Expected a bounded clause")
     body = text.removesuffix(".")
     if (not re.fullmatch(r"[\w ,°µμ%/+'()^.-]+", body)
             or re.search(r"(?<!\d)\.|\.(?!\d)", body)):

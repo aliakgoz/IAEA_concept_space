@@ -241,14 +241,21 @@
         "data/nroks/source_priority.json",
         "infrastructure/pdf_batch.py",
         "infrastructure/postgresql/migrations/0014_pdf_readiness.sql",
-        "documentation/PDF_BATCH.md"
+        "documentation/PDF_BATCH.md",
+        "core/source_traceability/revisions.py",
+        "infrastructure/pdf_revisions.py",
+        "infrastructure/postgresql/migrations/0015_pdf_revisions.sql",
+        "infrastructure/postgresql/revision_impact.sql",
+        "documentation/PDF_REVISIONS.md"
       ],
       "test_refs": [
         "tests/test_publications.py",
         "tests/test_pdf_import.py",
         "evaluation/layout_reference.py",
         "tests/test_pdf_reading.py",
-        "tests/test_pdf_batch.py"
+        "tests/test_pdf_batch.py",
+        "evaluation/revision_reference.py",
+        "tests/test_pdf_revisions.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -310,13 +317,14 @@
         {
           "id": "TASK-002-F",
           "title": "Compare revision impact and retain historical applicability",
-          "status": "ready",
+          "status": "completed",
           "priority": 90,
           "dependencies": [
             "TASK-002-C",
             "TASK-003-A"
           ],
-          "acceptance": "Separate moved evidence from changed meaning. Retain prior applicability, mark supersession, identify affected atoms, links and inferences, and test selective reprocessing. Use approved fixtures independently of publisher availability."
+          "acceptance": "Separate moved evidence from changed meaning. Retain prior applicability, mark supersession, identify affected atoms, links and inferences, and test selective reprocessing. Use approved fixtures independently of publisher availability.",
+          "evidence": "2026-12-18. Four approved fixture editions produced 0, 1 and 4 new rule proposals for layout, modality and scope changes. A single changed clause reached three atom versions, one concept, two relationship versions and three inferences. Verified history, permissions, concurrent replay, rollback, cycles and restore. See documentation/PDF_REVISIONS.md."
         },
         {
           "id": "TASK-002-G",
@@ -382,10 +390,15 @@
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [
         "infrastructure/pdf_search.py",
-        "infrastructure/pdf_import.py"
+        "infrastructure/pdf_import.py",
+        "evaluation/retrieval_baseline.py",
+        "evaluation/RETRIEVAL.md"
       ],
       "test_refs": [
-        "tests/test_pdf_reading.py"
+        "tests/test_pdf_reading.py",
+        "evaluation/retrieval_reference.py",
+        "evaluation/literal_v1.json",
+        "tests/test_retrieval_baseline.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -403,17 +416,18 @@
         {
           "id": "TASK-003-B",
           "title": "Set a retrieval baseline before adding models",
-          "status": "ready",
+          "status": "completed",
           "priority": 88,
           "dependencies": [
             "TASK-003-A"
           ],
-          "acceptance": "Freeze a permitted query set with paraphrases, negation, units, scope and exclusions. Record literal retrieval and abstention errors separately from model results. Keep identifiers and access constraints."
+          "acceptance": "Freeze a permitted query set with paraphrases, negation, units, scope and exclusions. Record literal retrieval and abstention errors separately from model results. Keep identifiers and access constraints.",
+          "evidence": "2026-12-18. Froze 24 local information needs and the PDF identity. Replayed the initial substring search and the numeric boundary check. Correct passages stayed at 13 of 17. Extra passages fell from three to zero. Four paraphrases were missed. Eight negative queries returned no hits after the change. No models ran."
         },
         {
           "id": "TASK-003-C",
           "title": "Evaluate local embeddings and hybrid candidate retrieval",
-          "status": "pending",
+          "status": "ready",
           "priority": 82,
           "dependencies": [
             "TASK-003-B",

@@ -1,12 +1,15 @@
 """Local literal search of an authorized PDF revision with native evidence."""
 
+import re
 from dataclasses import dataclass
 from uuid import UUID
 
 from core.knowledge_model.pdf import PdfAnchor
+from core.knowledge_model.reading import PROFILE
 from core.source_traceability.archive import OriginalStore
-from infrastructure.pdf_import import read_order
-from infrastructure.postgresql.services import ServiceDatabase
+from infrastructure.pdf_import import _checked_order
+from infrastructure.pdf_revisions import RevisionHistory, _history
+from infrastructure.postgresql.services import Service, ServiceDatabase
 
 
 @dataclass(frozen=True)
@@ -27,15 +30,34 @@ class SearchResult:
     more: bool
     excluded_blocks: int
     pages_without_body: tuple[int, ...]
+    history: RevisionHistory
 
 
 def _key(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
+_LEFT_NUMBER = re.compile(r"(?:\d|[+−-]|\d[.,/e])$")
+_RIGHT_NUMBER = re.compile(r"(?:\d|[.,/]\d|e[+−-]?\d)")
+
+
+def _position(text: str, key: str, numeric_boundaries: bool) -> int:
+    """Reject partial digits, common decimal and exponent boundaries, and lost signs."""
+    start = text.find(key)
+    while start >= 0 and numeric_boundaries:
+        end = start + len(key)
+        left = key[0].isdecimal() and _LEFT_NUMBER.search(text[max(0, start - 2):start])
+        right = key[-1].isdecimal() and _RIGHT_NUMBER.match(text, end)
+        if not left and not right:
+            return start
+        start = text.find(key, start + 1)
+    return start
+
+
 def search_pdf(
     database: ServiceDatabase, originals: OriginalStore, revision_id: UUID, phrase: str,
-    *, number: str | None = None, limit: int = 20,
+    *, number: str | None = None, limit: int = 20, include_superseded: bool = False,
+    numeric_boundaries: bool = True,
 ) -> SearchResult:
     """Find the first literal occurrence per paragraph or list item. Never join blocks."""
     if (type(phrase) is not str or not 1 <= len(phrase) <= 256 or not phrase.strip()
@@ -43,7 +65,19 @@ def search_pdf(
         raise ValueError("Supply a phrase of 1 to 256 characters and a limit of 1 to 100")
     if number is not None and (type(number) is not str or not 1 <= len(number) <= 64):
         raise ValueError("Invalid printed number")
-    source, order = read_order(database, originals, revision_id)
+    if type(include_superseded) is not bool or type(numeric_boundaries) is not bool:
+        raise ValueError("Use Boolean search options")
+    with database.connect(Service.READER) as db:
+        row = db.execute(
+            """SELECT p.revision::text, p.layout::text, p.reading::text, h.*
+               FROM esku.reader_pdf_order(%s, %s) p CROSS JOIN esku.reader_pdf_history(%s) h""",
+            (revision_id, PROFILE, revision_id),
+        ).fetchone()
+    history = _history(row[3:] if row else None)
+    source, order = _checked_order(row, originals, revision_id)
+    if history.state == "superseded" and not include_superseded:
+        return SearchResult(revision_id, source.layout.citation_id, order.profile, (), False,
+                            len(order.blocks), order.pages_without_body, history)
     anchors = {a.statement.id: a for a in source.anchors()}
     headings = {b.id: anchors[b.statements[0]] for b in order.blocks if b.kind == "heading"}
     key = _key(phrase)
@@ -54,7 +88,7 @@ def search_pdf(
             continue
         lines = tuple(anchors[s] for s in block.statements)
         terms = [_key(source.resolve(line.fragment)) for line in lines]
-        first = " ".join(terms).find(key)
+        first = _position(" ".join(terms), key, numeric_boundaries)
         if first == -1:
             continue
         if len(matches) == limit:
@@ -72,5 +106,5 @@ def search_pdf(
         ))
     return SearchResult(
         source.revision.id, source.layout.citation_id, order.profile, tuple(matches),
-        more, order.review_count, order.pages_without_body,
+        more, order.review_count, order.pages_without_body, history,
     )

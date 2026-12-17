@@ -4,7 +4,7 @@ Use [the approved native PDF importer](PDF_IMPORT.md) first. A digital PDF with 
 
 ## Read a revision
 
-Install the two Python environments and apply migrations 0001 through 0014. Use a READER login, a read-only object store and the revision UUID from the operator. The same principal and file checks apply to the native PDF, its reading order and phrase search.
+Install the two Python environments and apply migrations 0001 through 0015. Use a READER login, a read-only object store and the revision UUID from the operator. The same principal and file checks apply to the native PDF, its reading order and phrase search.
 
 ```python
 from infrastructure.pdf_import import read_order
@@ -20,7 +20,9 @@ for passage in result.passages:
         print(line.page, line.line, line.box, line.fragment.text)
 ```
 
-The example phrase comes from the [test sheet](../evaluation/layout_reference.py). Use the optional number filter for a printed numeric paragraph label, such as `number="1.4"`. This profile supports one exact revision. It folds case and collapses whitespace for comparison. It returns the original matched lines and the other lines in their paragraph. Inspect the surrounding text, including conditions and negation. A hit is a literal substring. The search does not determine equivalence, applicability or authority.
+The example phrase comes from the [test sheet](../evaluation/layout_reference.py). Use the optional number filter for a printed numeric paragraph label, such as `number="1.4"`. This profile supports one exact revision. It folds case and collapses whitespace for comparison. It returns the original matched lines and the other lines in their paragraph. Inspect the surrounding text, including conditions and negation. The default search rejects partial numeric matches at common digit, decimal, sign and exponent boundaries. Set `numeric_boundaries=False` to reproduce the raw substring check. This does not establish the meaning of a quantity. See the [24-query evaluation](../evaluation/RETRIEVAL.md).
+
+Check `result.history.state` before using a passage. Superseded revisions yield no ordinary matches. Use `include_superseded=True` for a deliberate [historical search](PDF_REVISIONS.md#retrieve-historical-evidence). A file with no recorded history has state `unlinked`. The search cannot determine legal authority or regulatory effect.
 
 The result includes at most one occurrence per eligible paragraph or list item. The default limit is 20 results, with an upper bound of 100. A phrase has at most 256 characters. Check `more`, `excluded_blocks` and `pages_without_body` before interpreting an empty result. Headings, margins and unresolved regions do not participate in matching. A separate [catalogue query](IAEA_CATALOGUE.md) searches publication metadata.
 

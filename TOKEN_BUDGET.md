@@ -14,6 +14,8 @@ TASK-002-C and TASK-003-A use existing native PDF lines. A new reading order req
 
 TASK-002-D limits the batch to 500 entries. It processes one file per transaction, keeps the existing per-file limits and skips committed pairs before opening the file. Checking catalogue readiness makes no acquisition requests. This path has no OCR, model dispatch or provider reservation.
 
+TASK-002-F compares verified reading orders locally. It processes changed clauses with the controlled grammar and records the affected graph versions. Moved or reflowed evidence does not require another extraction. TASK-003-B repeats 24 queries in two literal search modes with at most five returned passages per query. No external model requests, provider reservations or OCR ran. The development fixture disallows AI processing.
+
 ## Runtime controls
 
 - Use a common provider/model registry and configured limits for request context, input/output, request rate, concurrency, minute/hour/day/month tokens, and currency cost. Separate interactive and background pools. Track cached and other billable categories when reported.

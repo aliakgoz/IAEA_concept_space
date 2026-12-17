@@ -1,6 +1,6 @@
 # Session handover
 
-## Checkpoint 2026-12-17
+## Checkpoint 2026-12-18
 
 TASK-000 completed on the audit of architecture 1.1. TASK-001-A added source records, the initial PostgreSQL migration and an atomic revision outbox event. The source-record code and Python dependency lock are in the implementation branch. [Baseline audit](documentation/BASELINE_AUDIT.md) · [Traceability matrix](TRACEABILITY_MATRIX.md)
 
@@ -26,12 +26,14 @@ TASK-002-C and TASK-003-A add migration 0013, a separate [reading order and lite
 
 TASK-002-D adds migration 0014, [issuer priorities, private readiness and restartable batch imports](documentation/PDF_BATCH.md). The committed layout identifies a completed file under the active permission lock. Replay uses the original list of citation and revision IDs. Keep the manifest and service configuration private.
 
+TASK-002-F adds migration 0015 and [selective PDF revision comparison](documentation/PDF_REVISIONS.md). Reader grants are separate for each revision. The operator records a reviewed replacement with an immutable report. Affected versions remain available for review. TASK-003-B freezes the [literal retrieval evaluation](evaluation/RETRIEVAL.md), including the original false positives and four paraphrase misses.
+
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-002-F. Use two approved revisions of a self-authored document. Move an unchanged passage, then change its modality or scope. Compare the affected atom, relationship and inference versions. Keep historical applicability and verify that unchanged evidence avoids reprocessing.
+2. Start TASK-002-G. Build a self-authored digital PDF with nested section numbering, a table spanning two pages, captions and footnotes. Record expected parent IDs, cells, headers and coordinates independently of the parser. Keep earlier reading profiles available. Test the effect of a changed heading or cell on search and revision evidence.
 3. Use TASK-002-E for the first eligible IAEA digital PDF when its permissions and exact manifest are recorded. Compare the original with returned evidence before counting a publication. Preserve AI processing and redistribution as separate decisions.
-4. Freeze the query evaluation set under TASK-003-B before adding models. Keep complex structures, remaining adapters, independent review, conditional OCR and acquisition routes visible in the queue.
+4. TASK-003-C can now start after TASK-002-F and TASK-003-B. Preserve both literal results and compare authorized matching samples before using any local model. Keep the evaluation rights separate. Include all remaining structures and format adapters in TASK-002-G. Keep independent review, conditional OCR and acquisition routes in the queue.
 
 ## Retained verification
 
@@ -67,5 +69,8 @@ TASK-002-D adds migration 0014, [issuer priorities, private readiness and restar
 
 - At TASK-002-D the local six-service suite passed 148 tests without skips. Both environments passed their dependency checks. Gitleaks reported no issues and all disposable services stopped. A private copy of the pilot upgraded to 0014 and returned 18 editions with no active grant. No IAEA full texts entered the database.
 - The self-authored batch recovered from a database error on the middle file and an interruption before an additional revision. Two simultaneous restarts read the remaining file only once. A withdrawal after preflight prevented a new file open. See [test outcomes](documentation/PDF_BATCH.md#verification-on-2026-12-17).
+
+- At TASK-002-F and TASK-003-B the local six-service suite passed 159 tests with no skips. Both environments passed dependency checks. Gitleaks reported no issues and the disposable services stopped. The isolated catalogue copy upgraded to migration 0015. All 18 citations matched, with zero permissions, source revisions, knowledge atoms or outbox events.
+- A four-edition example reproduced changes in layout, modality and application scope. Backup and restore preserved the exact historical lines. The literal reference set contains 24 requests. Before the boundary check three extra results were returned. After the change 13 of 17 expected passages were recovered with no extra matches. No project AI calls or OCR ran.
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

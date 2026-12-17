@@ -37,6 +37,9 @@
 - Added private readiness checks for the 18 IAEA references and configurable issuer priorities. No full-text permissions were recorded.
 - Added batch import with a permission check at the time of opening, one transaction per file and restart from committed layouts. Verified rollback, targeted retries, withdrawal and concurrent restarts.
 
+- Added controlled PDF revision comparison, exact dependency analysis, private replacement records and historical search. Preserved prior applicability and source coordinates after a restore.
+- Froze a 24-query literal baseline. The new numeric boundary check removed three extra matches. Four missed paraphrases remain visible.
+
 ## 0.2.0 — NROKS project identity
 
 - Defined Nuclear and Radiation Open Knowledge Space (NROKS) as the project and retained ESKU as its underlying architecture.

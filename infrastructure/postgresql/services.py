@@ -47,6 +47,7 @@ _GRANTS = {
     Service.READER: (
         "EXECUTE ON FUNCTION esku.reader_pdf(uuid)",
         "EXECUTE ON FUNCTION esku.reader_pdf_order(uuid, text)",
+        "EXECUTE ON FUNCTION esku.reader_pdf_history(uuid)",
         "EXECUTE ON FUNCTION esku.reader_original(uuid)",
         "SELECT, INSERT (id, record), UPDATE (temporal_run_id) ON esku.verification_job",
     ),
