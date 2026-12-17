@@ -237,13 +237,18 @@
         "core/knowledge_model/reading.py",
         "core/source_traceability/reading.py",
         "infrastructure/postgresql/migrations/0013_pdf_reading.sql",
-        "documentation/PDF_READING.md"
+        "documentation/PDF_READING.md",
+        "data/nroks/source_priority.json",
+        "infrastructure/pdf_batch.py",
+        "infrastructure/postgresql/migrations/0014_pdf_readiness.sql",
+        "documentation/PDF_BATCH.md"
       ],
       "test_refs": [
         "tests/test_publications.py",
         "tests/test_pdf_import.py",
         "evaluation/layout_reference.py",
-        "tests/test_pdf_reading.py"
+        "tests/test_pdf_reading.py",
+        "tests/test_pdf_batch.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -280,14 +285,15 @@
         {
           "id": "TASK-002-D",
           "title": "Rank catalogue editions and batch only permitted digital PDFs",
-          "status": "ready",
+          "status": "completed",
           "priority": 94,
           "dependencies": [
             "TASK-002-A",
             "TASK-002-B",
             "TASK-002-C"
           ],
-          "acceptance": "Use configurable source priorities. Show a per-edition readiness summary for the 18 IAEA citations under the designated importer. Keep collection, AI and redistribution separate. Test a mixed batch, retries, rollback per file and zero file opens for unapproved editions."
+          "acceptance": "Use configurable source priorities. Show a per-edition readiness summary for the 18 IAEA citations under the designated importer. Keep collection, AI and redistribution separate. Test a mixed batch, retries, rollback per file and zero file opens for unapproved editions.",
+          "evidence": "2026-12-17. A private copy of the pilot returned 18 first-priority editions and zero active file permissions. Seven mixed entries produced two imports, one duplicate, one withheld, two invalid and one unavailable. Verified withdrawal after preflight, per-file rollback, retry and concurrent restart with self-authored files. See documentation/PDF_BATCH.md."
         },
         {
           "id": "TASK-002-E",
@@ -325,7 +331,7 @@
         {
           "id": "TASK-002-H",
           "title": "Add monitored acquisition and upload routes",
-          "status": "pending",
+          "status": "ready",
           "priority": 79,
           "dependencies": [
             "TASK-002-D"

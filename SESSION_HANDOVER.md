@@ -24,12 +24,14 @@ TASK-002-B adds migration 0012 and a [native PDF reader](documentation/PDF_IMPOR
 
 TASK-002-C and TASK-003-A add migration 0013, a separate [reading order and literal search](documentation/PDF_READING.md) and queue schema 2. No OCR runs on usable native text. A page without readable body text goes to inspection. The digital PDF development check remains separate from expert acceptance. Stage 3 can start with controlled evidence and still requires Stage 2 for completion.
 
+TASK-002-D adds migration 0014, [issuer priorities, private readiness and restartable batch imports](documentation/PDF_BATCH.md). The committed layout identifies a completed file under the active permission lock. Replay uses the original list of citation and revision IDs. Keep the manifest and service configuration private.
+
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-002-D. Rank the 18 catalogue editions with configurable issuer priorities outside the ESKU core. Report file readiness only to the designated service. Test mixed authorized and withheld fixtures, batch restart, duplicate handling and per-file rollback. Do not open an unapproved file.
+2. Start TASK-002-F. Use two approved revisions of a self-authored document. Move an unchanged passage, then change its modality or scope. Compare the affected atom, relationship and inference versions. Keep historical applicability and verify that unchanged evidence avoids reprocessing.
 3. Use TASK-002-E for the first eligible IAEA digital PDF when its permissions and exact manifest are recorded. Compare the original with returned evidence before counting a publication. Preserve AI processing and redistribution as separate decisions.
-4. While collection is blocked, use TASK-002-F for historical applicability and selective revision impact. Freeze the query evaluation set under TASK-003-B before adding models. Keep complex structures, remaining adapters, independent review, conditional OCR and acquisition routes visible in the queue.
+4. Freeze the query evaluation set under TASK-003-B before adding models. Keep complex structures, remaining adapters, independent review, conditional OCR and acquisition routes visible in the queue.
 
 ## Retained verification
 
@@ -62,5 +64,8 @@ TASK-002-C and TASK-003-A add migration 0013, a separate [reading order and lite
 - At TASK-002-C and TASK-003-A, 141 local tests passed with no skips. Both Python environments passed dependency checks. Gitleaks found no issues in the history or working tree. All disposable services stopped. The local MinIO build uses the loopback test adjustment.
 - The PDF tests included a five-page development document, a drawing-order permutation, 36 exact locations, 23 logical blocks, one page without native text, cross-page phrase retrieval, withdrawal and backup recovery. Eleven uncertain blocks were excluded from ordinary search.
 - An isolated copy of the previous PostgreSQL pilot upgraded through migrations 0012 and 0013. All 18 citation IDs matched the reviewed batch. There were zero active PDF permissions, original revisions, parsed layouts, reading orders or claims. The copy was stopped after verification.
+
+- At TASK-002-D the local six-service suite passed 148 tests without skips. Both environments passed their dependency checks. Gitleaks reported no issues and all disposable services stopped. A private copy of the pilot upgraded to 0014 and returned 18 editions with no active grant. No IAEA full texts entered the database.
+- The self-authored batch recovered from a database error on the middle file and an interruption before an additional revision. Two simultaneous restarts read the remaining file only once. A withdrawal after preflight prevented a new file open. See [test outcomes](documentation/PDF_BATCH.md#verification-on-2026-12-17).
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

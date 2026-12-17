@@ -22,8 +22,8 @@ The stage numbers identify acceptance gates. A subtask can start when its own in
 | Order | Task | Dependency and benefit |
 |---|---|---|
 | 1 | 002-C, 003-A | Build a reversible reading order over native PDF evidence. Verify it with literal phrase retrieval before adding models. |
-| 2 | 002-D, 002-E | Rank editions and check rights before opening a batch. Process the first eligible IAEA edition when the exact file is cleared. Count actual sources separately from citations. |
-| 3 | 002-F, 003-B | Use permitted fixtures to check revision impact and freeze a retrieval baseline even while source permissions are pending. |
+| 2 | 002-D, 002-E | [Batch priority and restart](documentation/PDF_BATCH.md) passed with self-authored files. All 18 IAEA editions lack a recorded file permission. Resume 002-E when an exact edition is cleared. |
+| 3 | 002-F, 003-B | Next, distinguish moved evidence from changed content and test selective reprocessing. Freeze a retrieval baseline on permitted fixtures while publication permissions are pending. |
 | 4 | 002-G, 002-H, 003-C, 003-D | Extend format and acquisition coverage. Compare semantic search with the literal baseline under the same rights and revision rules. |
 | 5 | 002-J, 002-I | Route missing text to review. Use OCR only where required. Obtain independent evaluation of the supported layouts and formats before accepting the document stage. |
 

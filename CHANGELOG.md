@@ -34,6 +34,9 @@
 - Added authorized literal paragraph search with heading context and exact matched lines. Checked database restore, replay, corrupt records and revoked permissions.
 - Moved literal retrieval forward and assigned independent branches of work to edition readiness, revision impact and evaluation. Added a queue checker for cycles, blocked items, start conditions and acceptance gates.
 
+- Added private readiness checks for the 18 IAEA references and configurable issuer priorities. No full-text permissions were recorded.
+- Added batch import with a permission check at the time of opening, one transaction per file and restart from committed layouts. Verified rollback, targeted retries, withdrawal and concurrent restarts.
+
 ## 0.2.0 — NROKS project identity
 
 - Defined Nuclear and Radiation Open Knowledge Space (NROKS) as the project and retained ESKU as its underlying architecture.

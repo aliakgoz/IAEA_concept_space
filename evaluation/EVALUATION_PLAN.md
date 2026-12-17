@@ -5,6 +5,7 @@ The [digital PDF development check](../documentation/PDF_READING.md#development-
 | Test family | Acceptance evidence required |
 |---|---|
 | Document import | Real supported files, duplicates, OCR where required, reading order and source coordinates |
+| Batch import | [Priority, grant isolation, mixed input and restart checks](../documentation/PDF_BATCH.md#verification-on-2026-12-17). Repeat on uploads, directories and authorized external monitoring before accepting those routes. |
 | Revision control | Added/changed/deleted fragments, superseded applicability, retained historical links |
 | Semantic equivalence | Precision/recall for paraphrases; reject false equivalence due to negation, modality, scope, quantities |
 | Relationship discovery | Per-type precision/recall, direction and evidence checks; causal and transitivity safeguards |

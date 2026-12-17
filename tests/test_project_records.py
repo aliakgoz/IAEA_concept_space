@@ -87,7 +87,11 @@ def test_ready_queue_preserves_stage_gates_and_visible_blockers():
     plan = json.loads(_read("TASK_QUEUE.json"))
     stage = {item["id"]: item for item in plan["tasks"]}
     result = inspect_plan(plan)
-    assert result["ready"][:3] == ["TASK-002-D", "TASK-002-F", "TASK-003-B"]
+    assert result["ready"][:3] == ["TASK-002-F", "TASK-003-B", "TASK-002-G"]
+    work = {item["id"]: item for item in stage["TASK-002"]["subtasks"]}
+    assert work["TASK-002-D"]["status"] == "completed" and work["TASK-002-D"]["evidence"]
+    assert work["TASK-002-H"]["dependencies"] == ["TASK-002-D"]
+    assert "TASK-002-H" in result["ready"]
     assert "TASK-002-E" in result["blocked"]
     assert "TASK-002-E" not in result["ready"]
     assert stage["TASK-003"]["completion_dependencies"] == ["TASK-002"]

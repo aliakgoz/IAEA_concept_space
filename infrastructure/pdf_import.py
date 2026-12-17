@@ -105,39 +105,56 @@ def import_pdf(
 ) -> PdfSource:
     """Use a trusted lazy local opener. No path, URL or identity comes from the document."""
     with database.connect(Service.SOURCE) as db, db.transaction():
-        row = db.execute(
-            """SELECT document::text, revision::text, citation_id, layout::text
-               FROM esku.source_pdf(%s)""", (revision_id,),
-        ).fetchone()
-        if row is None:
-            raise SourceAccessDenied("No active PDF permission for this importer")
-        document = SourceDocument.model_validate_json(row[0])
-        revision = SourceRevision.model_validate_json(row[1])
-        if (revision.id != revision_id or revision.document_id != document.id
-                or revision.media_type != "application/pdf"
-                or revision.rights.collection is not Permission.ALLOWED or not revision.rights.basis):
-            raise SourceAccessDenied("Invalid PDF permission")
-        if not 0 < revision.original.byte_count <= limits.size:
-            raise SourceIntegrityError("PDF size limit")
-        with open_original() as stream:
-            raw = stream.read(revision.original.byte_count + 1)
-        revision.original.verify(raw)
-        if row[3] is not None:
-            layout = PdfLayout.model_validate_json(row[3])
-            if layout.citation_id != row[2]:
-                raise SourceIntegrityError("Conflicting PDF citation")
-            prior = PdfSource(revision, originals.get(revision.original), layout)
-            _save_order(db, prior)
-            return prior
-
-        parsed = parse_pdf(raw, limits)
-        layout = PdfLayout(
-            revision_id=revision.id, citation_id=row[2], text=parsed, quality=parsed.quality(),
-        )
-        source = PdfSource(revision, raw, layout)
-        originals.put(revision.original, raw)
-        _persist(db, document, source)
+        source = _import_checked(db, originals, revision_id, open_original, limits)
+        assert source is not None
         return source
+
+
+def _import_checked(
+    db: Connection, originals: OriginalStore, revision_id: UUID,
+    open_original: Callable[[], AbstractContextManager[BinaryIO]], limits: PdfLimits,
+    *, batch_citation: UUID | None = None,
+) -> PdfSource | None:
+    """Run in a transaction. Only a batch can skip a completed citation/revision pair."""
+    row = db.execute(
+        """SELECT document::text, revision::text, citation_id, layout::text
+           FROM esku.source_pdf(%s)""", (revision_id,),
+    ).fetchone()
+    if row is None or (batch_citation is not None and row[2] != batch_citation):
+        raise SourceAccessDenied("No active PDF permission for this importer")
+    document = SourceDocument.model_validate_json(row[0])
+    revision = SourceRevision.model_validate_json(row[1])
+    if (revision.id != revision_id or revision.document_id != document.id
+            or revision.media_type != "application/pdf"
+            or revision.rights.collection is not Permission.ALLOWED or not revision.rights.basis):
+        raise SourceAccessDenied("Invalid PDF permission")
+    if not 0 < revision.original.byte_count <= limits.size:
+        raise SourceIntegrityError("PDF size limit")
+    if batch_citation is not None and row[3] is not None:
+        # A committed layout is the restart checkpoint. The permission is still locked.
+        layout = PdfLayout.model_validate_json(row[3])
+        if layout.citation_id != batch_citation or layout.revision_id != revision_id:
+            raise SourceIntegrityError("Conflicting PDF checkpoint")
+        return None
+    with open_original() as stream:
+        raw = stream.read(revision.original.byte_count + 1)
+    revision.original.verify(raw)
+    if row[3] is not None:
+        layout = PdfLayout.model_validate_json(row[3])
+        if layout.citation_id != row[2]:
+            raise SourceIntegrityError("Conflicting PDF citation")
+        prior = PdfSource(revision, originals.get(revision.original), layout)
+        _save_order(db, prior)
+        return prior
+
+    parsed = parse_pdf(raw, limits)
+    layout = PdfLayout(
+        revision_id=revision.id, citation_id=row[2], text=parsed, quality=parsed.quality(),
+    )
+    source = PdfSource(revision, raw, layout)
+    originals.put(revision.original, raw)
+    _persist(db, document, source)
+    return source
 
 
 def read_pdf(database: ServiceDatabase, originals: OriginalStore, revision_id: UUID) -> PdfSource:

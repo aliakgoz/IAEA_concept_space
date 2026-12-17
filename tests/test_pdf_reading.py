@@ -290,10 +290,11 @@ def test_migration_grants_only_the_matching_function(create_database, source_mig
                 result = db.execute(
                     """SELECT has_function_privilege(%s, 'esku.save_pdf_reading(uuid,jsonb)', 'EXECUTE'),
                               has_function_privilege(%s, 'esku.reader_pdf_order(uuid,text)', 'EXECUTE'),
+                              has_function_privilege(%s, 'esku.pdf_readiness(uuid[])', 'EXECUTE'),
                               has_table_privilege(%s, 'esku.pdf_reading', 'SELECT,INSERT,UPDATE,DELETE')""",
-                    (name, name, name),
+                    (name, name, name, name),
                 ).fetchone()
-                assert result == (i == 0, i == 1, False)
+                assert result == (i == 0, i == 1, i == 0, False)
         finally:
             for name in roles:
                 db.execute(sql.SQL("DROP OWNED BY {}").format(sql.Identifier(name)))
