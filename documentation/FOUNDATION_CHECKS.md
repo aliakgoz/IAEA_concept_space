@@ -2,7 +2,7 @@
 
 ## Run the local checks
 
-Use a disposable, single-user Linux environment. Install the hash-locked Python dependencies from the [README](../README.md). Use the local test binaries in the table below. Put `initdb`, `postgres`, `pg_dump`, `psql`, `minio`, `minio-client`, `temporal`, `java`, `qdrant`, `redis-server`, `openssl` and `gitleaks` in PATH. Set `ESKU_NEO4J_DIST` to the root of an unpacked Neo4j Community distribution. Use an unprivileged account.
+Use a disposable, single-user Linux environment. Install the hash-locked Python dependencies from the [README](../README.md). Also [install the PDF reader](PDF_IMPORT.md#install-the-reader) and set `ESKU_PDF_PYTHON`. Use the local test binaries in the table below. Put `initdb`, `postgres`, `pg_dump`, `psql`, `minio`, `minio-client`, `temporal`, `java`, `qdrant`, `redis-server`, `openssl` and `gitleaks` in PATH. Set `ESKU_NEO4J_DIST` to the root of an unpacked Neo4j Community distribution. Use an unprivileged account.
 
 ```sh
 python scripts/check_foundation.py
@@ -40,13 +40,13 @@ bash scripts/ci_services.sh "$root"
 bash scripts/run_ci.sh "$root"
 ```
 
-The [installer](../scripts/ci_services.sh) requires a new target directory outside the checkout. It checks archive SHA-256 values, builds PostgreSQL and Redis, and builds the unmodified MinIO module with Go 1.24.8, a pinned module digest and the Go checksum database. It also installs the MinIO client, Neo4j, Qdrant, Temporal and Gitleaks. A local archive cache in `ESKU_CI_ARCHIVES` uses the same digest checks. The [runner](../scripts/run_ci.sh) installs hash-locked dependencies in a virtual environment, checks the dependency set and runs the full local command. Discard the runner after use.
+The [installer](../scripts/ci_services.sh) requires a new target directory outside the checkout. It checks archive SHA-256 values, builds PostgreSQL and Redis, and builds the unmodified MinIO module with Go 1.24.8, a pinned module digest and the Go checksum database. It also installs the MinIO client, Neo4j, Qdrant, Temporal and Gitleaks. A local archive cache in `ESKU_CI_ARCHIVES` uses the same digest checks. The [runner](../scripts/run_ci.sh) installs the application and PDF reader in separate hash-locked environments, checks both dependency sets and runs the full local command. Discard the runner after use.
 
 [Run 49996150336](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49996150336) passed all 84 tests at commit `9478c08` with upstream MinIO. The [internal review run](https://github.com/aliakgoz/IAEA_concept_space/actions/runs/49997593091) passed 85 tests. See the [latest checkpoint](../SESSION_HANDOVER.md) for subsequent results. The restricted local host uses the [loopback test build](SOURCE_ARCHIVE.md) because it denies network interface enumeration. These tests use controlled fixtures. The Compose profile, deployment licensing, and browser tests for the future explorer remain open.
 
 ## Database access
 
-Back up the database and original objects before an upgrade. Apply migrations 0001 through 0011 as the schema owner. Migration 0006 binds each service to a dedicated PostgreSQL login and principal UUID. Migration 0007 adds concept dimensions, extends the outbox and backfills existing concepts and relationship versions. Migration 0008 preserves prior relationship identities and adds [auditable edits and restoration](KNOWLEDGE_RECORDS.md#edit-or-restore-a-relationship). Migration 0009 restricts index receipts. Migration 0010 records rule-derived atoms. Migration 0011 adds a separate public citation catalogue. Migrate before switching the starter and worker to their service accounts. Review and retire any prior manual grants to the two-argument original lookup. The migration does not revoke existing administrator grants.
+Back up the database and original objects before an upgrade. Apply migrations 0001 through 0012 as the schema owner. Migration 0006 binds each service to a dedicated PostgreSQL login and principal UUID. Migration 0007 adds concept dimensions, extends the outbox and backfills existing concepts and relationship versions. Migration 0008 preserves prior relationship identities and adds [auditable edits and restoration](KNOWLEDGE_RECORDS.md#edit-or-restore-a-relationship). Migration 0009 restricts index receipts. Migration 0010 records rule-derived atoms. Migration 0011 adds a separate public citation catalogue. Migration 0012 adds file permissions and native PDF evidence for new and existing service logins. Migrate before switching the starter and worker to their service accounts. Review and retire any prior manual grants to the two-argument original lookup. The migration does not revoke existing administrator grants.
 
 Configure [SCRAM authentication](https://www.postgresql.org/docs/17/auth-password.html) and a separate login per principal. Only the administrator calls `provision_service(admin, service, principal_id, password)` in [services.py](../infrastructure/postgresql/services.py). Supply a generated secret as a Pydantic `SecretStr`. Keep the returned login and its secret in private configuration. The provisioner refuses an existing login. PostgreSQL stores a SCRAM verifier. Disable access through PostgreSQL account management and close active connections when revoking a login.
 
@@ -54,9 +54,9 @@ Create `ServiceDatabase(SecretStr(dsn))` with an explicit host, database and use
 
 | Login purpose | Allowed operations |
 |---|---|
-| SOURCE | Register source metadata, text anchors, sections and statements. Append revision notices. |
+| SOURCE | Register source metadata, text anchors, sections and statements. Import authorized PDFs and append revision notices. |
 | KNOWLEDGE | Insert and read knowledge records. Append atom and relationship versions as the authenticated actor. Review exact changes. |
-| READER | Use `read_original` with a revision UUID and a read-only object store. Register and inspect the principal's own jobs. Bind the run ID once. |
+| READER | Use `read_original` or `read_pdf` with a revision UUID and a read-only object store. Register and inspect the principal's own jobs. Bind the run ID once. |
 | WORKER | Read verification requests, advance job status and look up an original for a running job. Successful completion checks the current grant and expected fingerprint. |
 | BUDGET_ADMIN | Register an authorization in the principal's own name and read budgets. No counter updates or dispatch. |
 | INDEXER | Read the projection view and record receipts for assigned generations. Source text, prompts and grants are excluded. |
@@ -77,7 +77,7 @@ Keep the services on an isolated local host. Use three separate credential sets.
 
 ### Trusted provisioning
 
-1. Apply migrations through 0011. Provision an INDEXER and a separate GRAPH_READER login. Use a fresh UUID for a full rebuild and retain it for retries.
+1. Apply migrations through 0012. Provision an INDEXER and a separate GRAPH_READER login. Use a fresh UUID for a full rebuild and retain it for retries.
 2. As the administrator, call `assign_generation(admin, generation, indexer_principal)` from [index_setup.py](../infrastructure/index_setup.py). After migration 0009, explicitly assign each existing generation before resuming it. The migration keeps older receipts. Remove the assignment to deny further receipt access.
 3. On a dedicated Qdrant instance, enable TLS and `QDRANT__SERVICE__JWT_RBAC=true`. Use `prepare_vectors(qdrant_admin, generation)` once for a new generation. Supply `vector_token(SecretStr(admin_key), generation)` to the worker. This [collection grant](https://qdrant.tech/documentation/security/#granular-access-api-keys) expires after 15 minutes by default. Refresh it before expiry. Keep the admin key in provisioning.
 4. Call `provision_cache(redis_admin, generation)` to set up a generation-specific [Redis ACL](https://redis.io/docs/latest/commands/acl-setuser/). Give its returned password to the replay process. It can use SET only under its membership prefix. Retire obsolete ACL users and close old sessions during rotation.

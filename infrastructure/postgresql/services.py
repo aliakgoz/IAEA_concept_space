@@ -29,6 +29,8 @@ class Service(StrEnum):
 # Only fixed statements are used. Role names are always quoted as identifiers.
 _GRANTS = {
     Service.SOURCE: (
+        "EXECUTE ON FUNCTION esku.source_pdf(uuid)",
+        "INSERT ON esku.pdf_layout",
         "SELECT, INSERT ON esku.source_document, esku.source_revision, esku.plain_text_fragment, "
         "esku.source_section, esku.source_statement",
         "INSERT (revision_id, event_type) ON esku.outbox_event",
@@ -41,6 +43,7 @@ _GRANTS = {
         "INSERT (atom_event_id, event_type) ON esku.outbox_event",
     ),
     Service.READER: (
+        "EXECUTE ON FUNCTION esku.reader_pdf(uuid)",
         "EXECUTE ON FUNCTION esku.reader_original(uuid)",
         "SELECT, INSERT (id, record), UPDATE (temporal_run_id) ON esku.verification_job",
     ),

@@ -10,7 +10,7 @@ The planned initial corpus will use eligible public IAEA publications. Later sou
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status** — The local Stage 1 foundation checks are complete. Stage 2 has started with a public citation catalogue. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. The [continuous checks](documentation/FOUNDATION_CHECKS.md#continuous-integration) exercise six services, including recovery after interruption. An [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact relationship versions and their evidence.
+**Current status** — The local Stage 1 foundation checks are complete. Stage 2 has a citation catalogue and an [authorized PDF importer](documentation/PDF_IMPORT.md) tested with self-authored documents. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. The [continuous checks](documentation/FOUNDATION_CHECKS.md#continuous-integration) exercise six services, including recovery after interruption. An [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact relationship versions and their evidence.
 
 **Corpus status at 2026-12-17** — The [IAEA catalogue](documentation/IAEA_CATALOGUE.md) contains 18 verified publication references with links to the official PDFs. There are zero full texts and zero claims extracted from these IAEA editions. Search the local catalogue by title, series, publication code or ISBN. The [concept map](https://nroks.aliakgoz.chatgpt.site/) remains a separate curated demonstration. [Project state](PROJECT_STATE.md#iaea-coverage)
 
@@ -26,6 +26,7 @@ NROKS is an independent research initiative. It is not an official product or in
 | TRACEABILITY_MATRIX.md | Links from requirements to implementation and test evidence |
 | documentation/BASELINE_AUDIT.md | Baseline coverage, host inventory and compatibility findings |
 | documentation/IAEA_CATALOGUE.md | Pilot publication links, metadata search, reuse limits and import procedure |
+| documentation/PDF_IMPORT.md | Install the native reader, approve a file and find the exact evidence |
 | documentation/SOURCE_ARCHIVE.md | Original storage, source access and cross-store restore |
 | documentation/KNOWLEDGE_RECORDS.md | Canonical propositions, evidence and atom versions |
 | documentation/DURABLE_JOBS.md | Temporal recovery and external budget reservations |
@@ -56,7 +57,7 @@ python -m pip install --require-hashes -r requirements.lock
 python -m pytest -q
 ```
 
-The default test run skips integrations when their services are absent. For the full check, install the local test binaries and set `ESKU_NEO4J_DIST` as described in [Foundation checks](documentation/FOUNDATION_CHECKS.md). Run `python scripts/check_foundation.py` to create disposable services, scan for secrets and reject skipped tests.
+The default test run skips integrations when their services are absent. For PDF tests, [install the separate PDF environment](documentation/PDF_IMPORT.md#install-the-reader) and set `ESKU_PDF_PYTHON`. For the full check, install the local test binaries and set `ESKU_NEO4J_DIST` as described in [Foundation checks](documentation/FOUNDATION_CHECKS.md). Run `python scripts/check_foundation.py` to create disposable services, scan for secrets and reject skipped tests.
 
 To run the PostgreSQL integration tests, use a disposable local server with an administrative role that can create test databases and temporary roles. Include matching PostgreSQL `pg_dump` and `psql` clients in `PATH` for restore tests. Use SCRAM authentication for the temporary logins. Supply the administrator password in private configuration. The tests create uniquely named databases and remove them after each case.
 
@@ -78,6 +79,7 @@ psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0008_relation
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0009_projection_access.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0010_rule_extraction.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0011_bibliography.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0012_pdf_import.sql
 ```
 
 ```python

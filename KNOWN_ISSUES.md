@@ -22,5 +22,7 @@
 | KI-018 | Stage 1 verification coverage | The 17 local Stage 1 checks have evidence. Verify additional formats, live model adapters and production access separately. See TASK-002, TASK-003 and TASK-008. |
 | KI-019 | Input formats and instruction handling | The current plain-text, controlled-language, local selection and bibliographic interfaces have negative tests. Verify each new parser and model adapter before enabling it. |
 | KI-020 | Local service credentials | The replay process has a restricted graph protocol, collection-specific token and write-only Redis prefix. The trusted graph writer retains the native Neo4j Community account. Isolate its OS account, secrets and dedicated instance. Review production role and transport controls before deployment. |
+| KI-021 | Native PDF coverage and isolation | TASK-002-B verified synthetic native text on Linux x86-64. Inspect extracted text against the displayed original. Unsupported fonts, hidden text, ambiguous numeric prefixes, columns and multi-line paragraphs need review. TASK-002-C owns layout evaluation. Verify production isolation separately in TASK-008. |
+| KI-022 | PDF revisions and withdrawals | TASK-002 detects changed lines. Historic applicability, automatic impact analysis and selective reprocessing remain open. New reads check permission, but existing copies and derived data require separate controls in TASK-008. |
 
 Record new risks, owners, mitigation and verification evidence here. Do not close issues without evidence.

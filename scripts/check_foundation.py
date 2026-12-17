@@ -156,6 +156,8 @@ def run_services(directory: Path, stack: ExitStack) -> dict[str, str]:
 
 
 def main() -> None:
+    if not os.environ.get("ESKU_PDF_PYTHON"):
+        raise SystemExit("Set ESKU_PDF_PYTHON to the locked PDF interpreter")
     if not os.environ.get("ESKU_NEO4J_DIST"):
         raise SystemExit("Set ESKU_NEO4J_DIST to an unpacked Neo4j Community distribution")
     for binary in ("psql", "pg_dump", "java", "gitleaks"):
@@ -169,6 +171,7 @@ def main() -> None:
         directory = Path(temp)
         report = directory / "tests.xml"
         env = run_services(directory, stack)
+        env["ESKU_PDF_PYTHON"] = os.environ["ESKU_PDF_PYTHON"]
         result = subprocess.run(
             [sys.executable, "-m", "pytest", "-q", "--tb=short", "--junitxml", str(report), "tests"],
             cwd=ROOT, env=env, timeout=600, check=False,

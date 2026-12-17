@@ -4,12 +4,13 @@ import json
 import re
 from dataclasses import dataclass
 from decimal import Decimal
+from typing import Protocol
 
 from core.knowledge_model.knowledge import (
     Condition, Evidence, KnowledgeAtom, Modality, ModelReference, Origin, Proposition, Quantity,
 )
 from core.knowledge_model.source import (
-    Permission, PlainTextFragment, PlainTextSource, SourceIntegrityError, SourceStatement,
+    Permission, PlainTextFragment, SourceRevision, SourceIntegrityError, SourceStatement,
 )
 from core.source_traceability.archive import SourceAccessDenied
 
@@ -31,17 +32,24 @@ _INSTRUCTIONS = (
 )
 
 
+class ExactSource(Protocol):
+    @property
+    def revision(self) -> SourceRevision: ...
+
+    def resolve(self, fragment: PlainTextFragment) -> str: ...
+
+
 class UnsupportedClause(ValueError):
     """Keep the source for review if this grammar cannot represent it safely."""
 
 
-def _exact(source: PlainTextSource, anchor: PlainTextFragment) -> str:
+def _exact(source: ExactSource, anchor: PlainTextFragment) -> str:
     if not 0 < len(anchor.text) <= _LIMIT:
         raise SourceIntegrityError("A bounded source fragment is required")
     return source.resolve(anchor)
 
 
-def extract_clause(source: PlainTextSource, anchor: PlainTextFragment) -> Proposition:
+def extract_clause(source: ExactSource, anchor: PlainTextFragment) -> Proposition:
     """No model or side effects. Do not split ambiguous obligations or infer authority."""
     text = _exact(source, anchor)
     body = text.removesuffix(".")
@@ -90,7 +98,7 @@ def extract_clause(source: PlainTextSource, anchor: PlainTextFragment) -> Propos
 
 
 def extract_atom(
-    source: PlainTextSource, anchor: PlainTextFragment, statement: SourceStatement,
+    source: ExactSource, anchor: PlainTextFragment, statement: SourceStatement,
 ) -> KnowledgeAtom:
     """Attribute the grammar explicitly. Keep the original wording in the cited statement."""
     if statement.fragment_id != anchor.id or statement.revision_id != source.revision.id:
@@ -109,7 +117,7 @@ def extract_atom(
 class LocalSelection:
     """One local selection request. A model can nominate evidence but cannot write a claim."""
 
-    source: PlainTextSource
+    source: ExactSource
     anchor: PlainTextFragment
 
     def _authorize(self) -> str:

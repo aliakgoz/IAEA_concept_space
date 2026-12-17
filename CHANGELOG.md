@@ -27,6 +27,9 @@
 - Added controlled English extraction with explicit rule provenance and a permission-checked offline selector. Verified 17 local Stage 1 requirements.
 - Registered 18 IAEA bibliographic editions with publisher links and added literal catalogue search. Verified duplicate handling, rollback and restore without registering full texts or granting processing permissions.
 
+- Added an isolated native PDF reader, operator-approved file intake, citation links and access-controlled evidence retrieval. The tests use self-authored PDFs.
+- Preserved page coordinates, printed paragraph labels, text offsets, parser versions and quality measurements. Added revision comparisons and recovery checks.
+
 ## 0.2.0 — NROKS project identity
 
 - Defined Nuclear and Radiation Open Knowledge Space (NROKS) as the project and retained ESKU as its underlying architecture.

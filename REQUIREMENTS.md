@@ -19,12 +19,12 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-SEC-002 | App A | 1 | Treat document data as untrusted and protect parsing and model instructions. | Malicious document and prompt-injection regression tests. | Verified |
 | REQ-SEC-003 | App A | 8 | Enforce access restrictions on sources, derived knowledge, graph, vectors, caches and model requests. | Cross-user leakage and restricted-provider tests. | Partial |
 | REQ-SEC-004 | App A | 8 | Provide audit, local-only routes, retention, deletion and rights controls. | Audit and deletion tests; licensing review. | Pending |
-| REQ-DOC-001 | 4.1 | 2 | Support PDF, DOCX, HTML, XML, text and extensible input adapters. | Representative files from every supported format import. | Pending |
+| REQ-DOC-001 | 4.1 | 2 | Support PDF, DOCX, HTML, XML, text and extensible input adapters. | Representative files from every supported format import. | Partial |
 | REQ-DOC-002 | 4.1 | 2 | Provide upload, batch import, directory and authorized external monitoring. | Integration tests for each acquisition route. | Pending |
-| REQ-DOC-003 | 4.2 | 2 | Identify duplicates with hashes and record document/revision metadata and rights. | Duplicate and metadata tests. | Partial |
-| REQ-DOC-004 | 4.3 | 2 | Parse document structure, tables, figures, equations, footnotes and references; OCR when necessary. | Expert-reviewed parser fixture comparison. | Pending |
+| REQ-DOC-003 | 4.2 | 2 | Identify duplicates with hashes and record document/revision metadata and rights. | Duplicate and metadata tests. | Verified |
+| REQ-DOC-004 | 4.3 | 2 | Parse document structure, tables, figures, equations, footnotes and references; OCR when necessary. | Expert-reviewed parser fixture comparison. | Partial |
 | REQ-DOC-005 | 4.3 | 2 | Store exact text, reading order, page, paragraph, coordinates, offsets and parent section. | Source anchor accuracy checks. | Partial |
-| REQ-DOC-006 | 4.4 | 2 | Detect revision differences and reprocess affected information only. | Diff and unchanged-fragment regression tests. | Pending |
+| REQ-DOC-006 | 4.4 | 2 | Detect revision differences and reprocess affected information only. | Diff and unchanged-fragment regression tests. | Partial |
 | REQ-DOC-007 | 4.4 | 2 | Preserve previous revisions and historical applicability. | Historical citation remains valid after supersession. | Partial |
 | REQ-SEM-001 | 6.1 | 3 | Generate versioned dense, sparse and supported multi-vector embeddings locally by default. | Vector generation and version checks. | Pending |
 | REQ-SEM-002 | 6.1–6.2 | 3 | Implement approximate retrieval, hybrid candidates and cross-encoder reranking. | Retrieval benchmark and reranking test. | Pending |
@@ -90,7 +90,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ARCH-007 | PROJECT_SCOPE.md; 1, 23 | 2 | Apply the NROKS nuclear and radiation scope, IAEA-first source priorities, source rights, issuer/jurisdiction/applicability metadata and independent-project identity without restricting the ESKU core. | Test configurable source priority and rights gating, preservation of issuer and applicability metadata, and verify the independent-project notice. | Partial |
 | REQ-ARCH-008 | 17–21; MASTER_PROMPT.md §25 | 0 | Inventory the starting repository, available development hardware and runtime, and risks to implementation. | Baseline commit, tracked capabilities, host observations and compatibility risks recorded and reviewed. | Verified |
 | REQ-DB-005 | 10 | 1 | Keep evidence, before and after states, reason, model and validation data for knowledge changes where applicable. | Replay and reversal tests retain the change history and all applicable metadata. | Verified |
-| REQ-DOC-008 | 4.3 | 2 | Record the parser and version, OCR use and extraction quality with parsed output. | A fixture retains parser metadata and quality information from parsing through retrieval. | Pending |
+| REQ-DOC-008 | 4.3 | 2 | Record the parser and version, OCR use and extraction quality with parsed output. | A fixture retains parser metadata and quality information from parsing through retrieval. | Verified |
 | REQ-SEM-005 | 6.3; MASTER_PROMPT.md §7 | 3 | Require two-way entailment and applicability checks before proposing equivalence. Consider context before proposing contradiction. | One-way entailment and differing conditions do not produce equivalence or false contradiction. | Pending |
 | REQ-ONT-006 | 17 | 4 | Provide RDF, OWL and SKOS interchange and W3C PROV-O provenance with stable source and knowledge references. | Export fixtures validate against the selected representations and retain IDs, evidence links and provenance. | Pending |
 | REQ-SRH-005 | 13 | 5 | Combine retrieval rankings and filter results by scope, revision, source, language and validation. | Ranking and search API/UI tests verify every filter and combined results. | Pending |

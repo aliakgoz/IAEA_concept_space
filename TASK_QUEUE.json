@@ -225,10 +225,19 @@
         "data/iaea/publications.jsonl",
         "infrastructure/publications.py",
         "infrastructure/postgresql/migrations/0011_bibliography.sql",
-        "documentation/IAEA_CATALOGUE.md"
+        "documentation/IAEA_CATALOGUE.md",
+        "core/knowledge_model/pdf.py",
+        "core/source_traceability/extraction.py",
+        "infrastructure/pdf_import.py",
+        "infrastructure/pdf_parser.py",
+        "infrastructure/pdf_worker.py",
+        "infrastructure/postgresql/migrations/0012_pdf_import.sql",
+        "requirements-pdf.lock",
+        "documentation/PDF_IMPORT.md"
       ],
       "test_refs": [
-        "tests/test_publications.py"
+        "tests/test_publications.py",
+        "tests/test_pdf_import.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -245,11 +254,21 @@
         {
           "id": "TASK-002-B",
           "title": "Import authorized original files with verified page anchors",
-          "status": "ready",
+          "status": "completed",
           "dependencies": [
             "TASK-002-A"
           ],
-          "acceptance": "Verify file-specific permission before collection. Link an authorized source revision to a citation, preserve the original object, record the parser version and quality, and verify exact page and paragraph locations. Use a permitted fixture while publication rights are unresolved. Test duplicate imports, changed revisions and malformed files."
+          "acceptance": "Verify file-specific permission before collection. Link an authorized source revision to a citation, preserve the original object, record the parser version and quality, and verify exact page and paragraph locations. Use a permitted fixture while publication rights are unresolved. Test duplicate imports, changed revisions and malformed files.",
+          "evidence": "2026-12-17. Fourteen PDF tests passed with self-authored fixtures. They cover permissions, exact bytes, printed labels, coordinates, proposed evidence, duplicate imports, changed files, a separate edition, database restore and withdrawal. No IAEA full text entered the corpus. See documentation/PDF_IMPORT.md."
+        },
+        {
+          "id": "TASK-002-C",
+          "title": "Validate reading order and logical PDF structure",
+          "status": "ready",
+          "dependencies": [
+            "TASK-002-B"
+          ],
+          "acceptance": "Compare a reviewed reference set with multi-line and multi-column paragraphs, headings, repeating headers and footers, page breaks and scans. Retain physical evidence, mark uncertain cases and route pages without text for OCR review. Preserve native-lines/1 evidence and test compatibility. Keep tables, equations, figures, other adapters, authorized monitoring, OCR and revision impact analysis in TASK-002."
         }
       ]
     },

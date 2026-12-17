@@ -20,12 +20,14 @@ TASK-001-G adds migrations 0009 and 0010. The local service tests cover restrict
 
 TASK-002-A adds migration 0011 and an independent [IAEA catalogue](documentation/IAEA_CATALOGUE.md). The pilot registered 18 English editions locally. The catalogue stores bibliographic information only. The public demonstration has no connection to this database. No website, main branch or production changes were made.
 
+TASK-002-B adds migration 0012 and a [native PDF reader](documentation/PDF_IMPORT.md) in a second Python environment. The operator binds each imported file to its source login, ISBN citation, edition and original fingerprint. Retrieval checks the grant, active permission and original object. The stored PDF evidence uses physical pages and Unicode offsets in a frozen native text layer. It supports a printed paragraph prefix on one line. No IAEA text, new public site content, main-branch change or production deployment is part of this work.
+
 ## Next actions
 
-1. Read the project instructions, baseline and control files. Inspect the current branch. Reproduce the full check with `python scripts/check_foundation.py` using the documented binaries.
-2. Start TASK-002-B. Review Docling compatibility, license, local model artifacts and resource requirements. Use an isolated parser with file, time, page and memory limits. Disable external resource acquisition during parsing.
-3. Use an authorized PDF or a self-authored fixture to test original storage, page anchors, coordinates, reading order, parser identity, quality and revision differences. Reject malformed or unauthorized files before storage and verify rollback and recovery.
-4. Link the exact authorized edition to the separate catalogue. Keep approval for collection, processing and redistribution independent. Keep all remaining format adapters, revision impact analysis and source monitoring in TASK-002. Do not count a title or link as an imported publication.
+1. Read the baseline and control files. Inspect the actual branch, including the latest Foundation push check. Reproduce with both locked environments and disposable services in [Foundation checks](documentation/FOUNDATION_CHECKS.md).
+2. Start TASK-002-C. Build a reference set of self-authored multi-column and multi-line paragraphs. Include page breaks, repeated headers and footers, a numbered list, ambiguous text and pages without native text. Define expected physical boxes and logical sequence before testing the parser. Arrange independent review before marking the layout requirement verified.
+3. Preserve the native-lines/1 profile for earlier evidence. Add a versioned logical structure that can cite several physical fragments. Measure reading order, paragraph boundaries and unresolved cases. Keep ambiguous matches for review. Mark pages for OCR review without inventing text.
+4. Keep complex structures, OCR, other format adapters, upload, batch import, authorized monitoring, historical applicability, impact analysis and selective reprocessing in TASK-002. Check usage rights before acquiring publications. A title or source link does not count as an imported document.
 
 ## Retained verification
 
@@ -50,5 +52,9 @@ TASK-002-A adds migration 0011 and an independent [IAEA catalogue](documentation
 - Replay tests verified PostgreSQL receipt isolation, explicit reassignment of a legacy login, revocation without data loss, Redis write-only keys, collection restrictions in Qdrant, TLS graph credentials, failed writes and complete recovery. The writer can read projection events but cannot read source text or update receipts.
 - Four controlled-language cases retained modality, polarity, scope, context, condition, exception, evidence and exact quantity precision after PostgreSQL retrieval. Invalid statements, role injection, unauthorized AI use and conflicting catalogue fields were rejected.
 - A separate local PostgreSQL 17.12 run registered 18 citations, then zero on retry. Title search returned three safety case references. The isolated test also restored all 18 ISBN identities from a backup. All 18 source links returned HTTP 200 with a PDF media type. No full texts entered the corpus. The persistent local test cluster was shut down after verification.
+
+- At TASK-002-B the full local check passed 124 tests with no skips. Both locked Python environments passed dependency checks. Gitleaks reported no findings. The disposable services stopped. Local MinIO used the loopback test build. This checkpoint includes 14 PDF tests.
+- The two-page fixture linked a stored rule-derived proposal to page 2, line 2 and printed paragraph 2.3. Its bounding box enclosed the known baseline. A separate 90-degree page test checked the transformed box and displayed dimensions. Empty pages retained their physical positions.
+- Concurrent retries used one parser call, one object version and one registration event. A failed database commit left no partial source rows. Retry reused the object. Database restore retained the original statement and permission. Withdrawal denied subsequent imports and reader lookups. A separate edition and a corrected file retained access to earlier evidence under its own grant.
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

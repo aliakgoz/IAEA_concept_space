@@ -8,6 +8,8 @@ Relationship history, review and continuous checks use deterministic code and te
 
 TASK-001-G and TASK-002-A use local rules and bibliographic queries. No project model calls, provider reservations or external model charges occurred. The selector accepts a nomination only and does not dispatch a job.
 
+TASK-002-B uses a local native PDF reader and deterministic rules. It made zero project model calls and reserved no provider budget. The process limits are in the [PDF guide](documentation/PDF_IMPORT.md#failure-recovery-and-revision-checks). Repeated imports verify the bytes and reuse a stored layout.
+
 ## Runtime controls
 
 - Use a common provider/model registry and configured limits for request context, input/output, request rate, concurrency, minute/hour/day/month tokens, and currency cost. Separate interactive and background pools. Track cached and other billable categories when reported.
