@@ -1,10 +1,13 @@
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from decimal import Decimal
+from threading import Barrier
 from uuid import uuid4
 
 import psycopg
 import pytest
 from psycopg import errors
+from psycopg.types.json import Jsonb
 
 from core.knowledge_model.execution import ExecutionCost, ExecutionOutcome, ModelExecution, TokenUsage
 from core.knowledge_model.knowledge import (
@@ -12,11 +15,12 @@ from core.knowledge_model.knowledge import (
     Modality, ModelReference, Origin, Proposition, Validation, ValidationStatus,
 )
 from core.knowledge_model.relations import (
-    AtomReference, ConceptReference, Inference, Relationship, RelationshipType,
+    AtomReference, ConceptReference, Inference, Relationship, RelationshipChange, RelationshipType,
 )
 from core.knowledge_model.source import SourceIntegrityError, SourceStatement
 from core.knowledge_model.spatial import SpatialMap, SpatialRepresentation
-from infrastructure.postgresql.knowledge_repository import KnowledgeRepository
+from infrastructure.postgresql.knowledge_repository import KnowledgeRepository, RelationshipConflictError
+from infrastructure.postgresql.services import Service
 from infrastructure.postgresql.source_repository import SourceRepository
 
 
@@ -253,3 +257,216 @@ def test_migration_preserves_legacy_atom_history(create_database, source_migrati
         assert connection.execute(
             "SELECT count(*) FROM esku.atom_event WHERE model_execution_id IS NOT NULL",
         ).fetchone() == (0,)
+
+
+def _edit(expected, actor=None):
+    return RelationshipChange(
+        id=uuid4(), expected_version=expected, actor_id=actor or uuid4(), reason="Review test evidence",
+    )
+
+
+@pytest.fixture
+def linked(graph, execution):
+    statement, concept, _, premise, _ = graph
+    return Relationship(
+        key="test:review", source=AtomReference(atom_id=premise.id, version=1),
+        target=ConceptReference(concept_id=concept.id), relationship_type=RelationshipType.SUPPORTS,
+        scope="Training only", conditions=(Condition(text="While open"),),
+        origin=Origin.AI_EXTRACTED, model_execution_id=execution.id, confidence=0.8,
+        validation=Validation(status=ValidationStatus.CHECKED),
+        evidence=(
+            Evidence(statement_id=statement.id),
+            Evidence(statement_id=statement.id, role=EvidenceRole.COUNTEREVIDENCE, note="Exception"),
+        ),
+    )
+
+
+def test_restore_preserves_history_evidence_and_exact_inference(
+    source_database, restore_database, linked, graph, execution,
+):
+    original = linked
+    second = original.model_copy(update={
+        "version": 2, "relationship_type": RelationshipType.CONTRADICTS,
+        "validation": Validation(status=ValidationStatus.PROPOSED), "scope": "Revised",
+        "confidence": 0.4, "evidence": (original.evidence[0],),
+    })
+    changes = [_edit(i) for i in range(3)]
+    inference = Inference(
+        key="test:pinned", conclusion=AtomReference(atom_id=graph[4].id, version=1),
+        premises=(original.source,), relationship_ids=(second.id,), model_execution_id=execution.id,
+        method="Example",
+    )
+    with psycopg.connect(source_database, autocommit=True) as db:
+        repo = KnowledgeRepository(db)
+        repo.save_relationship(original, changes[0])
+        repo.save_relationship(second, changes[1])
+        repo.register_inference(inference)
+        restored = repo.restore_relationship(original.key, 1, changes[2])
+        assert restored == original.model_copy(update={"version": 3})
+        assert repo.restore_relationship(original.key, 1, changes[2]) == restored
+        assert repo.save_relationship(original, changes[0]) == original
+        assert repo.relationship_version(original.key) == restored
+        history = repo.relationship_history(original.key)
+        assert [event.change_id for event in history] == [change.id for change in changes]
+        assert [event.actor_id for event in history] == [change.actor_id for change in changes]
+        assert [event.version_id for event in history] == [original.id, second.id, restored.id]
+        assert [event.before_version for event in history] == [None, 1, 2]
+        assert [event.restored_from_version for event in history] == [None, None, 1]
+        assert all(e.actor_login and e.recorded_at and e.reason == changes[0].reason for e in history)
+        with pytest.raises(RelationshipConflictError):
+            repo.save_relationship(restored, changes[2])
+        with pytest.raises(RelationshipConflictError):
+            repo.restore_relationship(original.key, 2, changes[2])
+        with pytest.raises(RelationshipConflictError):
+            repo.save_relationship(second, changes[1].model_copy(update={"reason": "Other cause"}))
+        with pytest.raises(RelationshipConflictError):
+            repo.save_relationship(original.model_copy(update={"confidence": 0.1}), changes[0])
+        with pytest.raises(RelationshipConflictError):
+            repo.save_relationship(second.model_copy(update={"key": "other:key"}), changes[1])
+    with psycopg.connect(restore_database(source_database), autocommit=True) as db:
+        repo = KnowledgeRepository(db)
+        assert repo.relationship_history(original.key) == history
+        assert repo.relationship_version(original.key, 1) == original
+        assert repo.get_relationship(restored.id) == restored
+        assert repo.get_inference(inference.id) == inference
+        assert repo.inference_ids_using_relationship(second.id) == (inference.id,)
+        assert repo.inference_ids_using_relationship(restored.id) == ()
+        assert repo.get_model_execution(restored.model_execution_id) == execution
+        assert db.execute(
+            "SELECT count(*) FROM esku.relationship_evidence WHERE relationship_id = %s", (restored.id,)
+        ).fetchone() == (2,)
+        assert db.execute(
+            "SELECT count(*) FROM esku.outbox_event WHERE relationship_id IS NOT NULL"
+        ).fetchone() == (3,)
+
+
+def test_competing_relationship_edits_and_identical_retries(source_database, linked):
+    with psycopg.connect(source_database, autocommit=True) as db:
+        KnowledgeRepository(db).save_relationship(linked, _edit(0))
+    barrier = Barrier(2, timeout=10)
+
+    def submit(change):
+        with psycopg.connect(source_database, autocommit=True) as db:
+            next_version = linked.model_copy(update={"version": change.expected_version + 1})
+            barrier.wait()
+            try:
+                return KnowledgeRepository(db).save_relationship(next_version, change)
+            except RelationshipConflictError:
+                return None
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        competing = list(pool.map(submit, [_edit(1), _edit(1)]))
+        assert competing.count(None) == 1
+        repeated = list(pool.map(submit, [_edit(2)] * 2))
+        assert repeated[0] == repeated[1] == linked.model_copy(update={"version": 3})
+    with psycopg.connect(source_database, autocommit=True) as db:
+        assert len(KnowledgeRepository(db).relationship_history(linked.key)) == 3
+
+
+def test_relationship_edit_rolls_back_on_missing_evidence_or_event_failure(source_database, linked):
+    with psycopg.connect(source_database, autocommit=True) as db:
+        repo = KnowledgeRepository(db)
+        repo.register_relationship(linked)
+        change = _edit(1)
+        proposed = linked.model_copy(update={"version": 2})
+        broken = proposed.model_copy(update={"evidence": (Evidence(statement_id=uuid4()),)})
+        with pytest.raises(errors.ForeignKeyViolation):
+            repo.save_relationship(broken, change)
+        db.execute(
+            "ALTER TABLE esku.outbox_event ADD CONSTRAINT reject_relationship "
+            "CHECK (relationship_id IS NULL) NOT VALID"
+        )
+        with pytest.raises(errors.CheckViolation):
+            repo.save_relationship(proposed, change)
+        assert repo.get_relationship(proposed.id) is None
+        assert len(repo.relationship_history(linked.key)) == 1
+        db.execute("ALTER TABLE esku.outbox_event DROP CONSTRAINT reject_relationship")
+        assert repo.save_relationship(proposed, change) == proposed
+        assert db.execute(
+            "SELECT count(*) FROM esku.outbox_event WHERE relationship_id = %s", (proposed.id,)
+        ).fetchone() == (1,)
+
+
+def test_authenticated_changes_reject_forged_actor_and_restore(service_factory, linked):
+    principal, service = service_factory(Service.KNOWLEDGE)
+    _, other = service_factory(Service.KNOWLEDGE)
+    initial = _edit(0, principal)
+    with service.connect(Service.KNOWLEDGE) as db:
+        repo = KnowledgeRepository(db)
+        with pytest.raises(errors.InsufficientPrivilege):
+            repo.save_relationship(linked, _edit(0))
+        repo.save_relationship(linked, initial)
+        second = linked.model_copy(update={"version": 2, "evidence": (linked.evidence[0],)})
+        with pytest.raises(errors.CheckViolation):
+            repo.register_relationship(second)
+        repo.save_relationship(second, _edit(1, principal))
+        with pytest.raises(errors.CheckViolation):
+            db.execute(
+                "INSERT INTO esku.relationship_evidence VALUES (%s, %s, %s)",
+                (second.id, linked.evidence[1].statement_id, linked.evidence[1].role.value),
+            )
+        false_copy = second.model_copy(update={"version": 3})
+        with pytest.raises(errors.CheckViolation):
+            db.execute(
+                "INSERT INTO esku.relationship "
+                "(id, record, change_id, actor_id, change_reason, restored_from_version) "
+                "VALUES (%s, %s, %s, %s, 'Wrong snapshot', 1)",
+                (false_copy.id, Jsonb(false_copy.model_dump(mode="json")), uuid4(), principal),
+            )
+        repo.restore_relationship(linked.key, 1, _edit(2, principal))
+        assert all(e.actor_id == principal for e in repo.relationship_history(linked.key))
+        with pytest.raises(errors.InsufficientPrivilege):
+            db.execute("UPDATE esku.relationship SET change_reason='altered'")
+    with other.connect(Service.KNOWLEDGE) as db:
+        with pytest.raises(PermissionError):
+            KnowledgeRepository(db).save_relationship(linked, initial)
+
+
+def test_migration_keeps_sparse_legacy_versions_and_unknown_metadata(
+    create_database, source_migrations, document, source,
+):
+    with psycopg.connect(create_database(), autocommit=True) as db:
+        for step in source_migrations[:7]:
+            db.execute(step)
+        source_ref = _store_statement(db, document, source)
+        repo = KnowledgeRepository(db)
+        left, right = Concept(key="test:left", name="Left"), Concept(key="test:right", name="Right")
+        repo.register_concept(left)
+        repo.register_concept(right)
+        original = Relationship(
+            key="test:history", origin=Origin.ORIGINAL_SOURCE, source=ConceptReference(concept_id=left.id),
+            target=ConceptReference(concept_id=right.id), relationship_type=RelationshipType.REFERENCES,
+            evidence=(Evidence(statement_id=source_ref.id),),
+        )
+        repo.register_relationship(original)
+        repo.register_relationship(original.model_copy(update={"version": 3, "scope": "New scope"}))
+        prior = db.execute("SELECT id, relationship_id FROM esku.outbox_event ORDER BY id").fetchall()
+        for step in source_migrations[7:]:
+            db.execute(step)
+        assert db.execute("SELECT id, relationship_id FROM esku.outbox_event ORDER BY id").fetchall() == prior
+        history = repo.relationship_history(original.key)
+        assert [event.before_version for event in history] == [None, 1]
+        assert all(e.legacy and e.actor_id is None and e.actor_login is None and e.reason is None
+                   and e.recorded_at is None for e in history)
+        assert repo.relationship_version(original.key, 1) == original
+        with pytest.raises(errors.CheckViolation):
+            repo.register_relationship(original.model_copy(update={"version": 2}))
+        with pytest.raises(RelationshipConflictError):
+            repo.restore_relationship(original.key, 2, _edit(3))
+        assert repo.restore_relationship(original.key, 1, _edit(3)).version == 4
+
+
+def test_incomplete_relationship_evidence_cannot_commit(service_factory, linked):
+    _, writer = service_factory(Service.KNOWLEDGE)
+    with writer.connect(Service.KNOWLEDGE) as db:
+        with pytest.raises(errors.CheckViolation, match="Incomplete relationship evidence"):
+            with db.transaction():
+                db.execute(
+                    "INSERT INTO esku.relationship (id, record) VALUES (%s, %s)",
+                    (linked.id, Jsonb(linked.model_dump(mode="json"))),
+                )
+                db.execute(
+                    "INSERT INTO esku.relationship_evidence VALUES (%s, %s, %s)",
+                    (linked.id, linked.evidence[0].statement_id, linked.evidence[0].role.value),
+                )
+        assert KnowledgeRepository(db).get_relationship(linked.id) is None

@@ -13,7 +13,9 @@ from redis.exceptions import ConnectionError as CacheUnavailable
 from core.knowledge_model.knowledge import (
     AtomChange, Concept, Evidence, KnowledgeAtom, Modality, Origin, Proposition,
 )
-from core.knowledge_model.relations import AtomReference, ConceptReference, Relationship, RelationshipType
+from core.knowledge_model.relations import (
+    AtomReference, ConceptReference, Relationship, RelationshipChange, RelationshipType,
+)
 from core.knowledge_model.source import SourceStatement
 from infrastructure.index_replay import local_indexes, replay
 from infrastructure.postgresql.knowledge_repository import KnowledgeRepository
@@ -220,3 +222,45 @@ def test_late_commit_is_not_skipped(source_database, service_factory, index_fact
         assert replay(indexer, indexes) == 1
         assert replay(indexer, indexes) == 0
         assert later.execute("SELECT count(*) FROM esku.projection_receipt").fetchone() == (2,)
+
+
+def test_relationship_reversal_replays_original_and_changed_direction(
+    source_database, service_factory, index_factory, document, source,
+):
+    indexes = index_factory()
+    _, indexer = service_factory(Service.INDEXER)
+    actor, writer = service_factory(Service.KNOWLEDGE)
+    with psycopg.connect(source_database, autocommit=True) as db:
+        _, versions, _, target, relation_id = _seed(db, document, source)
+    assert replay(indexer, indexes) == 6
+
+    with writer.connect(Service.KNOWLEDGE) as db:
+        repo = KnowledgeRepository(db)
+        original = repo.get_relationship(relation_id)
+        second = original.model_copy(update={
+            "source": original.target, "target": original.source, "version": 2,
+            "relationship_type": RelationshipType.REFERENCES,
+        })
+        repo.save_relationship(second, RelationshipChange(
+            id=uuid4(), expected_version=1, actor_id=actor, reason="Recheck direction",
+        ))
+        restored = repo.restore_relationship(original.key, 1, RelationshipChange(
+            id=uuid4(), expected_version=2, actor_id=actor, reason="Restore after review",
+        ))
+    assert replay(indexer, indexes, limit=1) == 1
+    assert replay(indexer, indexes) == 1
+    assert replay(indexer, indexes) == 0
+    rebuilt = index_factory()
+    assert replay(indexer, rebuilt) == 8
+    for index in (indexes, rebuilt):
+        edges, _, _ = index.graph.execute_query(
+            """MATCH (s:EskuRecord {generation: $generation})-[e:RELATION]->(t)
+               RETURN s.uid, e.uid, e.version, e.relationship_type, t.uid ORDER BY e.version""",
+            generation=str(index.generation), database_="neo4j",
+        )
+        assert [tuple(row) for row in edges] == [
+            (str(versions[0]), str(original.id), 1, "SUPPORTS", str(target)),
+            (str(target), str(second.id), 2, "REFERENCES", str(versions[0])),
+            (str(versions[0]), str(restored.id), 3, "SUPPORTS", str(target)),
+        ]
+        assert index.vectors.count(index.collection, exact=True).count == 2

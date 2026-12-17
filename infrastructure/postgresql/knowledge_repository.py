@@ -9,7 +9,9 @@ from psycopg.types.json import Jsonb
 
 from core.knowledge_model.execution import ModelExecution
 from core.knowledge_model.knowledge import AtomChange, AtomEvent, AtomVersion, Concept, KnowledgeAtom
-from core.knowledge_model.relations import AtomReference, Inference, Relationship
+from core.knowledge_model.relations import (
+    AtomReference, Inference, Relationship, RelationshipChange, RelationshipEvent,
+)
 from core.knowledge_model.source import SourceIntegrityError
 from core.knowledge_model.spatial import SpatialMap, SpatialRepresentation
 from infrastructure.postgresql.records import insert_record, read_record
@@ -19,6 +21,16 @@ _EVENT_SELECT = """
            actor_id, reason, recorded_at
     FROM esku.atom_event
 """
+
+_RELATIONSHIP_HISTORY = """
+    SELECT id AS version_id, relationship_key, change_id, before_version, version AS after_version,
+           restored_from_version, actor_id, actor_login, change_reason AS reason, recorded_at
+    FROM esku.relationship
+"""
+
+
+class RelationshipConflictError(ValueError):
+    """An edit conflicts with a stored relationship version or request."""
 
 
 class AtomConflictError(ValueError):
@@ -45,23 +57,106 @@ class KnowledgeRepository:
         return read_record(self._connection, "model_execution", ModelExecution, execution_id)
 
     def register_relationship(self, relationship: Relationship) -> None:
+        """Register a source version. Use save_relationship for an attributed edit."""
         relationship = Relationship.model_validate_json(relationship.model_dump_json())
-        relationship_id = relationship.id
-        with self._connection.transaction(), self._connection.cursor() as cursor:
+        with self._connection.transaction():
             if insert_record(self._connection, "relationship", relationship):
-                cursor.executemany(
-                    """
-                    INSERT INTO esku.relationship_evidence (relationship_id, statement_id, role)
-                    VALUES (%s, %s, %s)
-                    """,
-                    [
-                        (relationship_id, evidence.statement_id, evidence.role.value)
-                        for evidence in relationship.evidence
-                    ],
-                )
+                self._insert_relationship_evidence(relationship)
+
+    def _insert_relationship_evidence(self, relationship: Relationship) -> None:
+        with self._connection.cursor() as cursor:
+            cursor.executemany(
+                """
+                INSERT INTO esku.relationship_evidence (relationship_id, statement_id, role)
+                VALUES (%s, %s, %s)
+                """,
+                [(relationship.id, item.statement_id, item.role.value) for item in relationship.evidence],
+            )
 
     def get_relationship(self, relationship_version_id: UUID) -> Relationship | None:
         return read_record(self._connection, "relationship", Relationship, relationship_version_id)
+
+    def relationship_version(self, key: str, version: int | None = None) -> Relationship | None:
+        """Resolve an explicit version or the newest snapshot, never a redirected inference."""
+        row = self._connection.execute(
+            """
+            SELECT id FROM esku.relationship
+            WHERE relationship_key = %s AND (%s::bigint IS NULL OR version = %s)
+            ORDER BY version DESC LIMIT 1
+            """,
+            (key, version, version),
+        ).fetchone()
+        return self.get_relationship(row[0]) if row else None
+
+    def relationship_history(self, key: str) -> tuple[RelationshipEvent, ...]:
+        with self._connection.cursor(row_factory=class_row(RelationshipEvent)) as cursor:
+            cursor.execute(_RELATIONSHIP_HISTORY + " WHERE relationship_key = %s ORDER BY version", (key,))
+            return tuple(cursor.fetchall())
+
+    def save_relationship(self, relationship: Relationship, change: RelationshipChange) -> Relationship:
+        """Append a new immutable version with an explicit expected predecessor."""
+        relationship = Relationship.model_validate_json(relationship.model_dump_json())
+        return self._write_relationship(relationship, change, restored_from=None)
+
+    def restore_relationship(self, key: str, version: int, change: RelationshipChange) -> Relationship:
+        """Copy an older snapshot to the next version. Keep all existing dependencies."""
+        if not 0 < version < change.expected_version:
+            raise RelationshipConflictError("Select an earlier relationship version to restore")
+        prior = self.relationship_version(key, version)
+        if prior is None:
+            raise RelationshipConflictError("The version to restore does not exist")
+        copy = prior.model_copy(update={"version": change.expected_version + 1})
+        return self._write_relationship(copy, change, restored_from=version)
+
+    def _write_relationship(
+        self, relationship: Relationship, change: RelationshipChange, *, restored_from: int | None
+    ) -> Relationship:
+        change = RelationshipChange.model_validate_json(change.model_dump_json())
+        if relationship.version != change.expected_version + 1:
+            raise RelationshipConflictError("The proposed version must follow the expected version")
+        with self._connection.transaction():
+            self._connection.execute(
+                "SELECT pg_advisory_xact_lock(hashtextextended(%s, 3))", (relationship.key,)
+            )
+            with self._connection.cursor(row_factory=class_row(RelationshipEvent)) as cursor:
+                request = cursor.execute(
+                    _RELATIONSHIP_HISTORY + " WHERE change_id = %s", (change.id,)
+                ).fetchone()
+            if request is not None:
+                caller = self._connection.execute(
+                    "SELECT principal_id FROM esku.current_service()"
+                ).fetchone()
+                if caller and caller[0] != change.actor_id:
+                    raise PermissionError("Only the original actor can retry this request")
+                if (
+                    request.version_id == relationship.id
+                    and (request.before_version or 0) == change.expected_version
+                    and request.restored_from_version == restored_from
+                    and request.actor_id == change.actor_id
+                    and request.reason == change.reason
+                    and self.get_relationship(request.version_id) == relationship
+                ):
+                    return relationship
+                raise RelationshipConflictError("Change ID already used for another request")
+            (latest,) = self._connection.execute(
+                "SELECT COALESCE(max(version), 0) FROM esku.relationship WHERE relationship_key = %s",
+                (relationship.key,),
+            ).fetchone()
+            if latest != change.expected_version:
+                raise RelationshipConflictError(f"Expected version {change.expected_version}, found {latest}")
+            inserted = self._connection.execute(
+                """
+                INSERT INTO esku.relationship
+                    (id, record, change_id, actor_id, change_reason, restored_from_version)
+                VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING
+                """,
+                (relationship.id, Jsonb(relationship.model_dump(mode="json")), change.id,
+                 change.actor_id, change.reason, restored_from),
+            )
+            if inserted.rowcount != 1:
+                raise RelationshipConflictError("The version or change ID is already in use")
+            self._insert_relationship_evidence(relationship)
+            return relationship
 
     def register_inference(self, inference: Inference) -> None:
         inference = Inference.model_validate_json(inference.model_dump_json())

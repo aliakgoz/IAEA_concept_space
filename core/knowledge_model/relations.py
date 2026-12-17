@@ -1,5 +1,6 @@
 """Directed relationships and version-specific inference dependencies."""
 
+from datetime import datetime
 from enum import StrEnum
 from typing import Annotated, Literal, Self
 from uuid import UUID
@@ -77,6 +78,34 @@ class Relationship(IdentifiedRecord):
     @property
     def id(self) -> UUID:
         return record_id("relationship-version", str(self.relationship_id), self.version)
+
+
+class RelationshipChange(Record):
+    """Use the same request ID and expected version for an identical retry."""
+
+    id: UUID
+    expected_version: Annotated[int, Field(ge=0)]
+    actor_id: UUID
+    reason: Label
+
+
+class RelationshipEvent(Record):
+    """Audit metadata for one immutable version, including pre-audit imports."""
+
+    version_id: UUID
+    relationship_key: RecordKey
+    change_id: UUID | None
+    before_version: Version | None
+    after_version: Version
+    restored_from_version: Version | None
+    actor_id: UUID | None
+    actor_login: str | None
+    reason: Label | None
+    recorded_at: datetime | None
+
+    @property
+    def legacy(self) -> bool:
+        return self.change_id is None
 
 
 class Inference(IdentifiedRecord):
