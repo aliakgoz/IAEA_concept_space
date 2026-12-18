@@ -1,6 +1,7 @@
 """Local literal search of an authorized PDF revision with native evidence."""
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from uuid import UUID
 
@@ -51,14 +52,20 @@ _LEFT_NUMBER = re.compile(r"(?:\d|[+−-]|\d[.,/e])$")
 _RIGHT_NUMBER = re.compile(r"(?:\d|[.,/]\d|e[+−-]?\d)")
 
 
-def _position(text: str, key: str, numeric_boundaries: bool) -> int:
+def _word_char(c: str) -> bool:
+    return c.isalnum() or c == "_" or unicodedata.category(c).startswith("M")
+
+
+def _position(text: str, key: str, numeric_boundaries: bool, *, whole_words: bool = False) -> int:
     """Reject partial digits, common decimal and exponent boundaries, and lost signs."""
     start = text.find(key)
-    while start >= 0 and numeric_boundaries:
+    while start >= 0:
         end = start + len(key)
-        left = key[0].isdecimal() and _LEFT_NUMBER.search(text[max(0, start - 2):start])
-        right = key[-1].isdecimal() and _RIGHT_NUMBER.match(text, end)
-        if not left and not right:
+        numeric_left = numeric_boundaries and key[0].isdecimal() and _LEFT_NUMBER.search(text[max(0, start - 2):start])
+        numeric_right = numeric_boundaries and key[-1].isdecimal() and _RIGHT_NUMBER.match(text, end)
+        left = whole_words and key[0].isalnum() and start > 0 and _word_char(text[start - 1])
+        right = whole_words and key[-1].isalnum() and end < len(text) and _word_char(text[end])
+        if not (numeric_left or numeric_right or left or right):
             return start
         start = text.find(key, start + 1)
     return start
@@ -67,7 +74,7 @@ def _position(text: str, key: str, numeric_boundaries: bool) -> int:
 def search_pdf(
     database: ServiceDatabase, originals: OriginalStore, revision_id: UUID, phrase: str,
     *, number: str | None = None, limit: int = 20, include_superseded: bool = False,
-    numeric_boundaries: bool = True, profile: str = PROFILE,
+    numeric_boundaries: bool = True, whole_words: bool = False, profile: str = PROFILE,
     kinds: tuple[str, ...] = ("paragraph", "item"),
 ) -> SearchResult:
     """Select regions explicitly. Do not concatenate cells, captions or footnotes."""
@@ -82,7 +89,7 @@ def search_pdf(
         raise ValueError("Supply a phrase of 1 to 256 characters and a limit of 1 to 100")
     if number is not None and (type(number) is not str or not 1 <= len(number) <= 64):
         raise ValueError("Invalid printed number")
-    if type(include_superseded) is not bool or type(numeric_boundaries) is not bool:
+    if any(type(option) is not bool for option in (include_superseded, numeric_boundaries, whole_words)):
         raise ValueError("Use Boolean search options")
     with database.connect(Service.READER) as db:
         row = db.execute(
@@ -110,7 +117,7 @@ def search_pdf(
             continue
         lines = tuple(anchors[s] for s in block.statements)
         terms = [_key(source.resolve(line.fragment)) for line in lines]
-        first = _position(" ".join(terms), key, numeric_boundaries)
+        first = _position(" ".join(terms), key, numeric_boundaries, whole_words=whole_words)
         if first == -1:
             continue
         if len(matches) == limit:

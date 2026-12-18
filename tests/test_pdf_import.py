@@ -43,7 +43,7 @@ FIRST = "The archive shall retain the signed form."
 SECOND = "The archive should not copy the draft."
 
 
-def make_pdf(*pages, rotation=0):
+def make_pdf(*pages, rotation=0, crop=b''):
     """Create uncompressed text in physical page order. Origin is bottom left."""
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
@@ -57,7 +57,7 @@ def make_pdf(*pages, rotation=0):
             for j, text in enumerate(lines)
         )
         objects.extend((
-            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Rotate %d " % rotation
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Rotate %d " % rotation + crop
             + b"/Resources << /Font << /F1 3 0 R >> >> /Contents %d 0 R >>" % (5 + 2 * i),
             b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"endstream",
         ))
@@ -317,6 +317,17 @@ def test_failed_commit_retry_keeps_one_object(admin, service_factory, s3, create
 def test_unsupported_pdf_and_limits(data, limits, error):
     with pytest.raises(SourceIntegrityError, match=error):
         parse_pdf(data, limits)
+
+
+def test_nonzero_crop_origin_uses_visible_display_coordinates():
+    data = make_pdf(["Offset crop."], crop=b"/CropBox [50 30 600 780] ")
+    page, = parse_pdf(data).pages
+    assert page.crop == (0, 0, 550, 750)
+    line, = page.lines
+    assert line.text == "Offset crop."
+    left, bottom, right, top = line.box
+    assert left == pytest.approx(72 - 50)
+    assert bottom < 740 - 30 < top and right <= 550
 
 
 def test_rotated_page_uses_display_coordinates():

@@ -33,9 +33,13 @@ TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 001
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Continue TASK-002-L. Use only the [official IAEA hierarchy](documentation/IAEA_HIERARCHY.md) and IAEA publication and terms pages. Verify the acquisition basis for SF-1, then GSR Parts 1–7. Keep the SSRs and guides in order, with the NSS track starting at No. 20. Do not use historical DOI data to discover, select, count or prioritize IAEA publications.
+2. Start TASK-002-M. Audit the 96 flagged pages and proceed in current IAEA Safety Guide order. Use only official IAEA sites. Keep view-only files outside extraction. Use a fresh rights and file review for every new edition.
 3. Prepare TASK-003-E2 offline. Verify independent storage restore, stale ledger checks, permission reconciliation, provider cost accounting and simulated termination. Keep the GPU pilot in TASK-003-E3 blocked without resources and approval. Keep all deployment and spending off. Do not send the literal fixture to a model.
-4. Return to TASK-002-E as soon as one exact IAEA original and its permissions are ready. Use TASK-003-D to investigate the five negative failures. Keep TASK-002-I and TASK-002-J open for independent layout evaluation and missing text.
+4. TASK-002-E passed for controlled private search. Keep TASK-003-D for negative controls. Retain TASK-002-I and J for independent evaluation and missing text.
+
+## Personal reference checkpoint
+
+Read [the private run evidence](documentation/PERSONAL_REFERENCE.md) before continuing. The 19 fingerprints and copy flags are portable. Store actual files, grants and search indexes privately. A restored database recovered all 16 imports and all 180 sampled matches. Keep the 96 page flags and distinguish whole-word searches from substrings. A private storage checkpoint is separate from the repository. No IAEA publication was used for AI or published.
 
 ## IAEA hierarchy checkpoint
 

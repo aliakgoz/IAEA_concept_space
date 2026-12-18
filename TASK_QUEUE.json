@@ -329,14 +329,14 @@
         {
           "id": "TASK-002-E",
           "title": "Verify an eligible IAEA digital edition end to end",
-          "status": "blocked",
+          "status": "completed",
           "priority": 96,
           "dependencies": [
             "TASK-002-D",
             "TASK-003-A"
           ],
           "acceptance": "Check source terms, file identity and permitted processing. Import one eligible revision and verify its search results against the displayed source before increasing the actual corpus count.",
-          "blocker": "No file-specific permission and verified manifest are recorded. Start with SF-1 in the current IAEA register."
+          "evidence": "2026-12-18. Personal, non-model test. SF-1 yielded 37 physical pages, 988 native lines and three independently located hits for safety culture on PDF pages 22 and 27. The test retained the exact source bytes. All 16 imported publications survived database restore and replay. See documentation/PERSONAL_REFERENCE.md."
         },
         {
           "id": "TASK-002-F",
@@ -407,12 +407,24 @@
         {
           "id": "TASK-002-L",
           "title": "Check the IAEA acquisition basis for SF-1 and the seven GSR parts",
-          "status": "ready",
+          "status": "completed",
           "priority": 81,
           "dependencies": [
             "TASK-002-K"
           ],
-          "acceptance": "Use the IAEA register and IAEA publication and permissions pages only. Check SF-1 first, then GSR Parts 1 to 7. Retain the exact edition, language, official URL, scope and evidence for collection, private processing, remote processing and redistribution. Record unknown or prohibited actions explicitly. Prepare a file manifest only where acquisition is authorized. Continue with the SSR entries and safety guides in order. Keep the NSS series separate, starting with No. 20."
+          "acceptance": "Use the IAEA register and IAEA publication and permissions pages only. Check SF-1 first, then GSR Parts 1 to 7. Retain the exact edition, language, official URL, scope and evidence for collection, private processing, remote processing and redistribution. Record unknown or prohibited actions explicitly. Prepare a file manifest only where acquisition is authorized. Continue with the SSR entries and safety guides in order. Keep the NSS series separate, starting with No. 20.",
+          "evidence": "2026-12-18. Verified 19 IAEA English originals in series order. All eight initial editions permit native copying. Three further files remain view-only. Local personal reference only. No model or distribution grant. Public records contain bibliographic data and file identities only. Follow the guide levels in TASK-002-M."
+        },
+        {
+          "id": "TASK-002-M",
+          "title": "Continue through the IAEA safety guides and audit the 96 flagged pages",
+          "status": "ready",
+          "priority": 81,
+          "dependencies": [
+            "TASK-002-L",
+            "TASK-002-E"
+          ],
+          "acceptance": "Start with current guides in reviewed portal order. Confirm the exact English editions from IAEA sites, preserving supersession and file-level restrictions. Audit the 96 flagged physical pages separately for no words, unresolved symbols, layout and reader disagreement. Retain the unmodified originals. Test literal and whole-word searches and preserve the current restart and private storage controls. Keep the separate NSS track aligned with its own levels."
         }
       ]
     },

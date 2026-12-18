@@ -2,6 +2,8 @@
 
 ## Unreleased — source foundation
 
+- TASK-002-L and E verify [personal IAEA reference search](documentation/PERSONAL_REFERENCE.md) and database recovery. Keep the 19 exact identities separate from access decisions. Support reviewed copy-enabled files, offset crop coordinates, bounded long publications, whole words and independent page checks. Correct the duplicate ADR-045 identifier for the IAEA-only decision to ADR-046.
+
 - TASK-002-K adds a [two-series IAEA register](documentation/IAEA_HIERARCHY.md) from official IAEA sources. Store 185 entries, retain 35 repeat subject references and order verified editions by series level. Retire the external discovery command and preserve the historical data.
 
 - Add a separate, bounded local encoder and an append-only PostgreSQL controller log. [Recover an interrupted run](documentation/WORKER_RECOVERY.md) with two restored buckets, a new database and a worker-only environment. No provider client or rental was enabled.

@@ -22,18 +22,18 @@ The stage numbers identify acceptance gates. A subtask can start when its own in
 | Order | Task | Dependency and benefit |
 |---|---|---|
 | 1 | 002-C, 003-A | Build a reversible reading order over native PDF evidence. Verify it with literal phrase retrieval before adding models. |
-| 2 | 002-D, 002-E | [Batch priority and restart](documentation/PDF_BATCH.md) passed with self-authored files. The 24 verified ISBNs in the active two-series register lack a recorded file permission. Resume 002-E when an exact edition is cleared. |
+| 2 | 002-D, 002-E | [Batch priority and restart](documentation/PDF_BATCH.md) passed with self-authored files. TASK-002-E passed for SF-1 in the 16-edition personal test. Keep model use and publication separate. |
 | 3 | 002-F, 003-B | [Revision impact](documentation/PDF_REVISIONS.md) and the [24-query retrieval baseline](evaluation/RETRIEVAL.md) passed on self-authored inputs. Keep the original query set and its misses for comparison. |
 | 4 | 002-G | [PDF structure and format tests](documentation/STRUCTURE.md) passed on local examples. The two reading profiles preserve the original coordinates. DOCX, HTML and XML use element anchors. |
 | 5 | 003-C | [Paired local retrieval and restart](documentation/SEMANTIC.md) measured on a separate authorized development sample. |
 | 5a | 002-H | [Discovery, intake and preflight](documentation/ACQUISITION.md) passed for the supported routes. The additional records are bibliographic candidates only. |
 | 5b | 003-E1 | [Offline replacement and recovery](documentation/WORKER_RECOVERY.md) passed with a CPU encoder. Keep independent source, database and checkpoint backups. |
 | 5c | 002-K | The [official IAEA register](documentation/IAEA_HIERARCHY.md) orders 136 safety standards and 49 nuclear security publications. Retain other series separately. |
-| 5c.1 | 002-L, 003-E2, 003-D | Check the IAEA acquisition basis for SF-1, then the seven GSR parts. Use the IAEA site exclusively. Keep the NSS track separate. Test portable backup and simulated shutdown. Evaluate entailment and scope separately from retrieval. |
+| 5c.1 | 002-L, 003-E2, 003-D | [Private file review](documentation/PERSONAL_REFERENCE.md) and restart passed for the first eligible IAEA publications. Use only IAEA sources for the guide series in TASK-002-M. Test portable backup and simulated shutdown. Evaluate entailment and scope separately from retrieval. |
 | 5d | 003-E3 | When resources and processing locations are authorized, verify cross-host recovery, GPU quality, termination and actual costs. No automated rental. |
 | 6 | 002-J, 002-I | Route missing text to review. Use OCR only where required. Obtain independent evaluation of the supported layouts and formats before accepting the document stage. |
 
-Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. An eligible edition becomes the top priority when its rights and manifest are recorded and the block is cleared. Use local fixtures while it is blocked. Standard digital PDFs use native text without OCR.
+Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. Review the 96 flagged pages and continue in guide order. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
 
 ## Working method
 

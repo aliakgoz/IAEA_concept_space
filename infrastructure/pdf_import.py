@@ -17,6 +17,7 @@ from core.source_traceability.archive import OriginalStore, SourceAccessDenied
 from core.source_traceability.reading import build_order
 from core.knowledge_model.structure import PROFILE as STRUCTURED
 from core.source_traceability.structure import build_structure
+from infrastructure.iaea_files import match_file
 from infrastructure.pdf_parser import PdfLimits, parse_pdf
 from infrastructure.postgresql.records import insert_record, read_record
 from infrastructure.postgresql.services import Service, ServiceDatabase
@@ -38,9 +39,18 @@ def approve_pdf(
         citation = read_record(admin, "public_citation", Citation, citation_id)
         if citation is None:
             raise SourceIntegrityError("Unknown publication")
+        file = match_file(original)
+        if file is not None:
+            if not file.copy_allowed:
+                raise SourceAccessDenied("Viewing only. No text import for this file")
+            if (file.code, file.year, file.isbn, file.language) != (
+                    citation.code, citation.year, citation.isbn, language):
+                raise SourceIntegrityError("File does not match the selected English edition")
+            if rights.ai_processing == Permission.ALLOWED or rights.redistribution == Permission.ALLOWED:
+                raise SourceAccessDenied("Personal-use review covers only local, non-model processing")
         revision = SourceRevision(
             document_id=document.id, edition_key=edition_key, original=original,
-            media_type="application/pdf", source_url=citation.source_url, title=citation.title,
+            media_type="application/pdf", source_url=file.url if file else citation.source_url, title=citation.title,
             document_series=citation.series, publisher=citation.publisher, language=language,
             jurisdiction=jurisdiction, authority=authority, applicability=applicability,
             regulatory_status=regulatory_status, rights=rights,

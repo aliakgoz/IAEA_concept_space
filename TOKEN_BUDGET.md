@@ -57,3 +57,7 @@ The [offline CPU test](documentation/WORKER_RECOVERY.md) used 111, 112 and 25 in
 ## IAEA hierarchy review on 2026-12-18
 
 TASK-002-K reconciled bibliographic records locally and checked the official English resources by HTTP headers. No IAEA publication entered the model pipeline. The 185 publications and 681 language listings are not token counts. Retain separate edition and permission checks before measuring any future workload or scheduling paid infrastructure.
+
+## Local personal search on 2026-12-18
+
+The 16-edition run used native text and deterministic comparisons. It consumed no model tokens and no rented GPU hours. The 79,101 native lines, 65,032 reading blocks and 168,675 term-page pairs are different units. None is an estimate of a billable workload. Restrict future model tests to eligible inputs.

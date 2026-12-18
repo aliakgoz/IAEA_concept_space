@@ -128,7 +128,9 @@ def run() -> None:
             images.append([box.l, box.b, box.r, box.t])
         result["pages"].append({
             "images": images,
-            "number": number, "crop": [crop.l, crop.b, crop.r, crop.t], "lines": lines,
+            # Docling gives display cells relative to the cropped page, including for
+            # an offset CropBox. Keep all geometry in this same visible coordinate frame.
+            "number": number, "crop": [0.0, 0.0, crop.r - crop.l, crop.t - crop.b], "lines": lines,
         })
         doc.unload_pages((number, number + 1))
     if len(result["pages"]) != doc.number_of_pages():
