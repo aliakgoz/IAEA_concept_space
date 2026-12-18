@@ -254,7 +254,14 @@
         "infrastructure/markup_worker.py",
         "infrastructure/postgresql/migrations/0016_pdf_structure.sql",
         "infrastructure/postgresql/migrations/0017_markup.sql",
-        "documentation/STRUCTURE.md"
+        "documentation/STRUCTURE.md",
+        "infrastructure/discovery.py",
+        "infrastructure/pdf_intake.py",
+        "infrastructure/workload.py",
+        "scripts/refresh_discovery.py",
+        "infrastructure/postgresql/migrations/0018_discovery.sql",
+        "data/iaea/crossref-2026-12-18/manifest.json",
+        "documentation/ACQUISITION.md"
       ],
       "test_refs": [
         "tests/test_publications.py",
@@ -267,7 +274,11 @@
         "tests/test_pdf_structure.py",
         "evaluation/structure_reference.py",
         "tests/test_markup.py",
-        "evaluation/element_reference.py"
+        "evaluation/element_reference.py",
+        "tests/test_discovery.py",
+        "tests/test_pdf_intake.py",
+        "tests/measure_workload.py",
+        "evaluation/workload_v1.json"
       ],
       "blockers": [],
       "subtasks": [
@@ -352,12 +363,13 @@
         {
           "id": "TASK-002-H",
           "title": "Add monitored acquisition and upload routes",
-          "status": "ready",
+          "status": "completed",
           "priority": 85,
           "dependencies": [
             "TASK-002-D"
           ],
-          "acceptance": "Test upload and directory ingestion, authorized external monitoring, batch restart and duplicate, change and withdrawal handling. Freeze an inventory by publisher, series, edition, language and hash. Report exclusions, counts and token lengths before scheduling any paid work."
+          "acceptance": "Test upload and directory ingestion, authorized external monitoring, batch restart and duplicate, change and withdrawal handling. Freeze an inventory by publisher, series, edition, language and hash. Report exclusions, counts and token lengths before scheduling any paid work.",
+          "evidence": "2026-12-18. Two complete public metadata passes gave the same 1,506 unique DOI records. Six matched pilot ISBNs with identical title and year. The combined 1,518 rows include 44 review flags at row level. PostgreSQL register and replay inserted 1,506 then zero. Restore, manual intake, directory restart, TLS monitoring, change, withdrawal and denial tests passed. A local tokenizer measured 248 input tokens on 18 permitted development paragraphs. Zero IAEA publication files entered intake. See documentation/ACQUISITION.md."
         },
         {
           "id": "TASK-002-I",
@@ -379,6 +391,16 @@
             "TASK-002-C"
           ],
           "acceptance": "Keep native text as the default. Separate blank, raster and damaged pages. Test an explicit local OCR fallback only for eligible pages that need it. Record provenance and quality, preserve native text, and verify no OCR runs on good digital PDFs."
+        },
+        {
+          "id": "TASK-002-K",
+          "title": "Reconcile additional publisher registers and unresolved metadata",
+          "status": "ready",
+          "priority": 81,
+          "dependencies": [
+            "TASK-002-H"
+          ],
+          "acceptance": "Compare official series registers and the DOI snapshot with the pilot. Track records without DOIs, language, edition, code conflicts, publication type and ownership separately. Retain each source and the 44 flagged records until reviewed. Keep acquisition, model and distribution permissions independent."
         }
       ]
     },

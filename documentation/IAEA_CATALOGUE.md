@@ -25,9 +25,11 @@ The first 12 entries cover the initial safety and waste management selection. Th
 | [NSS No. 13](https://pub.iaea.org/MTCD/publications/PDF/Pub1481_web.pdf) | Nuclear Security Recommendations on Physical Protection of Nuclear Material and Nuclear Facilities (INFCIRC/225/Revision 5) | 2011 | 9789201111104 |
 | [NSS No. 20](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1590_web.pdf) | Objective and Essential Elements of a State's Nuclear Security Regime | 2013 | 9789201378101 |
 
+The [extended inventory](ACQUISITION.md) keeps these 18 verified references separate. Six ISBN records matched the additional DOI snapshot. The local merged view also includes the twelve pilot editions missing from that snapshot.
+
 ## Search and registration
 
-Use migrations 0001 through 0017 and the [service setup](FOUNDATION_CHECKS.md#database-access). Set `ESKU_CATALOGUE_DSN` privately for a CATALOGUE login. The first command reads the [reviewed batch](../data/iaea/publications.jsonl) and registers all entries in one PostgreSQL transaction. A repeat inserts zero new records. An edition conflict rolls back the entire transaction.
+Use migrations 0001 through 0018 and the [service setup](FOUNDATION_CHECKS.md#database-access). Set `ESKU_CATALOGUE_DSN` privately for a CATALOGUE login. The first command reads the [reviewed batch](../data/iaea/publications.jsonl) and registers all entries in one PostgreSQL transaction. A repeat inserts zero new records. An edition conflict rolls back the entire transaction.
 
 ```sh
 python -m infrastructure.publications --import-pilot

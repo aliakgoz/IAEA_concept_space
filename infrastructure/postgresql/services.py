@@ -59,7 +59,10 @@ _GRANTS = {
         "SELECT, UPDATE (status, result, failure_code, finished_at) ON esku.verification_job",
     ),
     Service.BUDGET_ADMIN: ("SELECT, INSERT (id, record) ON esku.external_budget",),
-    Service.CATALOGUE: ("SELECT, INSERT ON esku.public_citation",),
+    Service.CATALOGUE: (
+        "SELECT, INSERT ON esku.public_citation",
+        "SELECT, INSERT ON esku.discovery_set, esku.discovery_record, esku.discovery_observation",
+    ),
     Service.GRAPH_READER: ("SELECT ON esku.projection_event",),
     Service.INDEXER: (
         "EXECUTE ON FUNCTION esku.assigned_projection(uuid)",

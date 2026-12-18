@@ -4,7 +4,7 @@ NROKS is an independent research initiative. It is not an official product or in
 
 ## Check the pilot
 
-Apply migrations 0001 through 0017. Register the [reviewed citations](IAEA_CATALOGUE.md#search-and-registration) with the CATALOGUE login. Switch to the designated [SOURCE login](FOUNDATION_CHECKS.md#database-access) and set `ESKU_SOURCE_DSN` in private configuration.
+Apply migrations 0001 through 0018. Register the [reviewed citations](IAEA_CATALOGUE.md#search-and-registration) with the CATALOGUE login. Switch to the designated [SOURCE login](FOUNDATION_CHECKS.md#database-access) and set `ESKU_SOURCE_DSN` in private configuration.
 
 ```sh
 python -m infrastructure.pdf_batch --pilot

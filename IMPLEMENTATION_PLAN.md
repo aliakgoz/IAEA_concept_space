@@ -26,7 +26,8 @@ The stage numbers identify acceptance gates. A subtask can start when its own in
 | 3 | 002-F, 003-B | [Revision impact](documentation/PDF_REVISIONS.md) and the [24-query retrieval baseline](evaluation/RETRIEVAL.md) passed on self-authored inputs. Keep the original query set and its misses for comparison. |
 | 4 | 002-G | [PDF structure and format tests](documentation/STRUCTURE.md) passed on local examples. The two reading profiles preserve the original coordinates. DOCX, HTML and XML use element anchors. |
 | 5 | 003-C | [Paired local retrieval and restart](documentation/SEMANTIC.md) measured on a separate authorized development sample. |
-| 5a | 002-H, 003-E, 003-D | Inventory eligible editions and prepare CPU inputs first. Prove safe transfer, restart and budget limits before renting a worker. Evaluate entailment and scope separately from retrieval. |
+| 5a | 002-H | [Discovery, intake and preflight](documentation/ACQUISITION.md) passed for the supported routes. The additional records are bibliographic candidates only. |
+| 5b | 003-E, 002-K, 003-D | Test worker isolation, restart and budget controls offline. Reconcile publisher lists, missing identifiers and language. Evaluate entailment and scope separately from retrieval. |
 | 6 | 002-J, 002-I | Route missing text to review. Use OCR only where required. Obtain independent evaluation of the supported layouts and formats before accepting the document stage. |
 
 Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. An eligible edition becomes the top priority when its rights and manifest are recorded and the block is cleared. Use local fixtures while it is blocked. Standard digital PDFs use native text without OCR.

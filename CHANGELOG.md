@@ -2,6 +2,8 @@
 
 ## Unreleased — source foundation
 
+- Freeze two matching Crossref reads, reconcile the pilot and import a versioned discovery set. Add [bounded uploads, folder and HTTPS checks and private token measurement](documentation/ACQUISITION.md). No full text or model permission follows from discovery.
+
 - Compare local BGE-M3 retrieval with literal search. Record the errors of the cross-encoder on negative controls. Add an opt-in CPU benchmark, a separate CUDA profile, and versioned batch recovery tests. [Results and scope](documentation/SEMANTIC.md)
 
 - Audited the full architecture and master prompt, added missing acceptance requirements and refined the Stage 1 task order.

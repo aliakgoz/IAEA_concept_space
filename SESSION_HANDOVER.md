@@ -33,9 +33,13 @@ TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 001
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-002-H. Freeze the inventory and eligible native PDF batches by hash. Record edition, language, all permissions and token lengths. Keep the original literal test out of every model.
-3. Prepare TASK-003-E on disposable infrastructure. Test an isolated worker with restricted credentials and hold budgets until explicitly authorized. Require a second-host restore, numerical parity, profiler evidence and actual cost per verified thousand passages before choosing hardware.
+2. Start TASK-003-E with a disposable local controller, scoped worker access and recovery across clean environments. Test quantity, price, expiry and idle shutdown limits. Keep all deployment and spending off. Do not send the literal fixture to a model.
+3. Continue TASK-002-K. Compare the [current snapshot](documentation/ACQUISITION.md) against publisher registers, cover missing DOI records and resolve languages and the flagged rows. Keep the original pilot and historical snapshots. Compare every proposed change before registration.
 4. Return to TASK-002-E as soon as one exact IAEA original and its permissions are ready. Use TASK-003-D to investigate the five negative failures. Keep TASK-002-I and TASK-002-J open for independent layout evaluation and missing text.
+
+## Acquisition checkpoint
+
+Migration 0018 stores public observations outside the permission system. Two complete reads had identical digests. With a catalogue login, registration added 1,506 rows, then zero. The 18 source citations remained separate with no active PDF permits or claims. The combined search includes 1,518 records, with 44 review flags at row level. A local test measured 18 synthetic paragraphs twice at 248 tokens. No hosted worker ran. [Methods, limitations and commands](documentation/ACQUISITION.md)
 
 ## Local retrieval checkpoint
 

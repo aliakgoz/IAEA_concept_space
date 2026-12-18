@@ -16,7 +16,11 @@ def main():
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--tokenizer-only", action="store_true",
+                        help="Measure approved development paragraphs without inference")
     args = parser.parse_args()
+    if args.tokenizer_only and args.device != "cpu":
+        parser.error("Use the CPU profile for token counts")
     if args.output.exists():
         parser.error("Choose a new output path")
     with tempfile.TemporaryDirectory(prefix="esku-") as temp, ExitStack() as stack:
@@ -28,7 +32,8 @@ def main():
             for key in ("LD_LIBRARY_PATH", "CUDA_VISIBLE_DEVICES"):
                 if key in os.environ:
                     env[key] = os.environ[key]
-        subprocess.run([sys.executable, "-m", "pytest", "--tb=short", "-qs", "tests/measure_semantic.py"],
+        suite = "tests/measure_workload.py" if args.tokenizer_only else "tests/measure_semantic.py"
+        subprocess.run([sys.executable, "-m", "pytest", "--tb=short", "-qs", suite],
                        cwd=ROOT, env=env, timeout=900, check=True)
     if not args.output.exists():
         raise SystemExit("No measurement")

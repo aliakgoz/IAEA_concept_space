@@ -45,3 +45,7 @@ Read durable project files at each session. Work in small verifiable tasks; reco
 ## Local retrieval measurement on 2026-12-18
 
 The paired benchmark used 493 encoder tokens and 2,921 pair tokens, excluding padding. The recovery probe ran separately, including one deliberately interrupted process. A zero external inference charge excludes hardware, storage, network and power. No rental was started. Price by accepted work including startup, retries, storage and read-back. Keep a separate limit on each session. [Measurement and recovery](documentation/SEMANTIC.md)
+
+## Preflight on 2026-12-18
+
+TASK-002-H measured 248 input tokens including special tokens for 18 numbered test paragraphs, without padding, queries or model inference. [Workload record](evaluation/workload_v1.json). No publisher full text was tokenized. For approved workloads, report exclusions and overlength spans. Do not extrapolate this synthetic rate to 1,518 inventory entries. Public metadata refresh used no model budget. The paid dispatch allowance remains zero.

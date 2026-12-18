@@ -20,7 +20,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-SEC-003 | App A | 8 | Enforce access restrictions on sources, derived knowledge, graph, vectors, caches and model requests. | Cross-user leakage and restricted-provider tests. | Partial |
 | REQ-SEC-004 | App A | 8 | Provide audit, local-only routes, retention, deletion and rights controls. | Audit and deletion tests; licensing review. | Pending |
 | REQ-DOC-001 | 4.1 | 2 | Support PDF, DOCX, HTML, XML, text and extensible input adapters. | Representative files from every supported format import. | Verified |
-| REQ-DOC-002 | 4.1 | 2 | Provide upload, batch import, directory and authorized external monitoring. | Integration tests for each acquisition route. | Partial |
+| REQ-DOC-002 | 4.1 | 2 | Provide upload, batch import, directory and authorized external monitoring. | Integration tests for each acquisition route. | Verified |
 | REQ-DOC-003 | 4.2 | 2 | Identify duplicates with hashes and record document/revision metadata and rights. | Duplicate and metadata tests. | Verified |
 | REQ-DOC-004 | 4.3 | 2 | Parse document structure, tables, figures, equations, footnotes and references; OCR when necessary. | Expert-reviewed parser fixture comparison. | Partial |
 | REQ-DOC-005 | 4.3 | 2 | Store exact text, reading order, page, paragraph, coordinates, offsets and parent section. | Source anchor accuracy checks. | Partial |

@@ -46,7 +46,7 @@ def recheck(reader, revision_id):
     _approved(row, revision_id)
 
 
-def approved_passages(reader, originals, revision_id):
+def approved_source(reader, originals, revision_id):
     with reader.connect(Service.READER) as db:
         row = db.execute(
             """SELECT p.revision::text, p.layout::text, p.reading::text, h.*
@@ -54,7 +54,14 @@ def approved_passages(reader, originals, revision_id):
             (revision_id, PROFILE, revision_id),
         ).fetchone()
     _approved(row, revision_id)
-    source, order = _checked_order(row, originals, revision_id, PROFILE)
+    return _checked_order(row, originals, revision_id, PROFILE)
+
+
+def approved_passages(reader, originals, revision_id):
+    return numbered_passages(*approved_source(reader, originals, revision_id))
+
+
+def numbered_passages(source, order):
     anchors = {a.statement.id: a for a in source.anchors()}
     passages = {}
     for block in order.blocks:
