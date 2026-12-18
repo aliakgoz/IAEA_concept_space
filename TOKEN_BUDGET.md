@@ -41,3 +41,7 @@ Read durable project files at each session. Work in small verifiable tasks; reco
 | Date | Task ID | Provider/model/version | Reserved tokens/cost | Actual input/output/cached/other | Actual cost/currency | State | Evidence |
 |---|---|---|---|---|---|---|---|
 | — | — | — | — | — | — | No executions | — |
+
+## Local retrieval measurement on 2026-12-18
+
+The paired benchmark used 493 encoder tokens and 2,921 pair tokens, excluding padding. The recovery probe ran separately, including one deliberately interrupted process. A zero external inference charge excludes hardware, storage, network and power. No rental was started. Price by accepted work including startup, retries, storage and read-back. Keep a separate limit on each session. [Measurement and recovery](documentation/SEMANTIC.md)

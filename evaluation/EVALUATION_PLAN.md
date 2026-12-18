@@ -13,7 +13,7 @@ The [digital PDF development check](../documentation/PDF_READING.md#development-
 | Ontology evolution | Create/match/merge/split/restore; stable IDs, multiple parents, aliases, reversal and dependency updates |
 | Cross-domain abstraction | Expert review of meaningful shared principles; distinguish analogy from equivalence |
 | Consolidation | Compare successive graph versions, redundancy, consistency, retention and order sensitivity |
-| Search | [24-query development baseline](RETRIEVAL.md) for literal search. Measure precision@k, recall@k, ranking, latency and citations across exact, semantic and path queries |
+| Search | [Local hybrid comparison](../documentation/SEMANTIC.md) uses separate authorized controls. [24-query development baseline](RETRIEVAL.md) for literal search. Measure precision@k, recall@k, ranking, latency and citations across exact, semantic and path queries |
 | Source UI | Exact revision/page/fragment highlights; surrounding context and side-by-side comparison |
 | Spatial UI | 3D navigation, focus, semantic zoom, 2D fallback, accessibility, FPS/latency, neighborhood preservation and map drift |
 | Budget and routing | Context limits, reservation/reconciliation, rate limit, retry cost, queue deferral, batch and local-only routes |

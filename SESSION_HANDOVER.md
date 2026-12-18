@@ -33,9 +33,13 @@ TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 001
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Begin TASK-003-C. Check available hardware, model licensing and locked dependencies. Prepare a separate self-authored, explicitly model-permitted sample with the same query categories. Do not send the existing literal benchmark to a model. Keep the 24 original queries and scores intact. Compare on the same authorized inputs with version and access filters, including negative controls, quantities and exceptions.
-3. Resume TASK-002-E for an IAEA edition when its exact manifest and permission are recorded. Check the original against each returned passage. Keep collection, model use and redistribution separate.
-4. Continue TASK-002-H for upload and acquisition. Keep TASK-002-J limited to genuinely missing or unusable text. Obtain independent coverage of the supported layouts and formats in TASK-002-I. Include the open cases in KI-027 and KI-028.
+2. Start TASK-002-H. Freeze the inventory and eligible native PDF batches by hash. Record edition, language, all permissions and token lengths. Keep the original literal test out of every model.
+3. Prepare TASK-003-E on disposable infrastructure. Test an isolated worker with restricted credentials and hold budgets until explicitly authorized. Require a second-host restore, numerical parity, profiler evidence and actual cost per verified thousand passages before choosing hardware.
+4. Return to TASK-002-E as soon as one exact IAEA original and its permissions are ready. Use TASK-003-D to investigate the five negative failures. Keep TASK-002-I and TASK-002-J open for independent layout evaluation and missing text.
+
+## Local retrieval checkpoint
+
+[Methods and replay](documentation/SEMANTIC.md). A second CPU run reproduced the same cases and scores. A process stopped after saving eight embeddings. The next process computed ten and the combined eighteen matched fresh results. Test cloud service behavior independently. No deployment or paid inference.
 
 ## Retained verification
 

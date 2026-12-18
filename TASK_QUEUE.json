@@ -353,11 +353,11 @@
           "id": "TASK-002-H",
           "title": "Add monitored acquisition and upload routes",
           "status": "ready",
-          "priority": 79,
+          "priority": 85,
           "dependencies": [
             "TASK-002-D"
           ],
-          "acceptance": "Test upload and directory ingestion, authorized external monitoring, batch restart and duplicate, change and withdrawal handling."
+          "acceptance": "Test upload and directory ingestion, authorized external monitoring, batch restart and duplicate, change and withdrawal handling. Freeze an inventory by publisher, series, edition, language and hash. Report exclusions, counts and token lengths before scheduling any paid work."
         },
         {
           "id": "TASK-002-I",
@@ -440,23 +440,34 @@
         {
           "id": "TASK-003-C",
           "title": "Evaluate local embeddings and hybrid candidate retrieval",
-          "status": "ready",
+          "status": "completed",
           "priority": 82,
           "dependencies": [
             "TASK-003-B",
             "TASK-002-F"
           ],
-          "acceptance": "Use approved model inputs only. Test versioned dense, sparse and supported multi-vector representations, approximate retrieval, graph candidates, reranking and evidence coverage against the baseline."
+          "acceptance": "Use approved model inputs only. Test versioned dense, sparse and supported multi-vector representations, approximate retrieval, graph candidates, reranking and evidence coverage against the baseline.",
+          "evidence": "2026-12-18. CPU FP32 on a separate self-authored PDF. Frozen 24-query comparison, 18 anchored paragraphs and 120 reranked pairs. HNSW, exact dense, sparse, token MaxSim, explicit references and reciprocal rank fusion. Literal first hits 8/16, reranked 16/16. Five negative controls crossed 0.5. Simulated lost acknowledgement in a separate process. Reused eight and computed ten. See evaluation/hybrid_v1.json."
         },
         {
           "id": "TASK-003-D",
           "title": "Check entailment, applicability and controlled extraction",
-          "status": "pending",
+          "status": "ready",
           "priority": 78,
           "dependencies": [
             "TASK-003-C"
           ],
           "acceptance": "Evaluate bidirectional entailment, false contradiction, applicability, negation, modality, persistent context and all AI tiers with privacy, injection and budget checks. Complete the remaining Stage 3 requirements."
+        },
+        {
+          "id": "TASK-003-E",
+          "title": "Prepare a replaceable GPU worker and prove recovery across hosts",
+          "status": "ready",
+          "priority": 83,
+          "dependencies": [
+            "TASK-003-C"
+          ],
+          "acceptance": "Start offline. Separate controller credentials from the worker. Persist receipts, pins, progress and cost. Bound retries, stop dispatch on budget limits and restore in a fresh environment. Test the chosen storage API and GPU with authorized resources. Compare precision, eligible throughput, evidence, rejection and all costs against the CPU reference. No automatic spending."
         }
       ],
       "completion_dependencies": [

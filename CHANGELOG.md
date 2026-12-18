@@ -2,6 +2,8 @@
 
 ## Unreleased — source foundation
 
+- Compare local BGE-M3 retrieval with literal search. Record the errors of the cross-encoder on negative controls. Add an opt-in CPU benchmark, a separate CUDA profile, and versioned batch recovery tests. [Results and scope](documentation/SEMANTIC.md)
+
 - Audited the full architecture and master prompt, added missing acceptance requirements and refined the Stage 1 task order.
 - Added deterministic document, revision and UTF-8 fragment identities. Retained separate collection, AI-processing and redistribution rights metadata.
 - Added PostgreSQL source storage and an atomic revision registration event, with tests for concurrent retries, historical anchors, rollback and native backup/restore.
