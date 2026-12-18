@@ -2,9 +2,13 @@
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
+## Check current series
+
+Apply migrations through 0020 and [register the two IAEA series](IAEA_HIERARCHY.md). With the SOURCE login run `python -m infrastructure.pdf_batch --hierarchy`. This checks the 24 verified ISBN records in series order. The complete register remains searchable without any file grant.
+
 ## Check the pilot
 
-Apply migrations 0001 through 0019. Register the [reviewed citations](IAEA_CATALOGUE.md#search-and-registration) with the CATALOGUE login. Switch to the designated [SOURCE login](FOUNDATION_CHECKS.md#database-access) and set `ESKU_SOURCE_DSN` in private configuration.
+Apply migrations 0001 through 0020. Register the [reviewed citations](IAEA_CATALOGUE.md#search-and-registration) with the CATALOGUE login. Switch to the designated [SOURCE login](FOUNDATION_CHECKS.md#database-access) and set `ESKU_SOURCE_DSN` in private configuration.
 
 ```sh
 python -m infrastructure.pdf_batch --pilot
@@ -26,7 +30,7 @@ The counts describe the current login. To count the historical corpus, inspect t
 
 The [NROKS policy](../data/nroks/source_priority.json) follows [project scope](../PROJECT_SCOPE.md). IAEA comes first. The next tiers include OECD-NEA, EU, Euratom and NRC, then ICRP, UNSCEAR, WENRA and ENSREG. Unlisted publishers follow. Change the ordered JSON lists or use `--policy` with a trusted local policy file. Each inner list contains the names of publishers at one priority. Names match in full after case and whitespace normalization. Duplicate names fail validation.
 
-Ties use the publication code and ISBN. Files within the same citation keep their input order. The policy uses registered metadata. It cannot grant access, establish authority or determine whether a requirement applies. The ESKU core has no issuer list.
+Within one publisher tier, exact reviewed IAEA editions follow the current series register. Other editions follow in publication code and ISBN order. Files within the same citation keep their input order. The policy uses registered metadata. It cannot grant access, establish authority or determine whether a requirement applies. The ESKU core has no issuer list.
 
 ## Run a batch and resume
 

@@ -105,7 +105,11 @@ def test_pilot_is_private_complete_and_does_not_create_permissions(admin, servic
     report = pilot_report(importer)
     assert report["edition_count"] == 18 and report["counts"] == {"no_active_permit": 18}
     assert report["notice"] == NOTICE
-    assert [e["code"] for e in report["editions"]] == sorted((c.code for c in rows), key=str.casefold)
+    assert [e["code"] for e in report["editions"]] == [
+        "SF-1", "GSR Part 1 (Rev. 1)", "GSR Part 2", "GSR Part 3", "GSR Part 4 (Rev. 1)",
+        "GSR Part 5", "GSR Part 6", "GSR Part 7", "SSR-2/1 (Rev. 1)", "SSR-5", "GSG-3",
+        "SSG-23", "SSG-40", "SSG-68", "NSS No. 20", "NSS No. 13", "NSS No. 7", "IAEA-TECDOC-1814",
+    ]
     assert all(e["priority"] == 1 and e["files"] == [] for e in report["editions"])
     attempts = import_batch(importer, None, [BatchItem(c.id, uuid4(), never) for c in rows])
     assert len(attempts) == 18 and all(a.status is Status.WITHHELD for a in attempts)

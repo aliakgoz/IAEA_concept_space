@@ -33,9 +33,13 @@ TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 001
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Continue TASK-002-K. Compare the [current snapshot](documentation/ACQUISITION.md) against publisher registers, cover missing DOI records and resolve languages and the flagged rows. Keep the original pilot and historical snapshots. Compare every proposed change before registration.
+2. Continue TASK-002-L. Use only the [official IAEA hierarchy](documentation/IAEA_HIERARCHY.md) and IAEA publication and terms pages. Verify the acquisition basis for SF-1, then GSR Parts 1–7. Keep the SSRs and guides in order, with the NSS track starting at No. 20. Do not use historical DOI data to discover, select, count or prioritize IAEA publications.
 3. Prepare TASK-003-E2 offline. Verify independent storage restore, stale ledger checks, permission reconciliation, provider cost accounting and simulated termination. Keep the GPU pilot in TASK-003-E3 blocked without resources and approval. Keep all deployment and spending off. Do not send the literal fixture to a model.
 4. Return to TASK-002-E as soon as one exact IAEA original and its permissions are ready. Use TASK-003-D to investigate the five negative failures. Keep TASK-002-I and TASK-002-J open for independent layout evaluation and missing text.
+
+## IAEA hierarchy checkpoint
+
+TASK-002-K used the IAEA committee register, its complete English safety collection and the IAEA electronic index. The 185 records have 220 subject references. The catalogue upgrade preserved the prior 18 citations and earlier observations. The first registration added 185 series rows and seven new citations, the second added zero. All 24 verified ISBNs in the register were withheld from file processing. The focused hierarchy, batch and historical compatibility run passed 15 tests. The independent demonstration site is unchanged.
 
 ## Local controller checkpoint
 

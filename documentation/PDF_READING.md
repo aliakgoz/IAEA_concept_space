@@ -4,7 +4,7 @@ Use [the approved native PDF importer](PDF_IMPORT.md) first. A digital PDF with 
 
 ## Read a revision
 
-Install the two Python environments and apply migrations 0001 through 0019. Use a READER login, a read-only object store and the revision UUID from the operator. The same principal and file checks apply to the native PDF, its reading order and phrase search.
+Install the two Python environments and apply migrations 0001 through 0020. Use a READER login, a read-only object store and the revision UUID from the operator. The same principal and file checks apply to the native PDF, its reading order and phrase search.
 
 ```python
 from infrastructure.pdf_import import read_order

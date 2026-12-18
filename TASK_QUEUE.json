@@ -217,7 +217,8 @@
         "REQ-DOC-006",
         "REQ-DOC-007",
         "REQ-ARCH-007",
-        "REQ-DOC-008"
+        "REQ-DOC-008",
+        "REQ-DOC-009"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [
@@ -335,7 +336,7 @@
             "TASK-003-A"
           ],
           "acceptance": "Check source terms, file identity and permitted processing. Import one eligible revision and verify its search results against the displayed source before increasing the actual corpus count.",
-          "blocker": "No file-specific permission and verified manifest are recorded for the 18 editions."
+          "blocker": "No file-specific permission and verified manifest are recorded. Start with SF-1 in the current IAEA register."
         },
         {
           "id": "TASK-002-F",
@@ -394,13 +395,24 @@
         },
         {
           "id": "TASK-002-K",
-          "title": "Reconcile additional publisher registers and unresolved metadata",
-          "status": "ready",
+          "title": "Build the active register from the IAEA hierarchy and IAEA publication pages only",
+          "status": "completed",
           "priority": 81,
           "dependencies": [
             "TASK-002-H"
           ],
-          "acceptance": "Compare official series registers and the DOI snapshot with the pilot. Track records without DOIs, language, edition, code conflicts, publication type and ownership separately. Retain each source and the 44 flagged records until reviewed. Keep acquisition, model and distribution permissions independent."
+          "acceptance": "Use only IAEA sources for the active two series. Retain each published revision, status page, topic, language link and exception. Reconcile the electronic index and keep ISBN checks separate from file permissions. Apply hierarchy order in batch readiness and restart. Preserve previous observations as inactive history.",
+          "evidence": "2026-12-18. The 6 November IAEA register yielded 136 safety standards and 49 nuclear security publications. All 213 portal entries are accounted for. Registration on a copy inserted 185 records and seven additional ISBN citations, then zero of either on repeat. Reversed file manifests respected series order without opening unapproved files. See documentation/IAEA_HIERARCHY.md."
+        },
+        {
+          "id": "TASK-002-L",
+          "title": "Check the IAEA acquisition basis for SF-1 and the seven GSR parts",
+          "status": "ready",
+          "priority": 81,
+          "dependencies": [
+            "TASK-002-K"
+          ],
+          "acceptance": "Use the IAEA register and IAEA publication and permissions pages only. Check SF-1 first, then GSR Parts 1 to 7. Retain the exact edition, language, official URL, scope and evidence for collection, private processing, remote processing and redistribution. Record unknown or prohibited actions explicitly. Prepare a file manifest only where acquisition is authorized. Continue with the SSR entries and safety guides in order. Keep the NSS series separate, starting with No. 20."
         }
       ]
     },

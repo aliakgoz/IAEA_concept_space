@@ -2,6 +2,8 @@
 
 ## Unreleased — source foundation
 
+- TASK-002-K adds a [two-series IAEA register](documentation/IAEA_HIERARCHY.md) from official IAEA sources. Store 185 entries, retain 35 repeat subject references and order verified editions by series level. Retire the external discovery command and preserve the historical data.
+
 - Add a separate, bounded local encoder and an append-only PostgreSQL controller log. [Recover an interrupted run](documentation/WORKER_RECOVERY.md) with two restored buckets, a new database and a worker-only environment. No provider client or rental was enabled.
 
 - Freeze two matching Crossref reads, reconcile the pilot and import a versioned discovery set. Add [bounded uploads, folder and HTTPS checks and private token measurement](documentation/ACQUISITION.md). No full text or model permission follows from discovery.

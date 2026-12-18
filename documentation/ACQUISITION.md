@@ -1,6 +1,8 @@
 # Discover publications and prepare permitted inputs
 
-## What the inventory measures
+Use the [official IAEA register](IAEA_HIERARCHY.md) for all active IAEA publication decisions. The earlier inventory below is retained only for reproducing historical checks. Its flags have no priority or coverage meaning for the current corpus.
+
+## Historical inventory
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
@@ -32,7 +34,7 @@ python -m infrastructure.discovery --summary
 python -m infrastructure.discovery --find "safety case"
 ```
 
-Apply migrations 0001 through 0019 after a backup. With the CATALOGUE login in ESKU_CATALOGUE_DSN, use the following commands to register and query the separate DOI snapshot. The SOURCE and READER grants are independent.
+Apply migrations 0001 through 0020 after a backup. With the CATALOGUE login in ESKU_CATALOGUE_DSN, use the following commands to register and query the separate DOI snapshot. The SOURCE and READER grants are independent.
 
 ```sh
 python -m infrastructure.discovery --register
@@ -41,12 +43,7 @@ python -m infrastructure.discovery --find-doi "9789201045164"
 
 Registration of the local catalogue copy inserted 1,506 records and then zero on replay. The database retained the existing 18 reviewed ISBN records, with zero approved files, full texts and knowledge atoms. A separate integration test restored and verified the discovery set and detected an altered field.
 
-Only an operator should enable a public metadata refresh. Select a new output directory. The previous snapshot remains available if a page is incomplete or the count changes. The command contacts the fixed Crossref registry only. It does not visit a publisher link. Add `--use-system-network` only for a trusted HTTPS proxy and system trust roots. Review differences before registering anything. A missing DOI does not withdraw an archived document.
-
-```sh
-python -m scripts.refresh_discovery --allow-crossref-metadata --previous data/iaea/crossref-2026-12-18 --output local-data/discovery-next
-python -m infrastructure.discovery --directory local-data/discovery-next --compare-with data/iaea/crossref-2026-12-18
-```
+The external refresh CLI was retired. Use the official IAEA register for new work.
 
 ## Check an exact file
 

@@ -17,18 +17,19 @@ All stages retain the complete ESKU architecture and the NROKS application scope
 
 ## Execution order for digital publications
 
-The stage numbers identify acceptance gates. A subtask can start when its own inputs and its parent start dependencies are ready. Stage 3 can start after the foundation. It still requires Stage 2 for completion. This lets a search expose a missing paragraph or wrong source line while the parser is being built. All 95 requirement IDs retain their owners and acceptance criteria.
+The stage numbers identify acceptance gates. A subtask can start when its own inputs and its parent start dependencies are ready. Stage 3 can start after the foundation. It still requires Stage 2 for completion. This lets a search expose a missing paragraph or wrong source line while the parser is being built. All 95 prior requirements retain their owners and acceptance criteria. REQ-DOC-009 adds IAEA-only selection and ordering for the first two series.
 
 | Order | Task | Dependency and benefit |
 |---|---|---|
 | 1 | 002-C, 003-A | Build a reversible reading order over native PDF evidence. Verify it with literal phrase retrieval before adding models. |
-| 2 | 002-D, 002-E | [Batch priority and restart](documentation/PDF_BATCH.md) passed with self-authored files. All 18 IAEA editions lack a recorded file permission. Resume 002-E when an exact edition is cleared. |
+| 2 | 002-D, 002-E | [Batch priority and restart](documentation/PDF_BATCH.md) passed with self-authored files. The 24 verified ISBNs in the active two-series register lack a recorded file permission. Resume 002-E when an exact edition is cleared. |
 | 3 | 002-F, 003-B | [Revision impact](documentation/PDF_REVISIONS.md) and the [24-query retrieval baseline](evaluation/RETRIEVAL.md) passed on self-authored inputs. Keep the original query set and its misses for comparison. |
 | 4 | 002-G | [PDF structure and format tests](documentation/STRUCTURE.md) passed on local examples. The two reading profiles preserve the original coordinates. DOCX, HTML and XML use element anchors. |
 | 5 | 003-C | [Paired local retrieval and restart](documentation/SEMANTIC.md) measured on a separate authorized development sample. |
 | 5a | 002-H | [Discovery, intake and preflight](documentation/ACQUISITION.md) passed for the supported routes. The additional records are bibliographic candidates only. |
 | 5b | 003-E1 | [Offline replacement and recovery](documentation/WORKER_RECOVERY.md) passed with a CPU encoder. Keep independent source, database and checkpoint backups. |
-| 5c | 002-K, 003-E2, 003-D | Reconcile publisher lists, missing identifiers and languages. Test portable backup and simulated shutdown. Evaluate entailment and scope separately from retrieval. |
+| 5c | 002-K | The [official IAEA register](documentation/IAEA_HIERARCHY.md) orders 136 safety standards and 49 nuclear security publications. Retain other series separately. |
+| 5c.1 | 002-L, 003-E2, 003-D | Check the IAEA acquisition basis for SF-1, then the seven GSR parts. Use the IAEA site exclusively. Keep the NSS track separate. Test portable backup and simulated shutdown. Evaluate entailment and scope separately from retrieval. |
 | 5d | 003-E3 | When resources and processing locations are authorized, verify cross-host recovery, GPU quality, termination and actual costs. No automated rental. |
 | 6 | 002-J, 002-I | Route missing text to review. Use OCR only where required. Obtain independent evaluation of the supported layouts and formats before accepting the document stage. |
 

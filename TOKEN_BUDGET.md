@@ -53,3 +53,7 @@ TASK-002-H measured 248 input tokens including special tokens for 18 numbered te
 ## Controller recovery on 2026-12-18
 
 The [offline CPU test](documentation/WORKER_RECOVERY.md) used 111, 112 and 25 input tokens for the three committed outputs. The independent reference used 248 more. A final replay computed zero inputs. This is the accounting for one measured experiment. The controller charged the simulated upper bound of 18,000 millionths of USD per attempt at 360,000 millionths per hour and 180 seconds per attempt. The 54,000 total is a test ceiling. Actual external charges and paid authorization remained zero. Counters persist per job across invocation windows. Separate limits apply to issued tokens, attempts, retry count, elapsed time and price. Provider billing, storage, transfer, idle costs and shared budgets still need a separate check.
+
+## IAEA hierarchy review on 2026-12-18
+
+TASK-002-K reconciled bibliographic records locally and checked the official English resources by HTTP headers. No IAEA publication entered the model pipeline. The 185 publications and 681 language listings are not token counts. Retain separate edition and permission checks before measuring any future workload or scheduling paid infrastructure.

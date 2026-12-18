@@ -12,7 +12,7 @@ NROKS is an independent research initiative. It is not an official product or in
 
 **Current status** — The local Stage 1 foundation checks are complete. Stage 2 has a citation catalogue and an [authorized PDF importer](documentation/PDF_IMPORT.md) tested with self-authored documents. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. The [batch importer](documentation/PDF_BATCH.md) ranks approved files and resumes after an interruption. The [structured readers](documentation/STRUCTURE.md) link table cells to their PDF evidence and preserve original locations in DOCX, HTML and XML. The [hybrid retrieval experiment](documentation/SEMANTIC.md) compares 24 queries on a separate authorized sample and verifies restart after a lost acknowledgment. The [offline recovery test](documentation/WORKER_RECOVERY.md) restores a separate database and two buckets before continuing in a fresh CPU environment. The [paragraph search](documentation/PDF_READING.md) retrieves exact evidence from authorized digital PDFs. The [revision check](documentation/PDF_REVISIONS.md) tracks changed scope and evidence. Superseded passages require an explicit historical search. The [continuous checks](documentation/FOUNDATION_CHECKS.md#continuous-integration) exercise six services, including recovery after interruption. An [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact relationship versions and their evidence.
 
-**Corpus status at 2026-12-18** — The [IAEA catalogue](documentation/IAEA_CATALOGUE.md) contains 18 verified publication references with links to the official PDFs. There are zero full texts and zero claims extracted from these IAEA editions. The separate [discovery inventory](documentation/ACQUISITION.md) reconciles 1,506 Crossref records with these 18 by ISBN, title and year. Its 1,518 searchable entries include 44 for review. This is a partial inventory. Search by title, series, code, DOI or ISBN. The [concept map](https://nroks.aliakgoz.chatgpt.site/) remains a separate curated demonstration. [Project state](PROJECT_STATE.md#iaea-coverage)
+**IAEA coverage on 2026-12-18** — Search the [IAEA hierarchy](documentation/IAEA_HIERARCHY.md) by publication code, subject or title. The IAEA lists 136 Safety Standards and 49 Nuclear Security Series publications in the two series reviewed. There are 184 English PDF links and one entry available on request. This register contains metadata only. There are zero ingested IAEA full texts and zero extracted claims. The [original pilot](documentation/IAEA_CATALOGUE.md) and [concept map](https://nroks.aliakgoz.chatgpt.site/) retain their separate scopes. [Project state](PROJECT_STATE.md#iaea-coverage)
 
 ## Start with these files
 
@@ -25,11 +25,12 @@ NROKS is an independent research initiative. It is not an official product or in
 | REQUIREMENTS.md | Requirement register with permanent IDs and acceptance criteria |
 | TRACEABILITY_MATRIX.md | Links from requirements to implementation and test evidence |
 | documentation/BASELINE_AUDIT.md | Baseline coverage, host inventory and compatibility findings |
+| documentation/IAEA_HIERARCHY.md | Active IAEA series, source evidence, order, exclusions and search |
 | documentation/IAEA_CATALOGUE.md | Pilot publication links, metadata search, reuse limits and import procedure |
 | documentation/STRUCTURE.md | Search PDF cells with their headings and import DOCX, HTML and XML |
 | documentation/PDF_REVISIONS.md | Compare an approved pair, record supersession and inspect affected evidence |
 | evaluation/RETRIEVAL.md | Reproduce 24 development queries and inspect false matches and omissions |
-| documentation/PDF_BATCH.md | Check all 18 editions under the designated login and retry a local batch safely |
+| documentation/PDF_BATCH.md | Check the active ISBN subset or the 18 pilot editions under the designated login and retry a local batch safely |
 | documentation/PDF_READING.md | Check paragraph order, inspect original lines and run an authorized literal search |
 | documentation/PDF_IMPORT.md | Install the native reader, approve a file and find the exact evidence |
 | documentation/SOURCE_ARCHIVE.md | Original storage, source access and cross-store restore |

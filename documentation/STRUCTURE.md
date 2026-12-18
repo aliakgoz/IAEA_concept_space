@@ -1,6 +1,6 @@
 # Locate structured evidence
 
-Apply migrations 0001 through 0019 in order with the [local service setup](FOUNDATION_CHECKS.md). Back up PostgreSQL, original objects and service roles first. These checks use self-authored documents. No IAEA edition was imported. Neither decoder uses OCR, an AI model, a browser or a remote document service.
+Apply migrations 0001 through 0020 in order with the [local service setup](FOUNDATION_CHECKS.md). Back up PostgreSQL, original objects and service roles first. These checks use self-authored documents. No IAEA edition was imported. Neither decoder uses OCR, an AI model, a browser or a remote document service.
 
 ## Search a PDF table
 

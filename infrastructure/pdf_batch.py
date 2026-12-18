@@ -20,6 +20,7 @@ from pydantic import SecretStr
 from core.knowledge_model.bibliography import Citation
 from core.knowledge_model.source import Permission, SourceIntegrityError
 from core.source_traceability.archive import OriginalStore, SourceAccessDenied
+from infrastructure.iaea_hierarchy import citations, hierarchy
 from infrastructure.pdf_import import _import_checked
 from infrastructure.pdf_parser import PdfLimits
 from infrastructure.postgresql.services import Service, ServiceDatabase
@@ -128,7 +129,15 @@ def readiness(
                 ))
     editions = (Edition(row, policy.rank(row.publisher), tuple(sorted(files, key=lambda f: f.revision_id)))
                 for row, files in entries.values())
-    return tuple(sorted(editions, key=lambda e: (e.priority, e.citation.code.casefold(), e.citation.isbn)))
+    # Only exact, verified editions receive a series position. Issuer tiers still apply first.
+    rank = {row.id: (i, row) for i, row in enumerate(citations(hierarchy()))}
+
+    def key(edition):
+        row = edition.citation
+        index, known = rank.get(row.id, (len(rank), None))
+        return (edition.priority, index if known == row else len(rank), row.code.casefold(), row.isbn)
+
+    return tuple(sorted(editions, key=key))
 
 
 @dataclass(frozen=True)
@@ -208,11 +217,12 @@ def import_batch(
     return tuple(results)
 
 
-def pilot_report(database: ServiceDatabase, priorities: Priorities | None = None) -> dict:
-    expected = {row.id: row for row in pilot()}
+def pilot_report(database: ServiceDatabase, priorities: Priorities | None = None, *, active=False) -> dict:
+    expected = {row.id: row for row in (citations(hierarchy()) if active else pilot())}
     rows = readiness(database, expected, priorities)
     if {row.citation.id: row.citation for row in rows} != expected:
-        raise SourceIntegrityError("Register and verify the complete pilot before reporting")
+        group = "hierarchy" if active else "pilot"
+        raise SourceIntegrityError(f"Register and verify the complete {group} before reporting")
     return {
         "notice": NOTICE, "edition_count": len(rows), "counts": dict(Counter(e.state for e in rows)),
         "editions": [
@@ -226,11 +236,13 @@ def pilot_report(database: ServiceDatabase, priorities: Priorities | None = None
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Check IAEA pilot readiness for the current importer")
-    parser.add_argument("--pilot", action="store_true", required=True)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--pilot", action="store_true")
+    group.add_argument("--hierarchy", action="store_true", help="Report the verified ISBN subset in IAEA order")
     parser.add_argument("--policy", type=Path, default=POLICY)
     args = parser.parse_args()
     database = ServiceDatabase(SecretStr(os.environ["ESKU_SOURCE_DSN"]))
-    print(json.dumps(pilot_report(database, Priorities.load(args.policy)), indent=2))
+    print(json.dumps(pilot_report(database, Priorities.load(args.policy), active=args.hierarchy), indent=2))
 
 
 if __name__ == "__main__":

@@ -61,7 +61,7 @@ _GRANTS = {
     ),
     Service.BUDGET_ADMIN: ("SELECT, INSERT (id, record) ON esku.external_budget",),
     Service.CATALOGUE: (
-        "SELECT, INSERT ON esku.public_citation",
+        "SELECT, INSERT ON esku.public_citation, esku.series_register",
         "SELECT, INSERT ON esku.discovery_set, esku.discovery_record, esku.discovery_observation",
     ),
     Service.CONTROLLER: (

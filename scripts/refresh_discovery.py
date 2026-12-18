@@ -1,16 +1,10 @@
-"""Opt-in Crossref public metadata poll. No publisher link is followed."""
+"""Legacy pagination tests only. No live third-party discovery CLI."""
 
-import argparse
 import json
-import os
-import ssl
 import time
 from datetime import UTC, datetime
-from pathlib import Path
 
-import httpx
-
-from infrastructure.discovery import SOURCE, compare, freeze, from_crossref, snapshot
+from infrastructure.discovery import SOURCE, freeze, from_crossref
 
 
 def _page(client, cursor, size):
@@ -52,22 +46,7 @@ def refresh(client, directory, *, size=250, page_limit=100, delay=2):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--previous", type=Path, required=True)
-    parser.add_argument("--allow-crossref-metadata", action="store_true", required=True)
-    parser.add_argument("--use-system-network", action="store_true", help="Use configured proxy and trust roots")
-    args = parser.parse_args()
-    old = snapshot(args.previous)[1]
-    network = {}
-    if args.use_system_network:
-        network = {"verify": ssl.create_default_context(),
-                   "proxy": os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")}
-    with httpx.Client(follow_redirects=False, trust_env=False, timeout=60, **network,
-                      headers={"User-Agent": "NROKS-metadata/1 (https://github.com/aliakgoz/IAEA_concept_space)",
-                               "Accept-Encoding": "identity"}) as client:
-        info = refresh(client, args.output)
-    print(json.dumps(dict(**info, changes=compare(old, snapshot(args.output)[1])), indent=2))
+    raise SystemExit("External refresh retired. Use python -m infrastructure.iaea_hierarchy --summary")
 
 
 if __name__ == "__main__":

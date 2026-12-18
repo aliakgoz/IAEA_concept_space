@@ -33,7 +33,7 @@ The command creates disposable service instances. It does not use a production c
 
 ## Use the controller
 
-Back up the structured store, roles and versioned objects. Apply migrations 0001 through 0019. Provision a CONTROLLER login, an independent READER for authorized revisions and private object clients. The controller login can insert and inspect only its own plans, attempts and receipts. It cannot read source records. The trusted application checks the reader's current grant, file rights, status, bytes and reading order. Use separate storage for originals and results. Never give either client or the database credentials to the encoder.
+Back up the structured store, roles and versioned objects. Apply migrations 0001 through 0020. Provision a CONTROLLER login, an independent READER for authorized revisions and private object clients. The controller login can insert and inspect only its own plans, attempts and receipts. It cannot read source records. The trusted application checks the reader's current grant, file rights, status, bytes and reading order. Use separate storage for originals and results. Never give either client or the database credentials to the encoder.
 
 The [internal entry point](../infrastructure/embedding_controller.py) accepts a revision with approved, numbered paragraphs. An operator supplies job_id once and keeps it in durable configuration. Keep the revision, controller and reader principals, model profile, code, limits and batch size fixed. The following names refer to trusted configuration. All amounts in this example are simulated.
 

@@ -4,7 +4,7 @@ A file import creates an immutable revision. It never selects the applicable pub
 
 ## Preview the evidence
 
-Apply migrations 0001 through 0019. Use the [approved PDF importer](PDF_IMPORT.md) for each file. Grant the same reader access to both revisions. Use the READER account and a read-only original store. No AI or OCR runs.
+Apply migrations 0001 through 0020. Use the [approved PDF importer](PDF_IMPORT.md) for each file. Grant the same reader access to both revisions. Use the READER account and a read-only original store. No AI or OCR runs.
 
 ```python
 from infrastructure.pdf_revisions import compare_pdf

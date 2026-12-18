@@ -1,5 +1,7 @@
 # IAEA publication catalogue
 
+This page preserves the original 18-edition pilot. Use the [IAEA hierarchy](IAEA_HIERARCHY.md) for current coverage, publication selection and order.
+
 The pilot contains 18 English-language editions. Each linked code opens the publisher's PDF. NROKS holds the bibliographic facts only. As of 2026-12-17 there are **18 citations, zero imported full texts and zero extracted claims from these publications**.
 
 The first 12 entries cover the initial safety and waste management selection. The other six complete the references in the [concept map](https://nroks.aliakgoz.chatgpt.site/). No endorsement or official interpretation is implied.
@@ -29,7 +31,7 @@ The [extended inventory](ACQUISITION.md) keeps these 18 verified references sepa
 
 ## Search and registration
 
-Use migrations 0001 through 0019 and the [service setup](FOUNDATION_CHECKS.md#database-access). Set `ESKU_CATALOGUE_DSN` privately for a CATALOGUE login. The first command reads the [reviewed batch](../data/iaea/publications.jsonl) and registers all entries in one PostgreSQL transaction. A repeat inserts zero new records. An edition conflict rolls back the entire transaction.
+Use migrations 0001 through 0020 and the [service setup](FOUNDATION_CHECKS.md#database-access). Set `ESKU_CATALOGUE_DSN` privately for a CATALOGUE login. The first command reads the [reviewed batch](../data/iaea/publications.jsonl) and registers all entries in one PostgreSQL transaction. A repeat inserts zero new records. An edition conflict rolls back the entire transaction.
 
 ```sh
 python -m infrastructure.publications --import-pilot
