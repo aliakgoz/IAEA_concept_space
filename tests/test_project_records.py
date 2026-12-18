@@ -87,7 +87,7 @@ def test_ready_queue_preserves_stage_gates_and_visible_blockers():
     plan = json.loads(_read("TASK_QUEUE.json"))
     stage = {item["id"]: item for item in plan["tasks"]}
     result = inspect_plan(plan)
-    assert result["ready"][:3] == ["TASK-002-M", "TASK-003-E2", "TASK-003-D"]
+    assert result["ready"][:3] == ["TASK-003-E2", "TASK-003-D", "TASK-002-N"]
     steps = {item["id"]: item for s in stage.values() for item in s.get("subtasks", [])}
     assert set(steps["TASK-003-C"]["dependencies"]) == {"TASK-002-F", "TASK-003-B"}
     assert steps["TASK-003-C"]["status"] == "completed" and steps["TASK-003-C"]["evidence"]
@@ -113,6 +113,8 @@ def test_ready_queue_preserves_stage_gates_and_visible_blockers():
         assert work[task]["status"] == "completed" and work[task]["evidence"]
         assert task not in result["blocked"] and task not in result["ready"]
     assert work["TASK-002-M"]["dependencies"] == ["TASK-002-L", "TASK-002-E"]
+    assert work["TASK-002-M"]["status"] == "completed" and work["TASK-002-M"]["evidence"]
+    assert work["TASK-002-N"]["dependencies"] == ["TASK-002-M"]
     assert stage["TASK-003"]["completion_dependencies"] == ["TASK-002"]
     assert stage["TASK-003"]["subtasks"][0]["dependencies"] == ["TASK-002-C"]
     assert len(_table_rows("REQUIREMENTS.md")) >= 96

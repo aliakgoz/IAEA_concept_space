@@ -2,6 +2,8 @@
 
 This run used the [IAEA published register](IAEA_HIERARCHY.md), the IAEA English collection and IAEA publication links. This public project stores only the [identity manifest](../data/iaea/hierarchy-2026-12-18/english-files.jsonl), test results and code. Keep originals, searchable derivatives, credentials, reader grants and private receipts out of version control.
 
+This section documents the initial run. See the [guide follow-up](GUIDE_REVIEW.md) for the extended manifest and latest checks.
+
 ## Scope and evidence
 
 The IAEA [publication rules](https://www.iaea.org/publications/rights-and-permissions) describe personal downloads and copies, separate third-party rights, and licensing and attribution for AI applications. [NUCLEUS terms](https://nucleus.iaea.org/Pages/Others/Terms-Of-Use.aspx) also reserve specific material restrictions. This run was limited to private reference and literal navigation. The operator recorded local collection only for the reviewed files with copying enabled. There was no grant for AI, remote model use or redistribution. No GPU, inference, OCR, upload to a model, publication of the originals or generation of knowledge atoms occurred.
@@ -21,7 +23,7 @@ The ISBN field is the reviewed bibliographic identifier. SF-1 uses ISBN-10. The 
 
 ## Verification and recovery
 
-Use the locked application environment. The first command lists the file manifest. The second checks original bytes in a trusted, private directory with names 01.pdf through 19.pdf in manifest order.
+Use the locked application environment. The first command lists the file manifest. The second checks original bytes in a trusted, private directory with names 01.pdf through 26.pdf (01–19 for this initial run) in manifest order.
 
 ```sh
 python -m infrastructure.iaea_files
@@ -39,6 +41,6 @@ Neither command contacts a publisher or changes data. An unavailable or changed 
 
 The separate private lookup compares Docling, Poppler and MuPDF on the same page. A term needs two matching readers. The index records English words of 2–64 letters and physical page numbers, without page text or word order. Search checks that all terms occur on the same page. It does not enforce adjacency, interpret tables or support numerical claims.
 
-There were 168,675 term-page pairs on 1,619 pages. The initial review flagged 96 pages with no confirmed tokens, high reader disagreement, an empty reader or replacement symbols. Of the 79 pages with no confirmed tokens, 53 rendered entirely white at 144 dpi. Keep the others for review. A page with no searchable words can contain meaningful graphics or symbols. Twelve pages still have replacement symbols in the primary native layer. Preserve this evidence and inspect the original for important results. Continue with TASK-002-M.
+There were 168,675 term-page pairs on 1,619 pages. The initial review flagged 96 pages with no confirmed tokens, high reader disagreement, an empty reader or replacement symbols. Of the 79 pages with no confirmed tokens, 53 rendered entirely white at 144 dpi. Keep the others for review. A page with no searchable words can contain meaningful graphics or symbols. Twelve pages still have replacement symbols in the primary native layer. Preserve this evidence and inspect the original for important results. TASK-002-M reviewed these flags.
 
 The local measurement used Poppler 26.05.0 and MuPDF through PyMuPDF 1.26.6 as independent checks. They are outside the production dependency locks. CI verifies the reader and consensus logic using self-authored fixtures and metadata. It makes no live publication requests.

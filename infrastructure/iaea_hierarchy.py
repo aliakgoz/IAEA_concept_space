@@ -21,7 +21,7 @@ from infrastructure.postgresql.services import Service, ServiceDatabase
 from infrastructure.publications import IAEA_BATCH, pilot, register
 
 DIRECTORY = IAEA_BATCH.parent / "hierarchy-2026-12-18"
-DIGEST = "af537a7b052c3d1c045a06331e1673785de1684ce7c2a46e54104588f02c4905"
+DIGEST = "06158fe553c105eee2a7294676c3279c1d631fb9be72dd692f5235197c971e2c"
 EXCEPTIONS = "a21c9671154f2ddf77523ceea9d3c253a1b89bcaf4247b43e88d99c1beb796e6"
 ISSUER = "International Atomic Energy Agency"
 STATUS = "https://nucleus.iaea.org/sites/committees/Policy%20Documents/status.pdf"
@@ -161,7 +161,7 @@ def citations(rows: tuple[Publication, ...]) -> tuple[Citation, ...]:
                 raise SourceIntegrityError("Conflict with reviewed edition")
             item = original
         result.append(item)
-    if len(result) != 24 or len({c.id for c in result}) != len(result):
+    if len(result) != 29 or len({c.id for c in result}) != len(result):
         raise SourceIntegrityError("Incomplete ISBN reconciliation")
     return tuple(result)
 
@@ -196,7 +196,7 @@ def main() -> None:
     rows = hierarchy()
     result = dict(status=STATUS, portal=PORTAL, digest=DIGEST, publications=len(rows), levels=LEVELS,
                   english_pdf_links=sum(bool(r.links["en"]) for r in rows), isbn_citations=len(citations(rows)),
-                  full_texts_imported=0)
+                  full_texts_imported=0, scope="catalogue_only")
     if args.find is not None:
         needle = args.find.strip().casefold()
         if not needle or len(needle) > 256:

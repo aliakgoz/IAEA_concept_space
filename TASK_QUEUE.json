@@ -418,13 +418,24 @@
         {
           "id": "TASK-002-M",
           "title": "Continue through the IAEA safety guides and audit the 96 flagged pages",
-          "status": "ready",
+          "status": "completed",
           "priority": 81,
           "dependencies": [
             "TASK-002-L",
             "TASK-002-E"
           ],
-          "acceptance": "Start with current guides in reviewed portal order. Confirm the exact English editions from IAEA sites, preserving supersession and file-level restrictions. Audit the 96 flagged physical pages separately for no words, unresolved symbols, layout and reader disagreement. Retain the unmodified originals. Test literal and whole-word searches and preserve the current restart and private storage controls. Keep the separate NSS track aligned with its own levels."
+          "acceptance": "Start with current guides in reviewed portal order. Confirm the exact English editions from IAEA sites, preserving supersession and file-level restrictions. Audit the 96 flagged physical pages separately for no words, unresolved symbols, layout and reader disagreement. Retain the unmodified originals. Test literal and whole-word searches and preserve the current restart and private storage controls. Keep the separate NSS track aligned with its own levels.",
+          "evidence": "2026-12-18. Checked seven official guide files, the original 96 flags and 32 new flags. Held two definition diagrams. Recovered 23 files, 259 literal results and a 259-result whole-word sample on the same host. See documentation/GUIDE_REVIEW.md."
+        },
+        {
+          "id": "TASK-002-N",
+          "title": "Continue the two IAEA guide sequences and resolve the two definition diagrams",
+          "status": "ready",
+          "priority": 77,
+          "dependencies": [
+            "TASK-002-M"
+          ],
+          "acceptance": "Resume Safety Guides at GSG-5 and Nuclear Security Implementing Guides at NSS No. 8-G (Rev. 1). Keep reviewed editions and exclusions in IAEA order. Review each new English file and page flag. Verify the diagram labels, branches and scope on SSR-2/1 (Rev. 1) physical page 89 and SSR-3 physical page 143 against original images. Retain the observed symbols and source boxes. Keep them on hold until independently checked."
         }
       ]
     },

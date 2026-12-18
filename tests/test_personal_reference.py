@@ -14,8 +14,8 @@ from infrastructure.postgresql.services import Service
 
 def test_personal_review_is_bounded_and_passive(tmp_path):
     rows = reviewed_files()
-    assert (len(rows), sum(r.pages for r in rows)) == (19, 1946)
-    assert sum(r.pages for r in rows if r.copy_allowed) == 1698
+    assert (len(rows), sum(r.pages for r in rows)) == (26, 2754)
+    assert sum(r.pages for r in rows if r.copy_allowed) == 2506
     assert {r.code for r in rows if not r.copy_allowed} == {"SSR-1", "SSR-4", "NSS No. 20"}
     assert len({r.url for r in rows}) == len(rows)
     assert all(match_file(r.original) == r for r in rows)

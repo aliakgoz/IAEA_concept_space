@@ -23,7 +23,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-DOC-002 | 4.1 | 2 | Provide upload, batch import, directory and authorized external monitoring. | Integration tests for each acquisition route. | Verified |
 | REQ-DOC-003 | 4.2 | 2 | Identify duplicates with hashes and record document/revision metadata and rights. | Duplicate and metadata tests. | Verified |
 | REQ-DOC-004 | 4.3 | 2 | Parse document structure, tables, figures, equations, footnotes and references; OCR when necessary. | Expert-reviewed parser fixture comparison. | Partial |
-| REQ-DOC-005 | 4.3 | 2 | Store exact text, reading order, page, paragraph, coordinates, offsets and parent section. | Source anchor accuracy checks. | Partial |
+| REQ-DOC-005 | 4.3 | 2 | Store exact text, reading order, page, paragraph, coordinates, offsets and parent section. | Source anchor accuracy checks and a file-specific hold for flagged layouts. | Partial |
 | REQ-DOC-006 | 4.4 | 2 | Detect revision differences and reprocess affected information only. | Diff and unchanged-fragment regression tests. | Verified |
 | REQ-DOC-007 | 4.4 | 2 | Preserve previous revisions and historical applicability. | Historical citation remains valid after supersession. | Verified |
 | REQ-SEM-001 | 6.1 | 3 | Generate versioned dense, sparse and supported multi-vector embeddings locally by default. | Vector generation and version checks. | Verified |

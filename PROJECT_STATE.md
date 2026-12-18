@@ -19,7 +19,7 @@
 - TASK-002-F adds [revision history and selective comparison](documentation/PDF_REVISIONS.md). Four approved test editions produced zero new proposals for a layout change, one for a modal change and four for a change of applicability. Confirmed historical access after database restore.
 - TASK-003-B adds a [24-query development baseline](evaluation/RETRIEVAL.md). Correct passages stayed at 13 of 17 after numeric checks removed three extra matches. Four paraphrases remain unresolved. The prior checkpoint passed 159 local tests.
 - TASK-002-G adds [structured PDF evidence and DOCX, HTML and XML imports](documentation/STRUCTURE.md). Both PDF drawing orders matched 34 source positions. Each of the three other formats retained the same four Turkish blocks, element paths and original bytes. All 189 local tests passed without skips. Independent review remains open.
-- Stage 2 has eight verified requirements and two partial requirements. Stage 3 has an early search implementation and still needs Stage 2 before acceptance. Run `python -m scripts.check_plan` for the next steps. TASK-002-M has the highest ready priority. TASK-003-E2 retains portable backup and shutdown checks. TASK-003-E3 needs authorized infrastructure. TASK-002-E and L passed for the personal reference scope. [Task queue](TASK_QUEUE.json) · [Draft pull request](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
+- Stage 2 has eight verified requirements and two partial requirements. Stage 3 has an early search implementation and still needs Stage 2 before acceptance. Run `python -m scripts.check_plan` for the next steps. TASK-003-E2 has the highest ready priority for portable backup and shutdown checks. Follow with TASK-003-D and TASK-002-N. TASK-003-E3 needs authorized infrastructure. TASK-002-E and L passed for the personal reference scope. [Task queue](TASK_QUEUE.json) · [Draft pull request](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
 
 - TASK-003-C completed the [CPU development benchmark](documentation/SEMANTIC.md) with real local models and an interrupted process. Retrieval reached 16 of 16 positive top hits. A score-only cutoff still selected five of eight unsupported controls. No claim was accepted. No GPU or cloud service was used.
 
@@ -29,7 +29,11 @@
 
 ## IAEA coverage
 
-TASK-002-L and E passed in a [private local reference run](documentation/PERSONAL_REFERENCE.md). All eight SF and GSR editions entered first. The two series yielded 19 file identities and 16 private imports. These have 1,698 physical pages, 79,101 native lines and 65,032 reading blocks. Remain cautious on 96 flagged pages. Restoring the database and restarting private storage recovered all 180 sampled search results. No IAEA model jobs, atoms or public text exports were created.
+TASK-002-M checked the [first guides and 128 page flags](documentation/GUIDE_REVIEW.md). The current two-series snapshot has 185 publications and 29 ISBNs. Of 26 exact English files, 23 entered the private collection with 2,506 pages. Three remain view-only. A local copy of the stopped object store and a restored database reproduced 259 sampled literal results and all 23 file identities. This is a source test. No IAEA concept or paragraph association has been accepted.
+
+### Initial private reference check
+
+TASK-002-L and E passed in a [private local reference run](documentation/PERSONAL_REFERENCE.md). All eight SF and GSR editions entered first. The two series yielded 19 file identities and 16 private imports. These have 1,698 physical pages, 79,101 native lines and 65,032 reading blocks. The initial screening flagged 96 pages. Restoring the database and restarting private storage recovered all 180 sampled search results. No IAEA model jobs, atoms or public text exports were created.
 
 ### Earlier catalogue-only checks
 

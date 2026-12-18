@@ -4,7 +4,7 @@ NROKS is an independent research initiative. It is not an official product or in
 
 ## Check current series
 
-Apply migrations through 0020 and [register the two IAEA series](IAEA_HIERARCHY.md). With the SOURCE login run `python -m infrastructure.pdf_batch --hierarchy`. This checks the 24 verified ISBN records in series order. The complete register remains searchable without any file grant.
+Apply migrations through 0020 and [register the two IAEA series](IAEA_HIERARCHY.md). With the SOURCE login run `python -m infrastructure.pdf_batch --hierarchy`. This checks the 29 verified ISBN records in series order. The complete register remains searchable without any file grant.
 
 ## Check the pilot
 

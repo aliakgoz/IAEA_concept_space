@@ -36,7 +36,7 @@ The 213 electronic entries include 16 sections and appendices of SSG-26 (Rev. 1)
 
 Use status headings for titles unless the IAEA publication indicates a correction. The electronic title resolves variants for GSG-11, GSG-14, SSG-21, SSG-45, SSG-81, SSR-4, NSS Nos 13, 20 and 45-T. Retain the register wording for SSG-63 and NSS No. 34-T. Use the English collection title for WS-G-5.1. Preserve the existing ISBN citations unchanged. Use the printed edition ISBN where checked, separately from digital edition identifiers. For NSS No. 14 use the [IAEA catalogue](https://www-pub.iaea.org/PublicationsCatalogue/SubjectBrochures/NS-Brochure-Web.pdf#page=24) instead of the misprinted ISBN prefix.
 
-Seventeen of the original 18 pilot citations belong to the two series. TECDOC-1814 remains a separate citation. The added ISBN records cover SSR-1, SSR-2/2 (Rev. 1), SSR-3, SSR-4, SSR-6 (Rev. 2) and NSS Nos 14 and 15. Other entries remain fully searchable without an inferred ISBN. Historical DOI discovery is inactive and contributes no identifiers, membership or priorities here.
+Seventeen of the original 18 pilot citations belong to the two series. TECDOC-1814 remains a separate citation. The added ISBN records cover SSR-1, SSR-2/2 (Rev. 1), SSR-3, SSR-4, SSR-6 (Rev. 2) and NSS Nos 14 and 15. The [first guides](GUIDE_REVIEW.md) add verified ISBNs for GS-G-2.1, GS-G-3.5, GSG-1, GSG-2 and NSS No. 2-G (Rev. 1). Other entries remain fully searchable without an inferred ISBN. Historical DOI discovery is inactive and contributes no identifiers, membership or priorities here.
 
 ## Reproduce and check
 
@@ -55,6 +55,6 @@ python -m infrastructure.iaea_hierarchy --register
 python -m infrastructure.pdf_batch --hierarchy
 ```
 
-Migration 0020 keeps immutable register rows separate from ISBN citations and file permissions. Registration verifies digests and content in one transaction. On an upgraded pilot copy the first run added 185 register rows and seven ISBN citations. A second run added zero. A fresh catalogue receives all 24 in-scope ISBN citations. Tests cover rollback on a conflicting row, withheld files and reversed manifests. See [the tests](../tests/test_iaea_hierarchy.py).
+Migration 0020 keeps immutable register rows separate from ISBN citations and file permissions. Registration verifies digests and content in one transaction. On an upgraded pilot copy the first run added 185 register rows and seven ISBN citations. A second run added zero. The guide update retained the earlier version in the database and added five ISBNs. A fresh catalogue now receives all 29 in-scope ISBN citations. Tests cover rollback on a conflicting row, withheld files and reversed manifests. See [the tests](../tests/test_iaea_hierarchy.py).
 
 For the next edition retain the old register. Repeat the official checks in a new directory and compare full codes, page references, subjects, language and portal links. Review replacements, missing entries and new links before updating the pinned digests and tests. Preserve historic citations. Never infer file collection, model use, external processing or redistribution rights from a catalogue link. See the [separate personal reference check](PERSONAL_REFERENCE.md) starting with SF-1. File-specific review precedes any [import](PDF_IMPORT.md).

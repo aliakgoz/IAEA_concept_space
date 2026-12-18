@@ -29,11 +29,11 @@ The stage numbers identify acceptance gates. A subtask can start when its own in
 | 5a | 002-H | [Discovery, intake and preflight](documentation/ACQUISITION.md) passed for the supported routes. The additional records are bibliographic candidates only. |
 | 5b | 003-E1 | [Offline replacement and recovery](documentation/WORKER_RECOVERY.md) passed with a CPU encoder. Keep independent source, database and checkpoint backups. |
 | 5c | 002-K | The [official IAEA register](documentation/IAEA_HIERARCHY.md) orders 136 safety standards and 49 nuclear security publications. Retain other series separately. |
-| 5c.1 | 002-L, 003-E2, 003-D | [Private file review](documentation/PERSONAL_REFERENCE.md) and restart passed for the first eligible IAEA publications. Use only IAEA sources for the guide series in TASK-002-M. Test portable backup and simulated shutdown. Evaluate entailment and scope separately from retrieval. |
+| 5c.1 | 002-L, 003-E2, 003-D | [Private file review](documentation/PERSONAL_REFERENCE.md) and restart passed for the first eligible IAEA publications. TASK-002-M [checked the first seven guides](documentation/GUIDE_REVIEW.md). Test portable backup and simulated shutdown. Evaluate entailment and scope separately from retrieval. |
 | 5d | 003-E3 | When resources and processing locations are authorized, verify cross-host recovery, GPU quality, termination and actual costs. No automated rental. |
 | 6 | 002-J, 002-I | Route missing text to review. Use OCR only where required. Obtain independent evaluation of the supported layouts and formats before accepting the document stage. |
 
-Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. Review the 96 flagged pages and continue in guide order. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
+Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. Start TASK-003-E2, then TASK-003-D. Use TASK-002-N to continue in official IAEA guide order and verify diagram structure. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
 
 ## Working method
 

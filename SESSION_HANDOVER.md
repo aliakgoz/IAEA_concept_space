@@ -33,13 +33,13 @@ TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 001
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-002-M. Audit the 96 flagged pages and proceed in current IAEA Safety Guide order. Use only official IAEA sites. Keep view-only files outside extraction. Use a fresh rights and file review for every new edition.
-3. Prepare TASK-003-E2 offline. Verify independent storage restore, stale ledger checks, permission reconciliation, provider cost accounting and simulated termination. Keep the GPU pilot in TASK-003-E3 blocked without resources and approval. Keep all deployment and spending off. Do not send the literal fixture to a model.
-4. TASK-002-E passed for controlled private search. Keep TASK-003-D for negative controls. Retain TASK-002-I and J for independent evaluation and missing text.
+2. Start TASK-003-E2. The fresh database and stopped object-store copy used in TASK-002-M shared one host. No independent provisioning or provider shutdown was tested.
+3. Test separate store provisioning, stale state, permission and cost reconciliation, and provider shutdown offline. Keep TASK-003-E3 blocked pending its prerequisites.
+4. Keep TASK-003-D for scope and negative controls. Continue TASK-002-N at GSG-5 and NSS No. 8-G (Rev. 1), using only IAEA sources. Check the two definition diagrams. Keep TASK-002-I and J for independent evaluation and missing text.
 
 ## Personal reference checkpoint
 
-Read [the private run evidence](documentation/PERSONAL_REFERENCE.md) before continuing. The 19 fingerprints and copy flags are portable. Store actual files, grants and search indexes privately. A restored database recovered all 16 imports and all 180 sampled matches. Keep the 96 page flags and distinguish whole-word searches from substrings. A private storage checkpoint is separate from the repository. No IAEA publication was used for AI or published.
+Read [the guide review](documentation/GUIDE_REVIEW.md) and [initial private run](documentation/PERSONAL_REFERENCE.md). Current scope is 26 file identities and 23 imports. The page screen covers all 128 flagged pages and holds two damaged definition diagrams. Keep private originals, derived text, grants and indexes outside Git. The personal run created no semantic candidates or model requests.
 
 ## IAEA hierarchy checkpoint
 
