@@ -2,6 +2,8 @@
 
 ## Unreleased — source foundation
 
+- Add a separate, bounded local encoder and an append-only PostgreSQL controller log. [Recover an interrupted run](documentation/WORKER_RECOVERY.md) with two restored buckets, a new database and a worker-only environment. No provider client or rental was enabled.
+
 - Freeze two matching Crossref reads, reconcile the pilot and import a versioned discovery set. Add [bounded uploads, folder and HTTPS checks and private token measurement](documentation/ACQUISITION.md). No full text or model permission follows from discovery.
 
 - Compare local BGE-M3 retrieval with literal search. Record the errors of the cross-encoder on negative controls. Add an opt-in CPU benchmark, a separate CUDA profile, and versioned batch recovery tests. [Results and scope](documentation/SEMANTIC.md)

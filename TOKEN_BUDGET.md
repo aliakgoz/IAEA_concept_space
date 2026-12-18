@@ -49,3 +49,7 @@ The paired benchmark used 493 encoder tokens and 2,921 pair tokens, excluding pa
 ## Preflight on 2026-12-18
 
 TASK-002-H measured 248 input tokens including special tokens for 18 numbered test paragraphs, without padding, queries or model inference. [Workload record](evaluation/workload_v1.json). No publisher full text was tokenized. For approved workloads, report exclusions and overlength spans. Do not extrapolate this synthetic rate to 1,518 inventory entries. Public metadata refresh used no model budget. The paid dispatch allowance remains zero.
+
+## Controller recovery on 2026-12-18
+
+The [offline CPU test](documentation/WORKER_RECOVERY.md) used 111, 112 and 25 input tokens for the three committed outputs. The independent reference used 248 more. A final replay computed zero inputs. This is the accounting for one measured experiment. The controller charged the simulated upper bound of 18,000 millionths of USD per attempt at 360,000 millionths per hour and 180 seconds per attempt. The 54,000 total is a test ceiling. Actual external charges and paid authorization remained zero. Counters persist per job across invocation windows. Separate limits apply to issued tokens, attempts, retry count, elapsed time and price. Provider billing, storage, transfer, idle costs and shared budgets still need a separate check.

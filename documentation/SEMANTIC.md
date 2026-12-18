@@ -50,12 +50,12 @@ A separate experimental profile uses requirements-semantic-gpu.lock in place of 
 
 ## Restart boundary
 
-The [batch iterator](../infrastructure/embedding_checkpoint.py) runs on a trusted controller. Use a private, versioned S3-compatible checkpoint bucket separate from source objects. Verify conditional writes, checksums, version IDs and restoration with the actual endpoint first. A model-only remote worker protocol is still required. Never give the rental host general database or bucket credentials.
+The [batch iterator](../infrastructure/embedding_checkpoint.py) runs on a trusted controller. Use a private, versioned S3-compatible checkpoint bucket separate from source objects. Verify conditional writes, checksums, version IDs and restoration with the actual endpoint first. The [local controller](WORKER_RECOVERY.md) now runs a separate encoder process. A remote protocol is still required. Never give the rental host general database or bucket credentials.
 
 - Keep the source manifest, revision ID, model and device profile, reading order and batch size fixed. A different model or evidence path has a different key. A controller can set max_new to a small count to pause between writes or zero to audit existing work.
 - Save complete FP32 batches with the execution record and SHA-256. Re-read each object before accepting it. Recheck the grant before reading a batch, before inference, before committing, and before returning a result. The trusted store must protect metadata and payloads from replacement. Checksums alone do not defend against a malicious writer.
 - In the local process test, the first process exited with code 73 after storing eight results and before the write returned. A fresh model reused eight and evaluated ten. Three object versions covered 18 paragraphs. Each dense, sparse and token result matched a fresh run with absolute tolerance 0.00001 and NumPy relative tolerance 0.0000001. Other checks cover corrupt storage, withdrawal, paused runs and incompatible versions.
-- A lost store, concurrent workers, a different physical machine, cloud credentials, replication, cost shutdown and recovery of all later processing stages remain untested. A single uncommitted batch per serial worker can require recomputation. Retain independent, encrypted, tested backups of source objects, checkpoints, manifests and the PostgreSQL log. Derived indexes can be rebuilt.
+- The follow-up test restores into a separate database and buckets on this host. The new controller rejects concurrent starts on a revision. Loss of a physical host, provider credentials, replication, provider shutdown and recovery of all later processing stages remain untested. A single uncommitted batch per serial worker can require recomputation. Retain independent, encrypted, tested backups of source objects, checkpoints, manifests and the PostgreSQL log. Derived indexes can be rebuilt.
 
 ## Before renting capacity
 

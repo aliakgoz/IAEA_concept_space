@@ -1,24 +1,19 @@
 """Interruptible embedding batches for a trusted controller and a private, versioned S3 store."""
 
 import hashlib
-import json
 from base64 import b64encode
 from contextlib import closing
 from dataclasses import dataclass
-from struct import pack, unpack_from
 from uuid import UUID
 
-import numpy as np
 from botocore.exceptions import ClientError
 
 from core.knowledge_model.execution import ModelExecution
 from core.knowledge_model.source import SourceIntegrityError
 from core.knowledge_model.structure import PROFILE
-from infrastructure.bge import MAX_TOKENS, Representation, digest
+from infrastructure.bge import digest
+from infrastructure.embedding_format import MAX_BYTES, SCHEMA, decode, serialize
 from infrastructure.hybrid_search import approved_passages, recheck
-
-SCHEMA = "embedding-shard/1"
-MAX_BYTES = 36 * 1024**2
 
 
 @dataclass(frozen=True)
@@ -28,52 +23,7 @@ class Receipt:
     version_id: str
     count: int
     reused: bool
-
-
-def _serialize(identity, rows, version, execution):
-    manifest = dict(identity=identity, version=version, schema=SCHEMA,
-                    execution=execution.model_dump(mode="json"), rows=[])
-    arrays = []
-    for vector in rows:
-        if (vector.version != version or vector.dense.shape != (1024,)
-                or vector.tokens.shape != (len(vector.tokens), 1024)
-                or not 0 < len(vector.tokens) < MAX_TOKENS
-                or vector.dense.dtype != np.float32 or vector.tokens.dtype != np.float32):
-            raise SourceIntegrityError("Wrong embedding profile")
-        manifest["rows"].append([len(vector.tokens), sorted(vector.sparse.items())])
-        arrays.extend(v.astype("<f4", copy=False).tobytes() for v in (vector.dense, vector.tokens))
-    header = json.dumps(manifest, allow_nan=False, separators=(",", ":")).encode()
-    return pack("<I", len(header)) + header + b"".join(arrays)
-
-
-def _decode(raw, identity, version, count, inputs):
-    if not 4 <= len(raw) <= MAX_BYTES:
-        raise SourceIntegrityError("Invalid shard length")
-    offset = 4 + unpack_from("<I", raw)[0]
-    if not 4 < offset <= min(len(raw), 1024**2):
-        raise SourceIntegrityError("Invalid shard header")
-    manifest = json.loads(raw[4:offset])
-    execution = ModelExecution.model_validate_json(json.dumps(manifest["execution"]))
-    if (manifest["identity"] != identity or manifest["schema"] != SCHEMA
-            or manifest["version"] != version or len(manifest["rows"]) != count
-            or execution.configuration_version != version or execution.input_refs != (inputs,)
-            or execution.outcome.value != "succeeded"):
-        raise SourceIntegrityError("Mismatched shard")
-    rows = []
-    for length, weights in manifest["rows"]:
-        if (type(length) is not int or not 0 < length < MAX_TOKENS or not weights
-                or len(weights) > MAX_TOKENS or len(dict(weights)) != len(weights)
-                or any(type(t) is not int or t < 4 or not np.isfinite(w) or w <= 0 for t, w in weights)):
-            raise SourceIntegrityError("Invalid representation")
-        size = (1 + length) * 1024
-        values = np.frombuffer(raw, "<f4", size, offset).reshape(-1, 1024)
-        if not np.allclose(np.linalg.norm(values, axis=1), 1, atol=1e-5):
-            raise SourceIntegrityError("Invalid vector norm")
-        rows.append(Representation(version, values[0], dict(weights), values[1:]))
-        offset += size * 4
-    if offset != len(raw):
-        raise SourceIntegrityError("Trailing data")
-    return rows
+    execution: ModelExecution
 
 
 class EmbeddingShards:
@@ -98,8 +48,8 @@ class EmbeddingShards:
         checksum = hashlib.sha256(raw).hexdigest()
         if checksum != response["Metadata"].get("sha256") or len(raw) != response["ContentLength"]:
             raise SourceIntegrityError("Damaged checkpoint")
-        vectors = _decode(raw, identity, version, count, inputs)
-        return Receipt(key, checksum, response["VersionId"], count, reused), vectors
+        execution, vectors = decode(raw, identity, version, count, inputs)
+        return Receipt(key, checksum, response["VersionId"], count, reused, execution), vectors
 
     def segment(self, revision: UUID, entries, model, authorize, *, read_only=False):
         if not 1 <= len(entries) <= 16:
@@ -117,8 +67,8 @@ class EmbeddingShards:
             return existing
         authorize()
         vectors = model.encode(texts)
-        raw = _serialize(identity, vectors, model.version, model.executions[-1])
-        _decode(raw, identity, model.version, len(entries), inputs)
+        raw = serialize(identity, vectors, model.version, model.executions[-1])
+        decode(raw, identity, model.version, len(entries), inputs)
         checksum = hashlib.sha256(raw)
         authorize()
         raced = False

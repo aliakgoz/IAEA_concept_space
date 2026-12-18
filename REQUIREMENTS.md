@@ -42,11 +42,11 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ONT-005 | 7.4, 23 | 7 | Label new applications as hypotheses until technical assessment. | Review and UI status tests. | Pending |
 | REQ-AI-001 | 9.2, 17 | 3 | Implement deterministic, local embedding, economical LLM and advanced reasoning tiers. | Router test covers each tier and structured outputs. | Pending |
 | REQ-AI-002 | 9.2, 17 | 6 | Implement interchangeable model adapters and routing by cost, privacy, complexity and quality. | Provider substitution, escalation and local-only tests. | Pending |
-| REQ-AI-003 | 9.1 | 3 | Use permanent external memory and task-specific source context. | Restart and evidence retrieval tests without conversation history. | Pending |
+| REQ-AI-003 | 9.1 | 3 | Use permanent external memory and task-specific source context. | Restart and evidence retrieval tests without conversation history. | Partial |
 | REQ-TKN-001 | 9.4 | 1 | Implement basic persistent budget ledger with external spend disabled until authorized. | Unauthorized cost attempt rejected. | Verified |
 | REQ-TKN-002 | 9.4 | 6 | Control provider/model/time/request/concurrency limits and billable token categories. | Limit enforcement tests for each category. | Partial |
 | REQ-TKN-003 | 9.4 | 6 | Reserve and reconcile token/cost budgets atomically, including retries and uncertain outcomes. | Concurrent budget and failure tests. | Verified |
-| REQ-TKN-004 | 9.4 | 6 | Separate interactive/background pools, persistent deferral, batch and local processing. | Budget exhaustion and resumption tests. | Pending |
+| REQ-TKN-004 | 9.4 | 6 | Separate interactive/background pools, persistent deferral, batch and local processing. | Budget exhaustion and resumption tests. | Partial |
 | REQ-TKN-005 | 9.1, 9.4 | 6 | Split oversized tasks and store intermediate results without source loss. | Long-input regression and context ceiling tests. | Pending |
 | REQ-TKN-006 | 9.4 | 6 | Cache by input/model/prompt/config/permissions and invalidate affected results. | Cache reuse and invalidation tests. | Pending |
 | REQ-WFL-001 | 8, 9.5 | 1 | Establish Temporal durable workflow infrastructure and task identity. | Restart smoke test and duplicate prevention. | Verified |
@@ -97,5 +97,5 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-SEC-005 | App A; MASTER_PROMPT.md §18 | 3 | Keep imported text as data and stop it from authorizing tool or external actions. | Tests verify document text cannot grant permissions or trigger tool calls or external dispatch. | Partial |
 | REQ-SEC-006 | App A | 1 | Default database and service roles to least privilege. | Permission tests verify that each role has only the access needed for its operations. | Verified |
 | REQ-WFL-007 | 9.5; MASTER_PROMPT.md §12 | 1 | Persist job identity, context, input/output references, dependencies, resource estimates, priority, completion criteria, status and retry policy. | A restart test recovers the job and its metadata. | Verified |
-| REQ-PER-003 | 18 | 9 | Allocate compute to available hardware and provide a CPU fallback where suitable. | Measured model/worker runs verify hardware allocation and supported CPU fallback. | Pending |
+| REQ-PER-003 | 18 | 9 | Allocate compute to available hardware and provide a CPU fallback where suitable. | Measured model/worker runs verify hardware allocation and supported CPU fallback. | Partial |
 | REQ-VAL-005 | 15, 23; PROJECT_SCOPE.md | 4 | Preserve source authority and applicability when assessing similarities across jurisdictions. | Cross-source cases preserve distinct obligations and do not infer regulatory equivalence from similarity. | Pending |

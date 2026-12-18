@@ -29,7 +29,7 @@ The [extended inventory](ACQUISITION.md) keeps these 18 verified references sepa
 
 ## Search and registration
 
-Use migrations 0001 through 0018 and the [service setup](FOUNDATION_CHECKS.md#database-access). Set `ESKU_CATALOGUE_DSN` privately for a CATALOGUE login. The first command reads the [reviewed batch](../data/iaea/publications.jsonl) and registers all entries in one PostgreSQL transaction. A repeat inserts zero new records. An edition conflict rolls back the entire transaction.
+Use migrations 0001 through 0019 and the [service setup](FOUNDATION_CHECKS.md#database-access). Set `ESKU_CATALOGUE_DSN` privately for a CATALOGUE login. The first command reads the [reviewed batch](../data/iaea/publications.jsonl) and registers all entries in one PostgreSQL transaction. A repeat inserts zero new records. An edition conflict rolls back the entire transaction.
 
 ```sh
 python -m infrastructure.publications --import-pilot

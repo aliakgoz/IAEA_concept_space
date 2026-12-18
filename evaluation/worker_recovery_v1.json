@@ -1,0 +1,197 @@
+{
+  "profile": "embedding-recovery/1",
+  "restored_worker_only": true,
+  "worker_code": "47cbbd92ba553aaa36210d5f394ab0f4da6473759763cc88e9381da4f5974acf",
+  "source": "7bda22544e5984b7a6b3d59d142ddcce0cd6e369fe9324e3ae5d1b18007dcb12",
+  "revision": "e6b5047d-6a03-53ab-b488-97fc134401f0",
+  "device": "cpu",
+  "reference_device": "cpu",
+  "model_manifest": "07dfae1911d2f7009f9177cf8cfdddfaece8b1a113b1136f88d61d10ef442271",
+  "embedding_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84",
+  "limits": {
+    "batch_size": 8,
+    "batch_seconds": 180,
+    "attempts_per_batch": 2,
+    "attempts": 3,
+    "tokens": 248,
+    "max_rate": 360000,
+    "cap": 54000,
+    "overhead": 0
+  },
+  "price_basis": "simulation only",
+  "actual_external_charge_usd": 0,
+  "before": {
+    "state": "paused",
+    "total": 18,
+    "confirmed": 8,
+    "reused": 0,
+    "computed": 8,
+    "attempts": 1,
+    "issued_tokens": 111,
+    "reserved_micros": 18000,
+    "external_cost_micros": 0
+  },
+  "exit_code": 73,
+  "attempts_at_exit": 2,
+  "receipts_at_exit": 1,
+  "objects_at_exit": 2,
+  "resumed": {
+    "state": "complete",
+    "total": 18,
+    "confirmed": 18,
+    "reused": 16,
+    "computed": 2,
+    "attempts": 3,
+    "issued_tokens": 248,
+    "reserved_micros": 54000,
+    "external_cost_micros": 0
+  },
+  "replay": {
+    "state": "complete",
+    "total": 18,
+    "confirmed": 18,
+    "reused": 18,
+    "computed": 0,
+    "attempts": 3,
+    "issued_tokens": 248,
+    "reserved_micros": 54000,
+    "external_cost_micros": 0
+  },
+  "verified_anchors": 18,
+  "restored_objects": 3,
+  "rtol": 1e-07,
+  "atol": 1e-05,
+  "maximum_absolute_error": {
+    "dense": 0.0,
+    "sparse": 0.0,
+    "tokens": 0.0
+  },
+  "elapsed_seconds": {
+    "first": 6.298,
+    "interruption": 7.934,
+    "restore": 0.334,
+    "resumed": 7.139
+  },
+  "executions": [
+    {
+      "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-18T11:12:37.439811+00:00",
+      "cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "tokens": {
+        "input_tokens": 111,
+        "total_tokens": 111,
+        "output_tokens": 0,
+        "cached_input_tokens": null,
+        "other_billable_tokens": null
+      },
+      "outcome": "succeeded",
+      "provider": "local/cpu",
+      "input_refs": [
+        "393f90b0348022d2c7521827cac0fa45ef61dc53e54ac9f6e30a8119e2352324"
+      ],
+      "model_name": "BAAI/bge-m3",
+      "started_at": "2026-12-18T11:12:37.439811Z",
+      "finished_at": "2026-12-18T11:12:39.685334Z",
+      "output_refs": [
+        "ef4b9768524c6ce7421ab4f92d8bfd4789755df379d1113a184240ff4f78464c"
+      ],
+      "recorded_at": "2026-12-18T11:12:39.685334Z",
+      "model_version": "5617a9f61b028005a4858fdac845db406aefb181",
+      "prompt_version": null,
+      "reservation_id": null,
+      "configuration_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84"
+    },
+    {
+      "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-18T11:12:45.018271+00:00",
+      "cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "tokens": {
+        "input_tokens": 112,
+        "total_tokens": 112,
+        "output_tokens": 0,
+        "cached_input_tokens": null,
+        "other_billable_tokens": null
+      },
+      "outcome": "succeeded",
+      "provider": "local/cpu",
+      "input_refs": [
+        "72d970de9f8e9b04fc568d13306069d90371a81251ec5e7f77e8aefd866d3a45"
+      ],
+      "model_name": "BAAI/bge-m3",
+      "started_at": "2026-12-18T11:12:45.018271Z",
+      "finished_at": "2026-12-18T11:12:47.927881Z",
+      "output_refs": [
+        "5ac16e860de4e5a36d2af6dff73654a7c290232523ad1abf1195aad30b5f6537"
+      ],
+      "recorded_at": "2026-12-18T11:12:47.927881Z",
+      "model_version": "5617a9f61b028005a4858fdac845db406aefb181",
+      "prompt_version": null,
+      "reservation_id": null,
+      "configuration_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84"
+    },
+    {
+      "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-18T11:12:52.107656+00:00",
+      "cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "tokens": {
+        "input_tokens": 25,
+        "total_tokens": 25,
+        "output_tokens": 0,
+        "cached_input_tokens": null,
+        "other_billable_tokens": null
+      },
+      "outcome": "succeeded",
+      "provider": "local/cpu",
+      "input_refs": [
+        "1e739352cff98fc888e77aa7a7f3d49892e65d21e87c3c1b7b389f2becfb51cc"
+      ],
+      "model_name": "BAAI/bge-m3",
+      "started_at": "2026-12-18T11:12:52.107656Z",
+      "finished_at": "2026-12-18T11:12:55.112333Z",
+      "output_refs": [
+        "b512dc66f0c2a982e429fcc33acf6b1db4ccd8b8fe5bdadd6b6ae836f7aab029"
+      ],
+      "recorded_at": "2026-12-18T11:12:55.112333Z",
+      "model_version": "5617a9f61b028005a4858fdac845db406aefb181",
+      "prompt_version": null,
+      "reservation_id": null,
+      "configuration_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84"
+    }
+  ],
+  "reference_execution": {
+    "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-18T11:13:01.353488+00:00",
+    "reservation_id": null,
+    "provider": "local/cpu",
+    "model_name": "BAAI/bge-m3",
+    "model_version": "5617a9f61b028005a4858fdac845db406aefb181",
+    "configuration_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84",
+    "prompt_version": null,
+    "started_at": "2026-12-18T11:13:01.353488Z",
+    "recorded_at": "2026-12-18T11:13:05.040576Z",
+    "finished_at": "2026-12-18T11:13:05.040576Z",
+    "outcome": "succeeded",
+    "input_refs": [
+      "a26e284cc13a3f6d39fb366e6d24be58a42cc4429bfb32ca132e3c5dce0f7c5f"
+    ],
+    "output_refs": [
+      "446dd7ea0bfe8d009a49766d00314f63e4cbf8348eee0acaedd334aa5251536f"
+    ],
+    "tokens": {
+      "input_tokens": 248,
+      "output_tokens": 0,
+      "cached_input_tokens": null,
+      "other_billable_tokens": null,
+      "total_tokens": 248
+    },
+    "cost": {
+      "amount": "0",
+      "currency": "USD"
+    }
+  }
+}

@@ -24,6 +24,7 @@ class Service(StrEnum):
     INDEXER = "indexer"
     GRAPH_READER = "graph_reader"
     CATALOGUE = "catalogue"
+    CONTROLLER = "controller"
 
 
 # Only fixed statements are used. Role names are always quoted as identifiers.
@@ -62,6 +63,13 @@ _GRANTS = {
     Service.CATALOGUE: (
         "SELECT, INSERT ON esku.public_citation",
         "SELECT, INSERT ON esku.discovery_set, esku.discovery_record, esku.discovery_observation",
+    ),
+    Service.CONTROLLER: (
+        "SELECT, INSERT (owner_id, job_id, revision_id, reader_id, specification) ON esku.embedding_plan",
+        "SELECT, INSERT (owner_id, job_id, ordinal, ticket, token_count, reserve_micros, terms) "
+        "ON esku.embedding_attempt",
+        "SELECT, INSERT (owner_id, job_id, ordinal, object_key, sha256, version_id, entries, run) "
+        "ON esku.embedding_receipt",
     ),
     Service.GRAPH_READER: ("SELECT ON esku.projection_event",),
     Service.INDEXER: (

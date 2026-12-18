@@ -33,9 +33,15 @@ TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 001
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-003-E with a disposable local controller, scoped worker access and recovery across clean environments. Test quantity, price, expiry and idle shutdown limits. Keep all deployment and spending off. Do not send the literal fixture to a model.
-3. Continue TASK-002-K. Compare the [current snapshot](documentation/ACQUISITION.md) against publisher registers, cover missing DOI records and resolve languages and the flagged rows. Keep the original pilot and historical snapshots. Compare every proposed change before registration.
+2. Continue TASK-002-K. Compare the [current snapshot](documentation/ACQUISITION.md) against publisher registers, cover missing DOI records and resolve languages and the flagged rows. Keep the original pilot and historical snapshots. Compare every proposed change before registration.
+3. Prepare TASK-003-E2 offline. Verify independent storage restore, stale ledger checks, permission reconciliation, provider cost accounting and simulated termination. Keep the GPU pilot in TASK-003-E3 blocked without resources and approval. Keep all deployment and spending off. Do not send the literal fixture to a model.
 4. Return to TASK-002-E as soon as one exact IAEA original and its permissions are ready. Use TASK-003-D to investigate the five negative failures. Keep TASK-002-I and TASK-002-J open for independent layout evaluation and missing text.
+
+## Local controller checkpoint
+
+TASK-003-E1. The [recovery guide](documentation/WORKER_RECOVERY.md) documents migration 0019, the new CONTROLLER role, the encoder profile and the opt-in experiment. Two CPU measurements in separate interpreter environments matched the same output fingerprints. An interrupted controller with two writes and one receipt recovered 16 paragraphs and computed the last two. A final audit reused all 18. A clean worker interpreter had no PostgreSQL, MinIO, Neo4j, Qdrant, Redis or Temporal client. No second host was used. The [result](evaluation/worker_recovery_v1.json) covers only the local CPU experiment.
+
+The prior 203-test local suite ran before the change. A focused run passed 37 tests for worker isolation, storage recovery, limits, access, intake and retrieval. The database upgrade on an isolated copy retained all 18 citations and 1,506 DOI entries with zero original revisions and model permissions. Use the draft branch push check for final full-suite results.
 
 ## Acquisition checkpoint
 

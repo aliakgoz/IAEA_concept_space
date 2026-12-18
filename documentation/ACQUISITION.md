@@ -32,7 +32,7 @@ python -m infrastructure.discovery --summary
 python -m infrastructure.discovery --find "safety case"
 ```
 
-Apply migrations 0001 through 0018 after a backup. With the CATALOGUE login in ESKU_CATALOGUE_DSN, use the following commands to register and query the separate DOI snapshot. The SOURCE and READER grants are independent.
+Apply migrations 0001 through 0019 after a backup. With the CATALOGUE login in ESKU_CATALOGUE_DSN, use the following commands to register and query the separate DOI snapshot. The SOURCE and READER grants are independent.
 
 ```sh
 python -m infrastructure.discovery --register

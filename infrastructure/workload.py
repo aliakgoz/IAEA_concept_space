@@ -35,7 +35,14 @@ class TokenLengths:
 
 def _measure(reader, originals, revision_id, counter):
     source, order = approved_source(reader, originals, revision_id)
+    recheck(reader, revision_id)
+    return measure_source(source, order, counter)
+
+
+def measure_source(source, order, counter):
+    """Measure an already verified local input while its reader grant is current."""
     revision = source.revision
+    revision_id = revision.id
     layout = source.layout
     record = dict(revision=str(revision_id), citation=str(layout.citation_id),
                   publisher=revision.publisher, series=revision.document_series,
@@ -46,7 +53,6 @@ def _measure(reader, originals, revision_id, counter):
                   no_body=list(order.pages_without_body),
                   replacements=layout.quality.replacement_characters,
                   blocks=dict(Counter(b.kind for b in order.blocks)))
-    recheck(reader, revision_id)
     try:
         passages = numbered_passages(source, order)
     except ValueError:

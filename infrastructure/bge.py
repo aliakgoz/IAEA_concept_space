@@ -41,8 +41,10 @@ def digest(value):
 VERSION = digest([MODELS, FILES, RUNTIME, PROFILE, MAX_TOKENS])
 
 
-def verify(root: Path):
+def verify(root: Path, *, encoder_only=False):
     for name, expected in FILES.items():
+        if encoder_only and not name.startswith("encoder/"):
+            continue
         with (root / name).open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
                 raise ValueError(f"Wrong model artifact: {name}")
@@ -98,20 +100,23 @@ def _inputs(tokenizer, texts):
 class LocalBGE:
     """Load one graph at a time. Give each explicit device a distinct embedding version."""
 
-    def __init__(self, root: Path, device: str):
+    def __init__(self, root: Path, device: str, *, encoder_only=False):
         import onnxruntime as ort
         import tokenizers
 
         if (ort.__version__, tokenizers.__version__, np.__version__) != tuple(RUNTIME.values()):
             raise RuntimeError("Unapproved local model runtime")
         self.providers = _providers(device, ort.get_available_providers())
-        verify(root)
+        verify(root, encoder_only=encoder_only)
+        self.encoder_only = encoder_only
         self.root, self.device = root, device
         self.version = digest([VERSION, device])
         self.executions = []
         self._loaded = None
 
     def _load(self, kind):
+        if self.encoder_only and kind != "encoder":
+            raise ValueError("Only the encoder was verified")
         if self._loaded and self._loaded[0] == kind:
             return self._loaded[1:]
         self._loaded = None

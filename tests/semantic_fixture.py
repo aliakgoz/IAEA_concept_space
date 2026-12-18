@@ -4,12 +4,15 @@ from io import BytesIO
 from ssl import create_default_context
 
 import psycopg
+from psycopg import sql
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
+from pydantic import SecretStr
 from qdrant_client import QdrantClient
 
 from evaluation import semantic_reference as ref
 from infrastructure.object_storage.s3 import S3OriginalStore
 from infrastructure.pdf_import import approve_pdf, import_pdf
-from infrastructure.postgresql.services import Service
+from infrastructure.postgresql.services import Service, ServiceDatabase
 from infrastructure.postgresql.source_repository import SourceRepository
 from infrastructure.publications import register
 
@@ -36,3 +39,22 @@ def vectors():
         verify=create_default_context(cafile=os.environ["ESKU_TEST_QDRANT_CA"]),
         trust_env=False, check_compatibility=False,
     )
+
+
+def rebind(service, database):
+    return ServiceDatabase(SecretStr(make_conninfo(
+        service.dsn.get_secret_value(), dbname=conninfo_to_dict(database)["dbname"])))
+
+
+def restore_training(db, source_database, restore_database, request):
+    """Restore this disposable training database and clean up its copied role grants."""
+    roles = db.execute("SELECT login_name FROM esku.service_identity").fetchall()
+    database = restore_database(source_database)
+
+    def release_copy_grants():
+        with psycopg.connect(database, autocommit=True) as copy:
+            for role, in roles:
+                copy.execute(sql.SQL("DROP OWNED BY {}").format(sql.Identifier(role)))
+
+    request.addfinalizer(release_copy_grants)
+    return database
