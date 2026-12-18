@@ -218,7 +218,8 @@ def test_per_file_rollback_and_resume_without_duplicate_objects(admin, service_f
     assert [r.status for r in results] == [Status.IMPORTED, Status.DATABASE_ERROR, Status.IMPORTED]
     for table in ("pdf_layout", "pdf_reading", "outbox_event", "source_section",
                   "source_statement", "source_revision", "source_document"):
-        assert admin.execute(f"SELECT count(*) FROM esku.{table}").fetchone() == (2,), table
+        count = 4 if table == "pdf_reading" else 2
+        assert admin.execute(f"SELECT count(*) FROM esku.{table}").fetchone() == (count,), table
     # Each surviving page has its full span and a line without the printed paragraph number.
     fragments = admin.execute(
         "SELECT revision_id, count(*) FROM esku.plain_text_fragment GROUP BY revision_id"
@@ -231,7 +232,8 @@ def test_per_file_rollback_and_resume_without_duplicate_objects(admin, service_f
     assert opened == {0: 1, 1: 2, 2: 1}
     assert len(s3.list_object_versions(Bucket=bucket)["Versions"]) == 3
     for table in ("pdf_layout", "pdf_reading", "outbox_event", "source_revision"):
-        assert admin.execute(f"SELECT count(*) FROM esku.{table}").fetchone() == (3,)
+        count = 6 if table == "pdf_reading" else 3
+        assert admin.execute(f"SELECT count(*) FROM esku.{table}").fetchone() == (count,)
 
 
 @needs_parser

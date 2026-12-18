@@ -15,6 +15,8 @@ from core.knowledge_model.source import (
 )
 from core.source_traceability.archive import OriginalStore, SourceAccessDenied
 from core.source_traceability.reading import build_order
+from core.knowledge_model.structure import PROFILE as STRUCTURED
+from core.source_traceability.structure import build_structure
 from infrastructure.pdf_parser import PdfLimits, parse_pdf
 from infrastructure.postgresql.records import insert_record, read_record
 from infrastructure.postgresql.services import Service, ServiceDatabase
@@ -68,12 +70,13 @@ def withdraw_pdf(admin: Connection, revision_id: UUID) -> bool:
     ).rowcount == 1
 
 
-def _save_order(db: Connection, source: PdfSource) -> bool:
-    plan = build_order(source)
-    return db.execute(
-        "SELECT esku.save_pdf_reading(%s, %s)",
-        (source.revision.id, Jsonb(plan.model_dump(mode="json"))),
-    ).fetchone()[0]
+def _save_order(db: Connection, source: PdfSource) -> None:
+    for build in (build_order, build_structure):
+        plan = build(source)
+        db.execute(
+            "SELECT esku.save_pdf_reading(%s, %s)",
+            (source.revision.id, Jsonb(plan.model_dump(mode="json"))),
+        )
 
 
 def _persist(db: Connection, document: SourceDocument, source: PdfSource) -> None:
@@ -177,23 +180,26 @@ def _checked_source(row, originals: OriginalStore, revision_id: UUID) -> PdfSour
 
 def read_order(
     database: ServiceDatabase, originals: OriginalStore, revision_id: UUID,
+    *, profile: str = PROFILE,
 ) -> tuple[PdfSource, ReadingOrder]:
     """Resolve the original and check the stored order under one identity and snapshot."""
+    if profile not in (PROFILE, STRUCTURED):
+        raise ValueError("Unknown reading profile")
     with database.connect(Service.READER) as db:
         row = db.execute(
             """SELECT revision::text, layout::text, reading::text
-               FROM esku.reader_pdf_order(%s, %s)""", (revision_id, PROFILE),
+               FROM esku.reader_pdf_order(%s, %s)""", (revision_id, profile),
         ).fetchone()
-    return _checked_order(row, originals, revision_id)
+    return _checked_order(row, originals, revision_id, profile)
 
 
-def _checked_order(row, originals: OriginalStore, revision_id: UUID) -> tuple[PdfSource, ReadingOrder]:
+def _checked_order(row, originals: OriginalStore, revision_id: UUID, profile: str):
     source = _checked_source(row, originals, revision_id)
-    order = build_order(source)
-    # Pre-0013 revisions have no derived row. A reader can derive it without writing.
+    order = build_structure(source) if profile == STRUCTURED else build_order(source)
+    # A legacy revision can lack this profile. Readers derive it without writing.
     if row[2] is not None:
         try:
-            stored = ReadingOrder.model_validate_json(row[2])
+            stored = type(order).model_validate_json(row[2])
         except ValueError:
             raise SourceIntegrityError("Invalid stored PDF order") from None
         if stored != order:

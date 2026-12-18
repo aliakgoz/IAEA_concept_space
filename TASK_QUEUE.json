@@ -246,7 +246,15 @@
         "infrastructure/pdf_revisions.py",
         "infrastructure/postgresql/migrations/0015_pdf_revisions.sql",
         "infrastructure/postgresql/revision_impact.sql",
-        "documentation/PDF_REVISIONS.md"
+        "documentation/PDF_REVISIONS.md",
+        "core/knowledge_model/structure.py",
+        "core/source_traceability/structure.py",
+        "core/knowledge_model/markup.py",
+        "infrastructure/markup_import.py",
+        "infrastructure/markup_worker.py",
+        "infrastructure/postgresql/migrations/0016_pdf_structure.sql",
+        "infrastructure/postgresql/migrations/0017_markup.sql",
+        "documentation/STRUCTURE.md"
       ],
       "test_refs": [
         "tests/test_publications.py",
@@ -255,7 +263,11 @@
         "tests/test_pdf_reading.py",
         "tests/test_pdf_batch.py",
         "evaluation/revision_reference.py",
-        "tests/test_pdf_revisions.py"
+        "tests/test_pdf_revisions.py",
+        "tests/test_pdf_structure.py",
+        "evaluation/structure_reference.py",
+        "tests/test_markup.py",
+        "evaluation/element_reference.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -329,12 +341,13 @@
         {
           "id": "TASK-002-G",
           "title": "Extend native layout coverage and format adapters",
-          "status": "ready",
+          "status": "completed",
           "priority": 84,
           "dependencies": [
             "TASK-002-C"
           ],
-          "acceptance": "Evaluate nested logical sections, tables, figures, footnotes, equations and references. Add DOCX, HTML and XML and verify all supported formats preserve original evidence."
+          "acceptance": "Evaluate nested logical sections, tables, figures, footnotes, equations and references. Add DOCX, HTML and XML and verify all supported formats preserve original evidence.",
+          "evidence": "2026-12-18. Two drawing orders preserved 34 native lines, three section levels, all 12 table values, six header locations, a footnote, an image box, a numbered equation and a reference. Verified cell changes, structural search and historical evidence. HTML, XML and DOCX retained exact originals, element locations and nested sections after import. See documentation/STRUCTURE.md for limits. Independent evaluation remains in TASK-002-I."
         },
         {
           "id": "TASK-002-H",

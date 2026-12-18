@@ -84,7 +84,7 @@ def run() -> None:
         word_cells_content_level=ContentLevel.SKIP,
         line_cells_content_level=ContentLevel.COMPUTE_AND_MATERIALIZE,
         shapes_content_level=ContentLevel.SKIP,
-        bitmaps_content_level=ContentLevel.SKIP,
+        bitmaps_content_level=ContentLevel.COMPUTE_AND_MATERIALIZE,
         include_bitmap_bytes=False,
     )
     result = {
@@ -120,7 +120,14 @@ def run() -> None:
             if box.coord_origin != crop.coord_origin or cell.from_ocr:
                 sys.exit(12)
             lines.append({"text": cell.text, "box": [box.l, box.b, box.r, box.t]})
+        images = []
+        for bitmap in page.bitmap_resources:
+            box = bitmap.rect.to_bounding_box()
+            if box.coord_origin != crop.coord_origin or len(images) >= 256:
+                sys.exit(12)
+            images.append([box.l, box.b, box.r, box.t])
         result["pages"].append({
+            "images": images,
             "number": number, "crop": [crop.l, crop.b, crop.r, crop.t], "lines": lines,
         })
         doc.unload_pages((number, number + 1))

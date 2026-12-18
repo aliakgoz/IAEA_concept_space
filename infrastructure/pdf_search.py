@@ -4,8 +4,9 @@ import re
 from dataclasses import dataclass
 from uuid import UUID
 
-from core.knowledge_model.pdf import PdfAnchor
-from core.knowledge_model.reading import PROFILE
+from core.knowledge_model.pdf import Box, PdfAnchor
+from core.knowledge_model.reading import PROFILE as LEGACY
+from core.knowledge_model.structure import PROFILE, Cell, StructuredOrder
 from core.source_traceability.archive import OriginalStore
 from infrastructure.pdf_import import _checked_order
 from infrastructure.pdf_revisions import RevisionHistory, _history
@@ -19,6 +20,15 @@ class Passage:
     heading: PdfAnchor | None
     lines: tuple[PdfAnchor, ...]
     matched_lines: tuple[PdfAnchor, ...]
+    kind: str
+    sections: tuple[PdfAnchor, ...]
+    cell: Cell | None = None
+    caption: PdfAnchor | None = None
+    column_header: PdfAnchor | None = None
+    row_label: PdfAnchor | None = None
+    image: Box | None = None
+    target: PdfAnchor | None = None
+    notes: tuple[PdfAnchor, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -57,9 +67,16 @@ def _position(text: str, key: str, numeric_boundaries: bool) -> int:
 def search_pdf(
     database: ServiceDatabase, originals: OriginalStore, revision_id: UUID, phrase: str,
     *, number: str | None = None, limit: int = 20, include_superseded: bool = False,
-    numeric_boundaries: bool = True,
+    numeric_boundaries: bool = True, profile: str = PROFILE,
+    kinds: tuple[str, ...] = ("paragraph", "item"),
 ) -> SearchResult:
-    """Find the first literal occurrence per paragraph or list item. Never join blocks."""
+    """Select regions explicitly. Do not concatenate cells, captions or footnotes."""
+    allowed = {"paragraph", "item", "heading"}
+    if profile == PROFILE:
+        allowed.update(("table", "column", "cell", "footnote", "figure", "equation", "reference"))
+    if (profile not in (LEGACY, PROFILE) or type(kinds) is not tuple or not kinds
+            or not all(isinstance(k, str) and k in allowed for k in kinds)):
+        raise ValueError("Invalid reading profile or search region")
     if (type(phrase) is not str or not 1 <= len(phrase) <= 256 or not phrase.strip()
             or "\x00" in phrase or type(limit) is not int or not 1 <= limit <= 100):
         raise ValueError("Supply a phrase of 1 to 256 characters and a limit of 1 to 100")
@@ -71,20 +88,25 @@ def search_pdf(
         row = db.execute(
             """SELECT p.revision::text, p.layout::text, p.reading::text, h.*
                FROM esku.reader_pdf_order(%s, %s) p CROSS JOIN esku.reader_pdf_history(%s) h""",
-            (revision_id, PROFILE, revision_id),
+            (revision_id, profile, revision_id),
         ).fetchone()
     history = _history(row[3:] if row else None)
-    source, order = _checked_order(row, originals, revision_id)
+    source, order = _checked_order(row, originals, revision_id, profile)
     if history.state == "superseded" and not include_superseded:
         return SearchResult(revision_id, source.layout.citation_id, order.profile, (), False,
                             len(order.blocks), order.pages_without_body, history)
     anchors = {a.statement.id: a for a in source.anchors()}
     headings = {b.id: anchors[b.statements[0]] for b in order.blocks if b.kind == "heading"}
+    paths = order.paths() if isinstance(order, StructuredOrder) else {}
+    notes = {}
+    for b in order.blocks:
+        if b.kind == "footnote":
+            notes.setdefault(b.target, []).append(anchors[b.statements[0]])
     key = _key(phrase)
     matches = []
     more = False
     for block in order.blocks:
-        if block.kind not in ("paragraph", "item") or (number is not None and block.number != number):
+        if block.kind not in kinds or (number is not None and block.number != number):
             continue
         lines = tuple(anchors[s] for s in block.statements)
         terms = [_key(source.resolve(line.fragment)) for line in lines]
@@ -101,8 +123,15 @@ def search_pdf(
             if position < first + len(key) and position + len(term) > first:
                 matched.append(line)
             position += len(term) + 1
+        cell = getattr(block, "cell", None)
+        family = paths.get(block.id, (block.heading,) if block.heading else ())
         matches.append(Passage(
-            block.id, block.number, headings.get(block.heading), lines, tuple(matched),
+            block.id, block.number, headings.get(block.heading), lines, tuple(matched), block.kind,
+            tuple(headings[k] for k in family), cell,
+            anchors[cell.caption] if cell else None, anchors[cell.header] if cell else None,
+            anchors[cell.row_label] if cell else None, getattr(block, "image", None),
+            anchors.get(getattr(block, "target", None)),
+            tuple(n for key_id in block.statements for n in notes.get(key_id, ())),
         ))
     return SearchResult(
         source.revision.id, source.layout.citation_id, order.profile, tuple(matches),

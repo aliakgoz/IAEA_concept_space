@@ -4,7 +4,7 @@ Use [the approved native PDF importer](PDF_IMPORT.md) first. A digital PDF with 
 
 ## Read a revision
 
-Install the two Python environments and apply migrations 0001 through 0015. Use a READER login, a read-only object store and the revision UUID from the operator. The same principal and file checks apply to the native PDF, its reading order and phrase search.
+Install the two Python environments and apply migrations 0001 through 0017. Use a READER login, a read-only object store and the revision UUID from the operator. The same principal and file checks apply to the native PDF, its reading order and phrase search.
 
 ```python
 from infrastructure.pdf_import import read_order
@@ -24,11 +24,12 @@ The example phrase comes from the [test sheet](../evaluation/layout_reference.py
 
 Check `result.history.state` before using a passage. Superseded revisions yield no ordinary matches. Use `include_superseded=True` for a deliberate [historical search](PDF_REVISIONS.md#retrieve-historical-evidence). A file with no recorded history has state `unlinked`. The search cannot determine legal authority or regulatory effect.
 
-The result includes at most one occurrence per eligible paragraph or list item. The default limit is 20 results, with an upper bound of 100. A phrase has at most 256 characters. Check `more`, `excluded_blocks` and `pages_without_body` before interpreting an empty result. Headings, margins and unresolved regions do not participate in matching. A separate [catalogue query](IAEA_CATALOGUE.md) searches publication metadata.
+By default, search uses [profile 2](STRUCTURE.md) and returns at most one occurrence per paragraph or list item. Use the explicit profile option to reproduce the original grouping. The default limit is 20 results, with an upper bound of 100. A phrase has at most 256 characters. Check `more`, `excluded_blocks` and `pages_without_body` before interpreting an empty result. Headings and other named regions require explicit selection. Margins and unresolved regions are excluded. A separate [catalogue query](IAEA_CATALOGUE.md) searches publication metadata.
 
 ## Evidence model
 
 - `native-lines/1` retains the original statement and fragment IDs, code-point offsets, boxes and parser order. Physical line numbers use that original order, which may differ from the visual sequence.
+- `reading-order/2` adds [nested heading paths, cells and other named regions](STRUCTURE.md).
 - `reading-order/1` stores ordered statement IDs, block type, heading reference, number, review reason, repeating margins and pages without body text. It never rewrites the original or copies paragraph text into the derived table. A block ID includes the profile, type and ordered statement IDs. Changing the grouping changes the block ID.
 - The algorithm detects repeated headers and footers within the outer 8 percent of a page. A larger text line can mark a heading. A clear gutter separates two left-to-right columns. Within a column, nearby lines with aligned starts and a lower-case continuation can join. A cross-page continuation requires adjacent pages, matching page edges and an unfinished preceding line. There is no join across a page with missing body text.
 - The profile separates recognized list markers. It flags ambiguous numbers, replacement characters, incomplete continuations, split words and likely cell grids. It does not infer a missing word. The thresholds are development heuristics. They need separate evaluation on publisher layouts, mixed writing systems, nested headings and unusual tables. Some tables can resemble flowing text.

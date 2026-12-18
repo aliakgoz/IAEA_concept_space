@@ -10,7 +10,7 @@ The planned initial corpus will use eligible public IAEA publications. Later sou
 
 NROKS is an independent research initiative. It is not an official product or interpretation of any source organization.
 
-**Current status** — The local Stage 1 foundation checks are complete. Stage 2 has a citation catalogue and an [authorized PDF importer](documentation/PDF_IMPORT.md) tested with self-authored documents. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. The [batch importer](documentation/PDF_BATCH.md) ranks approved files and resumes after an interruption. The [paragraph search](documentation/PDF_READING.md) retrieves exact evidence from authorized digital PDFs. The [revision check](documentation/PDF_REVISIONS.md) tracks changed scope and evidence. Superseded passages require an explicit historical search. The [continuous checks](documentation/FOUNDATION_CHECKS.md#continuous-integration) exercise six services, including recovery after interruption. An [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact relationship versions and their evidence.
+**Current status** — The local Stage 1 foundation checks are complete. Stage 2 has a citation catalogue and an [authorized PDF importer](documentation/PDF_IMPORT.md) tested with self-authored documents. Stage 1 stores exact originals and knowledge records, runs durable source verification in Temporal and records authorized budget reservations in PostgreSQL. The [batch importer](documentation/PDF_BATCH.md) ranks approved files and resumes after an interruption. The [structured readers](documentation/STRUCTURE.md) link table cells to their PDF evidence and preserve original locations in DOCX, HTML and XML. The [paragraph search](documentation/PDF_READING.md) retrieves exact evidence from authorized digital PDFs. The [revision check](documentation/PDF_REVISIONS.md) tracks changed scope and evidence. Superseded passages require an explicit historical search. The [continuous checks](documentation/FOUNDATION_CHECKS.md#continuous-integration) exercise six services, including recovery after interruption. An [internal review command](documentation/KNOWLEDGE_RECORDS.md#review-a-relationship-change) compares exact relationship versions and their evidence.
 
 **Corpus status at 2026-12-18** — The [IAEA catalogue](documentation/IAEA_CATALOGUE.md) contains 18 verified publication references with links to the official PDFs. There are zero full texts and zero claims extracted from these IAEA editions. Search the local catalogue by title, series, publication code or ISBN. The [concept map](https://nroks.aliakgoz.chatgpt.site/) remains a separate curated demonstration. [Project state](PROJECT_STATE.md#iaea-coverage)
 
@@ -26,6 +26,7 @@ NROKS is an independent research initiative. It is not an official product or in
 | TRACEABILITY_MATRIX.md | Links from requirements to implementation and test evidence |
 | documentation/BASELINE_AUDIT.md | Baseline coverage, host inventory and compatibility findings |
 | documentation/IAEA_CATALOGUE.md | Pilot publication links, metadata search, reuse limits and import procedure |
+| documentation/STRUCTURE.md | Search PDF cells with their headings and import DOCX, HTML and XML |
 | documentation/PDF_REVISIONS.md | Compare an approved pair, record supersession and inspect affected evidence |
 | evaluation/RETRIEVAL.md | Reproduce 24 development queries and inspect false matches and omissions |
 | documentation/PDF_BATCH.md | Check all 18 editions under the designated login and retry a local batch safely |
@@ -87,6 +88,8 @@ psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0012_pdf_impo
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0013_pdf_reading.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0014_pdf_readiness.sql
 psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0015_pdf_revisions.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0016_pdf_structure.sql
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/postgresql/migrations/0017_markup.sql
 ```
 
 ```python

@@ -9,7 +9,7 @@ from psycopg import Connection
 from psycopg.types.json import Jsonb
 from pydantic import Field
 
-from core.knowledge_model.reading import PROFILE
+from core.knowledge_model.structure import PROFILE
 from core.knowledge_model.records import Label, Record
 from core.knowledge_model.relations import AtomReference
 from core.knowledge_model.source import SourceIntegrityError, SourceRevision
@@ -69,8 +69,8 @@ def _compare(db: Connection, originals: OriginalStore, before: UUID, after: UUID
         raise SourceAccessDenied("Both revisions require active reader access")
     if len({SourceRevision.model_validate_json(row[0]).document_id for row in records.values()}) != 1:
         raise SourceIntegrityError("Revisions must belong to the same document")
-    old = _checked_order(records[before], originals, before)
-    new = _checked_order(records[after], originals, after)
+    old = _checked_order(records[before], originals, before, PROFILE)
+    new = _checked_order(records[after], originals, after, PROFILE)
     return compare_blocks(*old, *new)
 
 

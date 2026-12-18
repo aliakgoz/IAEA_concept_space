@@ -17,7 +17,7 @@ The [worker](../infrastructure/pdf_worker.py) uses [docling-parse 7.29.1](https:
 
 ## Register, import and read
 
-1. Back up the database and original objects. Apply migrations 0001 through 0015. Configure separate [service accounts](FOUNDATION_CHECKS.md#database-access) and a private [original store](SOURCE_ARCHIVE.md). Register a reviewed citation through the catalogue role.
+1. Back up the database and original objects. Apply migrations 0001 through 0017. Configure separate [service accounts](FOUNDATION_CHECKS.md#database-access) and a private [original store](SOURCE_ARCHIVE.md). Register a reviewed citation through the catalogue role.
 2. Obtain a documented basis that covers acquisition, storage and local native text extraction. Verify the edition and obtain the SHA-256 and byte count from a trusted manifest before the importer opens the file. Keep AI processing and redistribution separate. The software cannot establish rights or verify the operator's decision.
 3. In a trusted setup session, use `approve_pdf` with the stored citation UUID, the SOURCE principal UUID, a stable document key and the verified manifest. Keep administrator credentials out of the importer. The citation preserves the publication year and ISBN. Do not invent a publication day or regulatory status.
 

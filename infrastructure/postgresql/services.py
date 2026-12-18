@@ -33,6 +33,8 @@ _GRANTS = {
         "EXECUTE ON FUNCTION esku.pdf_readiness(uuid[])",
         "EXECUTE ON FUNCTION esku.save_pdf_reading(uuid, jsonb)",
         "INSERT ON esku.pdf_layout",
+        "EXECUTE ON FUNCTION esku.source_markup(uuid)",
+        "INSERT ON esku.markup_layout",
         "SELECT, INSERT ON esku.source_document, esku.source_revision, esku.plain_text_fragment, "
         "esku.source_section, esku.source_statement",
         "INSERT (revision_id, event_type) ON esku.outbox_event",
@@ -46,6 +48,7 @@ _GRANTS = {
     ),
     Service.READER: (
         "EXECUTE ON FUNCTION esku.reader_pdf(uuid)",
+        "EXECUTE ON FUNCTION esku.reader_markup(uuid)",
         "EXECUTE ON FUNCTION esku.reader_pdf_order(uuid, text)",
         "EXECUTE ON FUNCTION esku.reader_pdf_history(uuid)",
         "EXECUTE ON FUNCTION esku.reader_original(uuid)",

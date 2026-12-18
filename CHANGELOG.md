@@ -40,6 +40,9 @@
 - Added controlled PDF revision comparison, exact dependency analysis, private replacement records and historical search. Preserved prior applicability and source coordinates after a restore.
 - Froze a 24-query literal baseline. The new numeric boundary check removed three extra matches. Four missed paraphrases remain visible.
 
+- Added a second native PDF reading profile with nested headings, continuous table rows, footnote targets, figure coordinates, equations and references. Extended literal retrieval and revision checks to structured evidence.
+- Added restricted DOCX, HTML and XML imports, exact element anchors and permission checks in migration 0017.
+
 ## 0.2.0 — NROKS project identity
 
 - Defined Nuclear and Radiation Open Knowledge Space (NROKS) as the project and retained ESKU as its underlying architecture.

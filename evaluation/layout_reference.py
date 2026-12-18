@@ -87,7 +87,7 @@ def _scan():
     return b"".join(int(s, 2).to_bytes(3, "big") for s in pixels)
 
 
-def make_document(pages=None):
+def make_document(pages=None, *, figure_pages=()):
     """Generate a small valid PDF with native text and a raster-only page."""
     if pages is None:
         pages = reference_pages()
@@ -108,7 +108,7 @@ def make_document(pages=None):
             stream += b"BT /F1 %d Tf %d %d Td (%s) Tj ET\n" % (
                 line.size, line.x, line.y, text.encode("ascii"),
             )
-        if not lines:
+        if not lines or i + 1 in figure_pages:
             stream += b"q 192 0 0 40 204 200 cm /Im1 Do Q\n"
         objects.extend((
             b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 440] "

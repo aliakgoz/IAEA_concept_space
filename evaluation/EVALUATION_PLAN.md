@@ -5,6 +5,7 @@ The [digital PDF development check](../documentation/PDF_READING.md#development-
 | Test family | Acceptance evidence required |
 |---|---|
 | Document import | Real supported files, duplicates, OCR where required, reading order and source coordinates |
+| Structured evidence | [Development fixtures](../documentation/STRUCTURE.md) cover two drawing orders, three section levels, page-spanning tables, note targets, figures, equations, references and twelve non-PDF anchors. Retain ambiguous examples and validate on a separate permitted set. |
 | Batch import | [Priority, grant isolation, mixed input and restart checks](../documentation/PDF_BATCH.md#verification-on-2026-12-17). Repeat on uploads, directories and authorized external monitoring before accepting those routes. |
 | Revision control | [Digital PDF regression](../documentation/PDF_REVISIONS.md#development-evidence-on-2026-12-18) covers retained evidence, changed obligations, scope, dependent versions and historical retrieval. Extend across formats. |
 | Semantic equivalence | Precision/recall for paraphrases; reject false equivalence due to negation, modality, scope, quantities |

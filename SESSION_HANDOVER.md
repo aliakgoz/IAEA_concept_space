@@ -28,12 +28,14 @@ TASK-002-D adds migration 0014, [issuer priorities, private readiness and restar
 
 TASK-002-F adds migration 0015 and [selective PDF revision comparison](documentation/PDF_REVISIONS.md). Reader grants are separate for each revision. The operator records a reviewed replacement with an immutable report. Affected versions remain available for review. TASK-003-B freezes the [literal retrieval evaluation](evaluation/RETRIEVAL.md), including the original false positives and four paraphrase misses.
 
+TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 0016 preserves the original reading profile and adds a second one. Migration 0017 protects authorized imports for DOCX, HTML and XML. Publisher layouts still need independent evaluation. The HTML test report is a separate local deliverable. No changes were made to the public website.
+
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-002-G. Build a self-authored digital PDF with nested section numbering, a table spanning two pages, captions and footnotes. Record expected parent IDs, cells, headers and coordinates independently of the parser. Keep earlier reading profiles available. Test the effect of a changed heading or cell on search and revision evidence.
-3. Use TASK-002-E for the first eligible IAEA digital PDF when its permissions and exact manifest are recorded. Compare the original with returned evidence before counting a publication. Preserve AI processing and redistribution as separate decisions.
-4. TASK-003-C can now start after TASK-002-F and TASK-003-B. Preserve both literal results and compare authorized matching samples before using any local model. Keep the evaluation rights separate. Include all remaining structures and format adapters in TASK-002-G. Keep independent review, conditional OCR and acquisition routes in the queue.
+2. Begin TASK-003-C. Check available hardware, model licensing and locked dependencies. Prepare a separate self-authored, explicitly model-permitted sample with the same query categories. Do not send the existing literal benchmark to a model. Keep the 24 original queries and scores intact. Compare on the same authorized inputs with version and access filters, including negative controls, quantities and exceptions.
+3. Resume TASK-002-E for an IAEA edition when its exact manifest and permission are recorded. Check the original against each returned passage. Keep collection, model use and redistribution separate.
+4. Continue TASK-002-H for upload and acquisition. Keep TASK-002-J limited to genuinely missing or unusable text. Obtain independent coverage of the supported layouts and formats in TASK-002-I. Include the open cases in KI-027 and KI-028.
 
 ## Retained verification
 
@@ -72,5 +74,8 @@ TASK-002-F adds migration 0015 and [selective PDF revision comparison](documenta
 
 - At TASK-002-F and TASK-003-B the local six-service suite passed 159 tests with no skips. Both environments passed dependency checks. Gitleaks reported no issues and the disposable services stopped. The isolated catalogue copy upgraded to migration 0015. All 18 citations matched, with zero permissions, source revisions, knowledge atoms or outbox events.
 - A four-edition example reproduced changes in layout, modality and application scope. Backup and restore preserved the exact historical lines. The literal reference set contains 24 requests. Before the boundary check three extra results were returned. After the change 13 of 17 expected passages were recovered with no extra matches. No project AI calls or OCR ran.
+
+- At TASK-002-G all 189 local tests passed without skips. The offline catalogue copy upgraded through migration 0017 with all 18 citations and no permits, source revisions, claims or outbox events. Repeated continuation captions at the top margin first lost four data rows. After adjusting only the clearance above repeated headers, the three-page table test retained all six rows and rejected a continuation after intervening prose. All 34 source locations and both PDF drawing orders passed. The DOCX, HTML and XML tests retained all twelve expected Turkish elements. A database restore preserved the separate withdrawal and active grants.
+- No OCR, model or external budget ran. Both dependency checks passed, Gitleaks returned no findings and all disposable services stopped. See [limits and expected outputs](documentation/STRUCTURE.md).
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

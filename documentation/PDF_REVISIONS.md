@@ -4,7 +4,7 @@ A file import creates an immutable revision. It never selects the applicable pub
 
 ## Preview the evidence
 
-Apply migrations 0001 through 0015. Use the [approved PDF importer](PDF_IMPORT.md) for each file. Grant the same reader access to both revisions. Use the READER account and a read-only original store. No AI or OCR runs.
+Apply migrations 0001 through 0017. Use the [approved PDF importer](PDF_IMPORT.md) for each file. Grant the same reader access to both revisions. Use the READER account and a read-only original store. No AI or OCR runs.
 
 ```python
 from infrastructure.pdf_revisions import compare_pdf
@@ -28,6 +28,8 @@ The preview checks both grants before fetching either object. It verifies the or
 | context | Identical text has a different heading, block context or document metadata. Reassess the replacement. |
 | added or removed | No unique counterpart exists. Evaluate eligible additions. Retain historical evidence for removals. |
 | review | The reading order is uncertain or the key is ambiguous. Do not guess an alignment. |
+
+Profile 2 includes [section ancestry, table coordinates and note context](STRUCTURE.md). Changed pictures require inspection even if the caption stayed the same.
 
 The comparison preserves case, punctuation, numeric signs, units and interior spaces. A line boundary contributes one space. A unique paragraph number aligns changes. Unnumbered blocks require a unique exact match of type and text. A renumbered passage can therefore appear as a removal and an addition. The retained mapping is for evidence tracking. It does not transfer an expert decision or prove semantic equivalence.
 

@@ -16,6 +16,8 @@ TASK-002-D limits the batch to 500 entries. It processes one file per transactio
 
 TASK-002-F compares verified reading orders locally. It processes changed clauses with the controlled grammar and records the affected graph versions. Moved or reflowed evidence does not require another extraction. TASK-003-B repeats 24 queries in two literal search modes with at most five returned passages per query. No external model requests, provider reservations or OCR ran. The development fixture disallows AI processing.
 
+TASK-002-G uses two deterministic PDF groupings over the same native statements. It measures bitmap geometry without decoding images for a model. The separate HTML, XML and DOCX worker accepts up to 4 MiB per file and 4096 captured blocks. Each verified read runs locally against one authorized original. No OCR, AI calls or external budget reservations ran.
+
 ## Runtime controls
 
 - Use a common provider/model registry and configured limits for request context, input/output, request rate, concurrency, minute/hour/day/month tokens, and currency cost. Separate interactive and background pools. Track cached and other billable categories when reported.

@@ -345,7 +345,9 @@ def test_restore_keeps_anchors_and_revocation(
         try:
             assert read_pdf(recovered, store, revision.id) == source
             assert read_order(recovered, store, revision.id) == (source, order)
-            assert copy.execute("SELECT count(*) FROM esku.pdf_reading").fetchone() == (1,)
+            assert copy.execute("SELECT profile FROM esku.pdf_reading ORDER BY profile").fetchall() == [
+                ("reading-order/1",), ("reading-order/2",),
+            ]
             anchor = list(source.anchors())[-1]
             assert SourceRepository(copy).get_statement(anchor.statement.id) == anchor.statement
             assert withdraw_pdf(copy, revision.id)

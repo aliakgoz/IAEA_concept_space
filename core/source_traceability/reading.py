@@ -153,23 +153,15 @@ def _can_continue(prev: _Line, line: _Line, same_column: bool) -> bool:
             and 0.55 * h <= prev.y - line.y <= 1.85 * h and abs(line.x - prev.x) <= 2.5 * h)
 
 
-def build_order(source: PdfSource) -> ReadingOrder:
-    """Do not edit the native layer, insert missing text or start OCR."""
+def _group_lines(source: PdfSource, arrange, *, keep_margin=None):
+    """Share physical evidence and paragraph boundaries between reading profiles."""
     pages, repeated = _pages(source)
     typical = median(line.height for page in pages for line in page)
     headers, footers, empty, blocks = [], [], [], []
-    heading_id = None
     pending: list[_Line] = []
 
-    def emit(lines: list[_Line], kind: Kind, issue: Issue | None = None):
-        nonlocal heading_id
-        block = ReadingBlock(
-            kind=kind, issue=issue, statements=tuple(l.identity for l in lines),
-            heading=None if kind == "heading" else heading_id, number=lines[0].anchor.paragraph,
-        )
-        blocks.append(block)
-        if kind == "heading":
-            heading_id = block.id
+    def emit(lines, kind, issue=None):
+        blocks.append((tuple(lines), kind, issue))
 
     def finish():
         if pending:
@@ -185,20 +177,17 @@ def build_order(source: PdfSource) -> ReadingOrder:
         body = []
         for line in page:
             key = line.margin_key()
-            if key is None or key not in repeated:
+            if key is None or key not in repeated or (keep_margin and keep_margin(line)):
                 body.append(line)
             else:
                 (headers if key[0] == "head" else footers).append(line.identity)
         if not body:
             finish()
             empty.append(page_number)
-            heading_id = None
             continue
-        for line, kind, issue, same_column in _order(body, typical):
+        for line, kind, issue, same_column in arrange(body, typical):
             if kind != "paragraph":
                 finish()
-                if issue == "ambiguous-layout":
-                    heading_id = None
                 emit([line], kind, issue)
                 continue
             if pending and not pending[-1].text.endswith((*_TERMINAL, *_HYPHEN)):
@@ -211,8 +200,27 @@ def build_order(source: PdfSource) -> ReadingOrder:
             else:
                 pending.append(line)
     finish()
+    return blocks, tuple(headers), tuple(footers), tuple(empty)
+
+
+def build_order(source: PdfSource) -> ReadingOrder:
+    """Reproduce the original reading-order/1 profile without changing native evidence."""
+    groups, headers, footers, empty = _group_lines(source, _order)
+    blocks = []
+    heading_id = None
+    last_page = 0
+    for lines, kind, issue in groups:
+        if issue == "ambiguous-layout" or lines[0].anchor.page > last_page + 1:
+            heading_id = None
+        block = ReadingBlock(
+            kind=kind, issue=issue, statements=tuple(l.identity for l in lines),
+            heading=None if kind == "heading" else heading_id, number=lines[0].anchor.paragraph,
+        )
+        blocks.append(block)
+        if kind == "heading":
+            heading_id = block.id
+        last_page = lines[-1].anchor.page
     return ReadingOrder(
         revision_id=source.revision.id, source_profile=source.layout.profile,
-        blocks=tuple(blocks), headers=tuple(headers), footers=tuple(footers),
-        pages_without_body=tuple(empty),
+        blocks=tuple(blocks), headers=headers, footers=footers, pages_without_body=empty,
     )

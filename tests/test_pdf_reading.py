@@ -182,17 +182,20 @@ def test_stored_order_matches_legacy_anchors_and_is_idempotent(archive, monkeypa
     assert source == original == read_pdf(reader, store, key)
     assert_reference(source, order)
     assert import_pdf(writer, store, key, lambda: BytesIO(RAW)) == source
-    stored, = db.execute("SELECT record::text FROM esku.pdf_reading").fetchone()
+    stored, = db.execute(
+        "SELECT record::text FROM esku.pdf_reading WHERE profile='reading-order/1'"
+    ).fetchone()
     assert ReadingOrder.model_validate_json(stored) == order
     assert "custodian" not in stored and "original signature" not in stored
     for table in ("pdf_reading", "pdf_layout", "outbox_event"):
-        assert db.execute(f"SELECT count(*) FROM esku.{table}").fetchone() == (1,)
+        count = 2 if table == "pdf_reading" else 1
+        assert db.execute(f"SELECT count(*) FROM esku.{table}").fetchone() == (count,)
     # Reproduce a pre-upgrade revision with no derived row in this disposable database.
     db.execute("DELETE FROM esku.pdf_reading")
     assert read_order(reader, store, key) == (source, order)
     assert db.execute("SELECT count(*) FROM esku.pdf_reading").fetchone() == (0,)
     assert import_pdf(writer, store, key, lambda: BytesIO(RAW)) == source
-    assert db.execute("SELECT count(*) FROM esku.pdf_reading").fetchone() == (1,)
+    assert db.execute("SELECT count(*) FROM esku.pdf_reading").fetchone() == (2,)
     assert db.execute("SELECT count(*) FROM esku.outbox_event").fetchone() == (1,)
 
 
@@ -201,7 +204,7 @@ def test_exact_search_returns_source_lines_across_page_break(archive):
     key = original.revision.id
     result = search_pdf(reader, store, key, "KEEP   the original signature", number="1.4")
     assert result.revision_id == key and result.citation_id == CITATION.id
-    assert result.profile == "reading-order/1" and not result.more
+    assert result.profile == "reading-order/2" and not result.more
     assert result.excluded_blocks == 11 and result.pages_without_body == (3,)
     hit, = result.passages
     assert hit.heading.fragment.text == "Record control" and hit.number == "1.4"
@@ -250,20 +253,21 @@ def test_search_rechecks_grants_before_object_access(archive, service_factory, m
         search_pdf(reader, store, key, "the label")
 
 
-def test_reader_rejects_reordered_or_corrupted_source_links(archive):
+@pytest.mark.parametrize("profile", ["reading-order/1", "reading-order/2"])
+def test_reader_rejects_reordered_or_corrupted_source_links(archive, profile):
     db, writer, reader, store, original = archive
     key = original.revision.id
-    record, = db.execute("SELECT record FROM esku.pdf_reading").fetchone()
+    record, = db.execute("SELECT record FROM esku.pdf_reading WHERE profile=%s", (profile,)).fetchone()
     record["blocks"][1]["statements"].reverse()
     with writer.connect(Service.SOURCE) as conn, pytest.raises(errors.CheckViolation):
         conn.execute("SELECT esku.save_pdf_reading(%s, %s)", (key, Jsonb(record)))
-    db.execute("UPDATE esku.pdf_reading SET record=%s", (Jsonb(record),))
+    db.execute("UPDATE esku.pdf_reading SET record=%s WHERE profile=%s", (Jsonb(record), profile))
     with pytest.raises(SourceIntegrityError, match="does not match"):
-        search_pdf(reader, store, key, "signed form")
+        search_pdf(reader, store, key, "signed form", profile=profile)
     record["blocks"][1]["statements"] = ["bad"]
-    db.execute("UPDATE esku.pdf_reading SET record=%s", (Jsonb(record),))
+    db.execute("UPDATE esku.pdf_reading SET record=%s WHERE profile=%s", (Jsonb(record), profile))
     with pytest.raises(SourceIntegrityError, match="Invalid"):
-        read_order(reader, store, key)
+        read_order(reader, store, key, profile=profile)
 
 
 @pytest.mark.parametrize("phrase,limit", [("", 10), (" " * 9, 1), ("ab" * 129, 10), ("x", 101)])
@@ -292,10 +296,14 @@ def test_migration_grants_only_the_matching_function(create_database, source_mig
                               has_function_privilege(%s, 'esku.reader_pdf_order(uuid,text)', 'EXECUTE'),
                               has_function_privilege(%s, 'esku.pdf_readiness(uuid[])', 'EXECUTE'),
                               has_function_privilege(%s, 'esku.reader_pdf_history(uuid)', 'EXECUTE'),
-                              has_table_privilege(%s, 'esku.pdf_reading', 'SELECT,INSERT,UPDATE,DELETE')""",
-                    (name, name, name, name, name),
+                              has_table_privilege(%s, 'esku.pdf_reading', 'SELECT,INSERT,UPDATE,DELETE'),
+                              has_function_privilege(%s, 'esku.source_markup(uuid)', 'EXECUTE'),
+                              has_function_privilege(%s, 'esku.reader_markup(uuid)', 'EXECUTE'),
+                              has_table_privilege(%s, 'esku.markup_layout', 'INSERT'),
+                              has_table_privilege(%s, 'esku.markup_permit', 'SELECT,INSERT,UPDATE,DELETE')""",
+                    (name,) * 9,
                 ).fetchone()
-                assert result == (i == 0, i == 1, i == 0, i == 1, False)
+                assert result == (i == 0, i == 1, i == 0, i == 1, False, i == 0, i == 1, i == 0, False)
         finally:
             for name in roles:
                 db.execute(sql.SQL("DROP OWNED BY {}").format(sql.Identifier(name)))

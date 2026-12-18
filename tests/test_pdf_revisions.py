@@ -26,9 +26,10 @@ from core.knowledge_model.source import (
 from core.source_traceability.archive import SourceAccessDenied
 from core.source_traceability import revisions
 from evaluation.layout_reference import Line, make_document
+from evaluation.structure_reference import example as structured_pdf
 from evaluation.revision_reference import EDITIONS, ORIGINAL, REFLOWED, REVISED
 from infrastructure.object_storage.s3 import S3OriginalStore
-from infrastructure.pdf_import import approve_pdf, import_pdf, read_pdf, withdraw_pdf
+from infrastructure.pdf_import import approve_pdf, import_pdf, read_order, read_pdf, withdraw_pdf
 from infrastructure.pdf_revisions import Supersession, compare_pdf, revision_history, supersede_pdf
 from infrastructure.pdf_search import search_pdf
 from infrastructure.postgresql.knowledge_repository import KnowledgeRepository
@@ -357,3 +358,61 @@ def test_restore_preserves_supersession_and_applicability(archive, source_databa
         finally:
             for name, in copy.execute("SELECT login_name FROM esku.service_identity").fetchall():
                 copy.execute(sql.SQL("DROP OWNED BY {}").format(sql.Identifier(name)))
+
+
+def test_structured_search_returns_headers_notes_and_exact_cells(archive):
+    db, reader, store, add, reviewer = archive
+    a = add("structure", structured_pdf())
+    key = a.revision.id
+
+    def find(phrase, kind):
+        return search_pdf(reader, store, key, phrase, kinds=(kind,))
+
+    assert not search_pdf(reader, store, key, "10 days").passages
+    assert not find("Team B 20 days", "cell").passages
+    hit, = find("10 days", "cell").passages
+    assert hit.matched_lines == hit.lines and hit.cell.row == 1
+    later, = find("110 days", "cell").passages
+    assert (later.cell.row, later.cell.column, later.cell.segment) == (3, 3, 2)
+    assert later.caption == hit.caption and later.caption.page == 1
+    assert later.column_header.page == 2 and later.column_header.fragment.text == "Period"
+    assert later.row_label.fragment.text == "Index"
+    assert [s.fragment.text for s in later.sections] == ["Archive controls", "Review", "Retention"]
+    assert all(a.locate(s.statement.id) == s for s in
+               (*later.sections, later.caption, later.column_header, later.row_label, *later.lines))
+    owner, = find("20 days", "cell").passages
+    note, = find("working days", "footnote").passages
+    assert owner.notes == note.lines and note.target == owner.lines[0]
+    assert find("archive label", "figure").passages[0].image == (204, 200, 396, 240)
+    assert find("N = A + B", "equation").passages[0].number == "3"
+    assert find("Internal guide", "reference").passages[0].number == "1"
+    # A pre-upgrade revision has the old order only. A read must remain read-only.
+    assert read_order(reader, store, key)[1].profile == "reading-order/1"
+    assert db.execute("DELETE FROM esku.pdf_reading WHERE profile='reading-order/2'").rowcount == 1
+    assert find("110 days", "cell").passages == (later,)
+    assert db.execute("SELECT profile FROM esku.pdf_reading").fetchall() == [("reading-order/1",)]
+    SourceRepository(db).revoke_original_read(revision_id=key, principal_id=reviewer)
+    with pytest.raises(SourceAccessDenied):
+        find("110 days", "cell")
+
+
+def test_cell_revision_retains_other_rows_and_retrieves_previous_value(archive):
+    db, reader, store, add, _ = archive
+    a = add("layout-A", structured_pdf())
+    b = add("layout-B", structured_pdf(c3="120 days"))
+    old, = search_pdf(reader, store, a.revision.id, "110 days", kinds=("cell",)).passages
+    new, = search_pdf(reader, store, b.revision.id, "120 days", kinds=("cell",)).passages
+    report = supersede_pdf(db, reader, store, decision(a, b))
+    assert report.delta.profile == "paragraph-diff/2" and not report.delta.proposals
+    changes = [c for c in report.delta.changes if not c.retained]
+    assert len(changes) == 2  # Pixel equivalence of the illustration is unverified.
+    change, figure = changes
+    assert change.kind == "changed" and figure.kind == "context"
+    assert change.before == (old.lines[0].statement.id,) and change.after == (new.lines[0].statement.id,)
+    assert change.after in report.delta.review
+    assert not search_pdf(reader, store, a.revision.id, "110 days", kinds=("cell",)).passages
+    saved = search_pdf(reader, store, a.revision.id, "110 days", kinds=("cell",), include_superseded=True)
+    assert saved.passages == (old,)
+    assert withdraw_pdf(db, a.revision.id)
+    with pytest.raises(SourceAccessDenied):
+        search_pdf(reader, store, a.revision.id, "110 days", kinds=("cell",), include_superseded=True)

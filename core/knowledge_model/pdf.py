@@ -36,12 +36,16 @@ class PdfPage(Record):
     number: Annotated[int, Field(gt=0)]
     crop: Box
     lines: tuple[PdfLine, ...]
+    # None means the original parse did not measure bitmap positions.
+    images: tuple[Box, ...] | None = Field(default=None, max_length=256)
 
     @model_validator(mode="after")
     def check_page(self) -> Self:
         x, y, right, top = self.crop
         if x >= right or y >= top:
             raise ValueError("Expected a positive crop area")
+        if any(l >= r or b >= t for l, b, r, t in self.images or ()):
+            raise ValueError("Expected a positive image area")
         for line in self.lines:
             l, b, r, t = line.box
             if not (x <= l < r <= right and y <= b < t <= top):
