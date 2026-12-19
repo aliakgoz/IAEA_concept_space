@@ -4,28 +4,28 @@ import pytest
 
 from core.knowledge_model.source import OriginalContent, SourceIntegrityError
 from infrastructure.iaea_files import reviewed_files
-from infrastructure.iaea_page_review import PAGES, page_screen, reviews
+from infrastructure.iaea_page_review import PAGES, REGIONS, diagrams, page_screen, reviews
 
 
 def test_guide_wave_keeps_prior_slots_and_order():
     files = reviewed_files()
     assert files[15].code == "NSS No. 20"
-    assert [f.code for f in files[19:]] == [
+    assert [f.code for f in files[19:26]] == [
         "GS-G-2.1", "GS-G-3.5", "GSG-1", "GSG-2", "GSG-3", "NSS No. 2-G (Rev. 1)", "NSS No. 7"]
     assert sum(f.pages for f in files[:19]) == 1946
-    assert sum(f.pages for f in files[19:] if f.copy_allowed) == 808
+    assert sum(f.pages for f in files[19:26] if f.copy_allowed) == 808
 
 
 def test_all_review_flags_are_edition_bound(tmp_path):
     records = reviews()
-    assert len(records) == 23
+    assert len(records) == 25
     assert sum(len(r.flagged) for r in records[:16]) == 96
-    assert sum(len(r.flagged) for r in records[16:]) == 32
-    assert sum(len(r.no_terms) for r in records) == 107
+    assert sum(len(r.flagged) for r in records[16:23]) == 32
+    assert sum(len(r.no_terms) for r in records) == 113
     assert sum(len(r.replacement) for r in records) == 15
     assert Counter(k for r in records for k, group in r.kinds.items() for _ in group) == {
-        "white": 60, "trace": 29, "print_mark": 10, "cover": 9, "catalogue": 4,
-        "distribution": 11, "series_note": 3, "definition_diagram": 2}
+        "white": 64, "trace": 29, "print_mark": 12, "cover": 10, "catalogue": 5,
+        "distribution": 11, "series_note": 4, "definition_diagram": 2}
     for row, file in zip(records, (f for f in reviewed_files() if f.copy_allowed), strict=True):
         for page in range(1, file.pages + 1):
             assert page_screen(file.original, (page,)) == ("hold" if page in row.flagged else "no_flag")
@@ -53,3 +53,26 @@ def test_screen_rejects_bad_evidence_and_keeps_diagrams_on_hold():
     for kinds in ({"white": (0,)}, {"white": (1,), "cover": (1,)}, {"trace": (2, 1)}):
         with pytest.raises(SourceIntegrityError):
             first.model_copy(update={"kinds": kinds, "no_terms": (), "replacement": ()}).check(10)
+
+
+def test_following_guides_and_held_source_regions(tmp_path):
+    files, records = reviewed_files(), reviews()
+    assert [(row.code, row.isbn, row.pages) for row in files[26:]] == [
+        ("GSG-5", "9789201024145", 80), ("NSS No. 8-G (Rev. 1)", "9789201034199", 52)]
+    assert sum(f.pages for f in files[:26] if f.copy_allowed) == 2506
+    assert sum(len(r.flagged) for r in records) == 137
+    assert [r.flagged for r in records[23:]] == [{8, 74, 77, 78}, {1, 2, 48, 50, 51}]
+    a, b = diagrams()
+    assert [(d.code, d.page, d.printed, d.scope) for d in (a, b)] == [
+        ("SSR-2/1 (Rev. 1)", 89, 65, "plant_design"), ("SSR-3", 143, 123, "research_facility_design")]
+    assert a.regions[0].symbols != b.regions[0].symbols
+    assert a.state == b.state == "hold"
+    for d in (a, b):
+        with pytest.raises(SourceIntegrityError, match="branches"):
+            d.model_copy(update={"regions": d.regions[1:]}).check()
+        with pytest.raises(SourceIntegrityError, match="box"):
+            d.model_copy(update={"height": 10.0}).check()
+    bad = tmp_path / "changed.jsonl"
+    bad.write_bytes(REGIONS.read_bytes().replace(b"plant_design", b"research_facility_design"))
+    with pytest.raises(SourceIntegrityError, match="Unreviewed"):
+        diagrams(bad)

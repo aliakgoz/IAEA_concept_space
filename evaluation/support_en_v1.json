@@ -1,0 +1,3317 @@
+{
+  "challenge": "11636e76d0591b1318c7a5ad6bc4aee9535d7c4362424ddebd246ab5094fca43",
+  "development": {
+    "input_tokens": 1796,
+    "rows": [
+      {
+        "agreed": "equivalent",
+        "basis": "same_clause",
+        "id": 1,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 2,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 3,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 4,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "same_clause",
+        "id": 5,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "same_clause",
+        "id": 6,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "same_clause",
+        "id": 7,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "explicit_agent",
+        "id": 8,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 9,
+        "model": "conflict",
+        "previous": "conflict",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 10,
+        "model": "conflict",
+        "previous": "conflict",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 11,
+        "model": "conflict",
+        "previous": "conflict",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 12,
+        "model": "conflict",
+        "previous": "conflict",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 13,
+        "model": "conflict",
+        "previous": "conflict",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 14,
+        "model": "conflict",
+        "previous": "conflict",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "hold",
+        "basis": "conditional_duty",
+        "id": 15,
+        "model": "reverse",
+        "previous": "hold",
+        "reasons": [
+          "model_disagrees"
+        ],
+        "rule": "forward"
+      },
+      {
+        "agreed": "reverse",
+        "basis": "frequency",
+        "id": 16,
+        "model": "reverse",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "reverse"
+      },
+      {
+        "agreed": "hold",
+        "basis": "duration",
+        "id": 17,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "model_disagrees"
+        ],
+        "rule": "forward"
+      },
+      {
+        "agreed": "hold",
+        "basis": "duration",
+        "id": 18,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "model_disagrees"
+        ],
+        "rule": "reverse"
+      },
+      {
+        "agreed": "hold",
+        "basis": "modality",
+        "id": 19,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "modality"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "modality",
+        "id": 20,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "modality"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "unparsed",
+        "id": 21,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "unparsed"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "unparsed",
+        "id": 22,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "unparsed"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "subject",
+        "id": 23,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "subject"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object",
+        "id": 24,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "object"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "scope",
+        "id": 25,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "scope"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "context",
+        "id": 26,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "context"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "conditions",
+        "id": 27,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "conditions"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "unparsed",
+        "id": 28,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "unparsed"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "exceptions",
+        "id": 29,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "exceptions"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object+quantity",
+        "id": 30,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "object+quantity"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object+quantity",
+        "id": 31,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "object+quantity"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object",
+        "id": 32,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "object"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 33,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "jurisdiction",
+        "id": 34,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "jurisdiction"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "authority",
+        "id": 35,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "authority"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "revision",
+        "id": 36,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "revision"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "definitions",
+        "id": 37,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "definitions"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "section",
+        "id": 38,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "section"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "applicability",
+        "id": 39,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "applicability"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "status",
+        "id": 40,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "status"
+        ],
+        "rule": "hold"
+      }
+    ],
+    "stats": {
+      "agreed": {
+        "correct": 34,
+        "correct_direction": 1,
+        "false_conflict": 0,
+        "false_equivalence": 0,
+        "held": 28,
+        "missed": 6,
+        "wrong_links": 0
+      },
+      "model": {
+        "correct": 22,
+        "correct_direction": 1,
+        "false_conflict": 9,
+        "false_equivalence": 8,
+        "held": 7,
+        "missed": 0,
+        "wrong_links": 18
+      },
+      "previous": {
+        "correct": 35,
+        "correct_direction": 0,
+        "false_conflict": 0,
+        "false_equivalence": 0,
+        "held": 27,
+        "missed": 5,
+        "wrong_links": 0
+      },
+      "rule": {
+        "correct": 37,
+        "correct_direction": 4,
+        "false_conflict": 0,
+        "false_equivalence": 0,
+        "held": 25,
+        "missed": 3,
+        "wrong_links": 0
+      }
+    },
+    "version": "english-context-probes/2"
+  },
+  "development_sha256": "c67610c01f35d08eef5d889a409027fb1c806420d732b63eaa2d5ec8a3fe7fa4",
+  "policy": "english-support/1",
+  "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+  "samples": [
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:45.948472Z",
+        "input_refs": [
+          "45777bce7af1776d851d3afc05f4a0a0841fd132cbeeddcc10d6f7b55636568f",
+          "dd35c341f9040f2f7c8f338e8c8b7b60805532b4fed098b2fa3111d6831cc5ca"
+        ],
+        "key": "nli:48eb5c68-fddf-4736-a761-f72626924681",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "c6e65120a859e2e1b8e5d585d39f6ac5f606a227c455d42423df23c1a2afcab1"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:45.948472Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:45.827849Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 54,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 54
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00032508752167664134,
+          "entailment": 0.9948850442747381,
+          "neutral": 0.004789868203585245
+        },
+        "left": "45777bce7af1776d851d3afc05f4a0a0841fd132cbeeddcc10d6f7b55636568f",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.000297421700331317,
+          "entailment": 0.9949671544435084,
+          "neutral": 0.004735423856160365
+        },
+        "right": "dd35c341f9040f2f7c8f338e8c8b7b60805532b4fed098b2fa3111d6831cc5ca"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.053123Z",
+        "input_refs": [
+          "b9252020470c3a813caa41de2b3322c80f99cdd6e7f1e1eb043f39940d30d672",
+          "a3d33f938416eeedc183721efb95ab0939f5d33c74c73a591b1a21cc2cf1006c"
+        ],
+        "key": "nli:8c499ef6-589b-4cc6-9a1a-5698eecc83ee",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "e85bc0fb597a92b7c5eb0d65b065ec000b28e6a22961185f39952e79934003ec"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.053123Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:45.954918Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 54,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 54
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00041675332235184244,
+          "entailment": 0.9938694789090871,
+          "neutral": 0.005713767768561057
+        },
+        "left": "b9252020470c3a813caa41de2b3322c80f99cdd6e7f1e1eb043f39940d30d672",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.00023162958333214248,
+          "entailment": 0.9972674277172726,
+          "neutral": 0.0025009426993951385
+        },
+        "right": "a3d33f938416eeedc183721efb95ab0939f5d33c74c73a591b1a21cc2cf1006c"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.182803Z",
+        "input_refs": [
+          "792add2bbbdde07bfcaf165979fbaf7f0fa9b87053f43d72ace1259cf6868fc4",
+          "6efbffda569b6a67d91f7c9c3baca01307cea3e3c8f03b1cb6f539708ce789cb"
+        ],
+        "key": "nli:7cfd3e29-f45a-49c8-8018-7db2e28e0ada",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "b864671dc3150f35a6fbc36c970907b8669c3b5a3d0cda4e3bf103df929f186c"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.182803Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.060954Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 50,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 50
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.0004393292386295561,
+          "entailment": 0.9960891320502079,
+          "neutral": 0.0034715387111624455
+        },
+        "left": "792add2bbbdde07bfcaf165979fbaf7f0fa9b87053f43d72ace1259cf6868fc4",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0003019981596543935,
+          "entailment": 0.9964351273952813,
+          "neutral": 0.0032628744450643402
+        },
+        "right": "6efbffda569b6a67d91f7c9c3baca01307cea3e3c8f03b1cb6f539708ce789cb"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.289776Z",
+        "input_refs": [
+          "a715c399bfd372f90b322ef8b200e1eabe5ddcc288785a39f3f0f5dd69748474",
+          "dd47060afaee6c16fba2cc7ef98f19406106b4a973873ad6fd8f452b4384ce9d"
+        ],
+        "key": "nli:9c5eeadb-b98b-4bda-8242-9eb581ae2274",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "a734f16498072aad18566e4a9fc15dd5b7e17da16c7e812fca5c84914988f10d"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.289776Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.192289Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 44,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 44
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00015489061203049248,
+          "entailment": 0.9977955975298136,
+          "neutral": 0.002049511858155883
+        },
+        "left": "a715c399bfd372f90b322ef8b200e1eabe5ddcc288785a39f3f0f5dd69748474",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.00020386332892836237,
+          "entailment": 0.9974150331040648,
+          "neutral": 0.0023811035670069495
+        },
+        "right": "dd47060afaee6c16fba2cc7ef98f19406106b4a973873ad6fd8f452b4384ce9d"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.428120Z",
+        "input_refs": [
+          "a5c27ecc41bb3657d3976007d4e4b2ea2352e34a57b3de753105ed314a451745",
+          "0bda635b5a99686ad7604930e47d318318858cc89f75ffa6a82711566becd582"
+        ],
+        "key": "nli:7c435885-8661-46b6-8f53-62bd483f5e09",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "e1d8f22ae5741b664e5dad606f410742acb39341ff6b229115800e31481c335a"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.428120Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.293068Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 66,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 66
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00023690269127204483,
+          "entailment": 0.9971748883672298,
+          "neutral": 0.002588208941497993
+        },
+        "left": "a5c27ecc41bb3657d3976007d4e4b2ea2352e34a57b3de753105ed314a451745",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.00022502465856318724,
+          "entailment": 0.9963172775116121,
+          "neutral": 0.0034576978298246023
+        },
+        "right": "0bda635b5a99686ad7604930e47d318318858cc89f75ffa6a82711566becd582"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.535574Z",
+        "input_refs": [
+          "7926cfef29f09176ef20841f3d28b5ea9a24bcebcde07d3972783d9885966521",
+          "f5c1eae0a2e3e51e5e2879142801539c3b413832074a645dfe70f03584656398"
+        ],
+        "key": "nli:7be8b107-26c5-4494-8b93-1a215eaff50c",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "623dd99ca58fdd90a8042e8a520f2894f919d6a3d5f9bec32cf1360196154f06"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.535574Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.431398Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 48,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 48
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00017029555953907018,
+          "entailment": 0.9981231578562096,
+          "neutral": 0.001706546584251183
+        },
+        "left": "7926cfef29f09176ef20841f3d28b5ea9a24bcebcde07d3972783d9885966521",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.00016392653279789532,
+          "entailment": 0.998124361746881,
+          "neutral": 0.0017117117203209497
+        },
+        "right": "f5c1eae0a2e3e51e5e2879142801539c3b413832074a645dfe70f03584656398"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.623362Z",
+        "input_refs": [
+          "c6b2fbffcba5d25cb18f4f6eee9e9a51ea663bbc58325043bfd08e66b623ecaa",
+          "64f8be0f8de35f88204b6302f0532735599ca1c2311badf7349ec73b5e2734f5"
+        ],
+        "key": "nli:541bc653-5168-4209-8d72-1face89a13ba",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "ff1804603e880dc02434243d8c517bb1edc7d43bda957786cb3960e5f681f595"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.623362Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.539657Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 44,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 44
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.0003945081226077579,
+          "entailment": 0.9955085436966592,
+          "neutral": 0.004096948180732979
+        },
+        "left": "c6b2fbffcba5d25cb18f4f6eee9e9a51ea663bbc58325043bfd08e66b623ecaa",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0004206427603767393,
+          "entailment": 0.9947280345867217,
+          "neutral": 0.004851322652901506
+        },
+        "right": "64f8be0f8de35f88204b6302f0532735599ca1c2311badf7349ec73b5e2734f5"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.688436Z",
+        "input_refs": [
+          "911100eb58d7a30122c4eb761b36c0324099b76e33ab451b3c8b2bf424976c0b",
+          "2e51a21a3db36cddbcd5bebc6233c213f099513a337c6c0697d56d8b82793c16"
+        ],
+        "key": "nli:7153931e-9fa9-4de0-9ac4-63fe95ed312c",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "6b07d63ea6499795a1911346c13fcd75ec47c62531cc9d417f35f100e88a7ff2"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.688436Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.626978Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 48,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 48
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00043928968714183073,
+          "entailment": 0.9968810788873775,
+          "neutral": 0.002679631425480789
+        },
+        "left": "911100eb58d7a30122c4eb761b36c0324099b76e33ab451b3c8b2bf424976c0b",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0006123745931779615,
+          "entailment": 0.994369953811616,
+          "neutral": 0.005017671595206142
+        },
+        "right": "2e51a21a3db36cddbcd5bebc6233c213f099513a337c6c0697d56d8b82793c16"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.768560Z",
+        "input_refs": [
+          "ff19c15b10f0952a7d890dca6f60804adc0430f09b10b3e18cd34825f26a4c78",
+          "6a5e362dbfffbf83ab1b6e1c489776b251152b3ab608f774961f24e55f30e770"
+        ],
+        "key": "nli:63b174b9-1b0f-4350-b873-85d10e978064",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "b5b306d1b067be7b25570a82bbb0155896c1e85f7a9d61802f4991af572d1b54"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.768560Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.692140Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 48,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 48
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.0002647470485304786,
+          "entailment": 0.995663159760136,
+          "neutral": 0.004072093191333534
+        },
+        "left": "ff19c15b10f0952a7d890dca6f60804adc0430f09b10b3e18cd34825f26a4c78",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.00047261609500404107,
+          "entailment": 0.9933459417312873,
+          "neutral": 0.006181442173708657
+        },
+        "right": "6a5e362dbfffbf83ab1b6e1c489776b251152b3ab608f774961f24e55f30e770"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.866301Z",
+        "input_refs": [
+          "3c32528552b50e92ba834c960c88c76e6c54c366f2c21cf4c4be3f2135c65a4d",
+          "e9b12198d0b281c045bd6473ee84a0bc49be9ff647d6b7d5fa99dc7ce1295e19"
+        ],
+        "key": "nli:79c2352d-fcbc-42c8-869e-a9e703bc8acd",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "1786ac906ebd0b9662f1b1991a4d818ce034b0c4842edc894bc36d670184c321"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.866301Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.773210Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 48,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 48
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.0009331843428653764,
+          "entailment": 0.969485546447265,
+          "neutral": 0.02958126920986957
+        },
+        "left": "3c32528552b50e92ba834c960c88c76e6c54c366f2c21cf4c4be3f2135c65a4d",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.001066248627432647,
+          "entailment": 0.9860097876991463,
+          "neutral": 0.01292396367342116
+        },
+        "right": "e9b12198d0b281c045bd6473ee84a0bc49be9ff647d6b7d5fa99dc7ce1295e19"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:46.945985Z",
+        "input_refs": [
+          "e71066de58eeb2b45ef442b2e162584f54630b9c32e3109c25188cee464bea96",
+          "4d59b41aea22a2ebe945535ef4340c7d241dc8f6fcc9ff8b1fa31448859b855d"
+        ],
+        "key": "nli:824e09b3-b8a1-4e55-b6f3-50f8f2418f50",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "9a5c501bd2e80f62b7cc5565e8edaa85567486e88b6672608ae977dab69d7a48"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:46.945985Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.870134Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 38,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 38
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9981087996569123,
+          "entailment": 0.0010763428190311629,
+          "neutral": 0.0008148575240565583
+        },
+        "left": "e71066de58eeb2b45ef442b2e162584f54630b9c32e3109c25188cee464bea96",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9878416828511599,
+          "entailment": 0.008900021767622886,
+          "neutral": 0.003258295381217212
+        },
+        "right": "4d59b41aea22a2ebe945535ef4340c7d241dc8f6fcc9ff8b1fa31448859b855d"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:47.109935Z",
+        "input_refs": [
+          "84bdfb48c105803612003c83bd2608d2ba9db04595a2224f115284984c12c0da",
+          "d56f243ad0d9f914af92646181a88d3029bf38c2bd5016acab82b1818a5786d2"
+        ],
+        "key": "nli:98d51937-7c3b-4949-95e4-e9d35539cab3",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "11d88ebfc02d04e35e0713464d38c72dc08e17d92d6148f305167a89a8854ec1"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:47.109935Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:46.950964Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 44,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 44
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9945016774260333,
+          "entailment": 0.0034858765450121584,
+          "neutral": 0.002012446028954528
+        },
+        "left": "84bdfb48c105803612003c83bd2608d2ba9db04595a2224f115284984c12c0da",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9984183599009689,
+          "entailment": 0.0004915340616437893,
+          "neutral": 0.0010901060373873248
+        },
+        "right": "d56f243ad0d9f914af92646181a88d3029bf38c2bd5016acab82b1818a5786d2"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:47.199858Z",
+        "input_refs": [
+          "c37c19472c4cbbcc27cb8ed18b863283af62d598681a96ff05c8785e6089697c",
+          "e6ddc03861b2c3fd4ec86a50a9ab3b1f67f1bd67bae803a09e3e7c2ccdf98b66"
+        ],
+        "key": "nli:172518e6-58e0-4cba-90d2-9d93e8f4794c",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "e7495ec9e0c6777d71f38bb5a647c1859c310439437c5a6342bb1b3adea9ac34"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:47.199858Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:47.118507Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 64,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 64
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.999163326467646,
+          "entailment": 0.0002676850114061849,
+          "neutral": 0.0005689885209478492
+        },
+        "left": "c37c19472c4cbbcc27cb8ed18b863283af62d598681a96ff05c8785e6089697c",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9983892301765299,
+          "entailment": 0.0008072184953844173,
+          "neutral": 0.0008035513280856688
+        },
+        "right": "e6ddc03861b2c3fd4ec86a50a9ab3b1f67f1bd67bae803a09e3e7c2ccdf98b66"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:47.291983Z",
+        "input_refs": [
+          "94c7f356aa2c38e3787f6941fd9bc768bf7b0f02ffa294358b41627117a7c603",
+          "63622f946954a4a860bfda3fd31a96db101491eaa76ebd41cd54a28bd9af831c"
+        ],
+        "key": "nli:e1d835d0-457d-4155-81bb-f30a03a09932",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "f7d7845bffd3a7a760f8fe06a0236e592d822274c767f49b802ddfa1edea37d5"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:47.291983Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:47.203888Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 52,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 52
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9986792143450645,
+          "entailment": 0.0005466614076990868,
+          "neutral": 0.0007741242472364019
+        },
+        "left": "94c7f356aa2c38e3787f6941fd9bc768bf7b0f02ffa294358b41627117a7c603",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.998305758322585,
+          "entailment": 0.0009988003794737484,
+          "neutral": 0.0006954412979413748
+        },
+        "right": "63622f946954a4a860bfda3fd31a96db101491eaa76ebd41cd54a28bd9af831c"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:47.375656Z",
+        "input_refs": [
+          "0f987ba31d44134018da0f3a838bea4ce3023a31e61db6ead7dbca4f02db38d4",
+          "bc03dc68261ccef86b1b4824b4cbcfafcfafa7de233b05b632dd8ae457001532"
+        ],
+        "key": "nli:c89630ec-2090-4db3-9743-b4dd10499639",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "161f46780c041ffba8fc1ecbee4ff1ca5c2d6f7bc04ad451ae64dbf6e6e21e70"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:47.375656Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:47.295810Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 50,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 50
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.98727029851867,
+          "entailment": 0.0087353007478188,
+          "neutral": 0.0039944007335111446
+        },
+        "left": "0f987ba31d44134018da0f3a838bea4ce3023a31e61db6ead7dbca4f02db38d4",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9862320505260539,
+          "entailment": 0.008520098496598058,
+          "neutral": 0.005247850977348003
+        },
+        "right": "bc03dc68261ccef86b1b4824b4cbcfafcfafa7de233b05b632dd8ae457001532"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:47.440705Z",
+        "input_refs": [
+          "9a675326303a82f1ba01245ad85921c5ddb5b7bd97bf6ca35e518b5c44beed87",
+          "861d73f42dddd5470f64319ce1adccf47310cfb83ef993d0e9de6af9aafe5d31"
+        ],
+        "key": "nli:59943d69-2775-439e-afbf-d1c698ea705d",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "a2df3514a1e8c3c34159b28e2f46e9e465b6b783ecaa428a0d82853a2226bfde"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:47.440705Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:47.379073Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 50,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 50
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9971600416792392,
+          "entailment": 0.0016668697503395842,
+          "neutral": 0.0011730885704212095
+        },
+        "left": "9a675326303a82f1ba01245ad85921c5ddb5b7bd97bf6ca35e518b5c44beed87",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9975425651785433,
+          "entailment": 0.0011803899403794213,
+          "neutral": 0.0012770448810771435
+        },
+        "right": "861d73f42dddd5470f64319ce1adccf47310cfb83ef993d0e9de6af9aafe5d31"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:47.527774Z",
+        "input_refs": [
+          "5346c0ab0b66bb4de472f94533016d9b4362b4f4c6dfc21cfd457a7645ebd955",
+          "055ac9cd5970d65b0c247a226724e6bbb574e447ea1f26a66ef763984596979c"
+        ],
+        "key": "nli:7ffb0acb-f24d-418b-a954-fa31cf74ba7c",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "706f7dacb2954a3fa3c708e1c0b99795704421515d517a02dcdca2e0b32b2ba4"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:47.527774Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:47.444108Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 48,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 48
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.16315584903360225,
+          "entailment": 0.5224700306589564,
+          "neutral": 0.31437412030744133
+        },
+        "left": "5346c0ab0b66bb4de472f94533016d9b4362b4f4c6dfc21cfd457a7645ebd955",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.011811632960145492,
+          "entailment": 0.9688858706408967,
+          "neutral": 0.019302496398957956
+        },
+        "right": "055ac9cd5970d65b0c247a226724e6bbb574e447ea1f26a66ef763984596979c"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:51.864683Z",
+        "input_refs": [
+          "e4f1a7e732561869b2a148bef25a4d94f8e0df2ad985bc5becd39d415ef366be",
+          "3ab5086cc0066a8863142a67ccd641a8b6e2defb546e183506010dd66c3b6779"
+        ],
+        "key": "nli:e16d43d2-506a-406d-9699-27e5d368fee5",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "98568658e4644128b217bea5b1f7e198094da525b5c6bd5860e32f79f440665c"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:51.864683Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:51.775798Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 42,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 42
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.021781170997750645,
+          "entailment": 0.9446298315519588,
+          "neutral": 0.03358899745029056
+        },
+        "left": "e4f1a7e732561869b2a148bef25a4d94f8e0df2ad985bc5becd39d415ef366be",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.699430790413599,
+          "entailment": 0.2198883982143029,
+          "neutral": 0.08068081137209812
+        },
+        "right": "3ab5086cc0066a8863142a67ccd641a8b6e2defb546e183506010dd66c3b6779"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:51.968626Z",
+        "input_refs": [
+          "e92c7c74ba3348d3289cbcf8636449da8cb02e77d4d953de1e46883362c35030",
+          "9bed6d1e5197fd628f1ef9b4f47a222a3de13df6b65bebd3c1e7683e47dd5989"
+        ],
+        "key": "nli:8e32e091-e07a-4429-9c5e-448744b1803d",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "388e3556eb48dcdcb3b45711c2bf245372cce76670290ecf957bd0c0be6a1075"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:51.968626Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:51.868598Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 50,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 50
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.8122437410252348,
+          "entailment": 0.13313847668560963,
+          "neutral": 0.05461778228915568
+        },
+        "left": "e92c7c74ba3348d3289cbcf8636449da8cb02e77d4d953de1e46883362c35030",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9511689764609956,
+          "entailment": 0.0030528467834662165,
+          "neutral": 0.04577817675553805
+        },
+        "right": "9bed6d1e5197fd628f1ef9b4f47a222a3de13df6b65bebd3c1e7683e47dd5989"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.097177Z",
+        "input_refs": [
+          "d012d304482d6b25a6eba223203b69395010749ee9f33dc56dcc28496d264da7",
+          "3d7c85f2da28d008a1ab272a1fa1319a55278e603bc39e998cafa6192808a67b"
+        ],
+        "key": "nli:30ed2176-a001-447a-ba42-b6c847f55280",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "d315c87b89583a31a530ef61cbbcf0a69db6d23df82d3e2db716ea1eafc414b7"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.097177Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:51.973843Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 68,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 68
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9940043922816496,
+          "entailment": 0.0025809995416823423,
+          "neutral": 0.00341460817666814
+        },
+        "left": "d012d304482d6b25a6eba223203b69395010749ee9f33dc56dcc28496d264da7",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9944205269007812,
+          "entailment": 0.0030496111510148185,
+          "neutral": 0.002529861948204068
+        },
+        "right": "3d7c85f2da28d008a1ab272a1fa1319a55278e603bc39e998cafa6192808a67b"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.227757Z",
+        "input_refs": [
+          "927c1aa3355aa493451d439e090e576de1ed1eaebd1939f7fab743e74471d09b",
+          "f4bf7246adc883e9a8cb4d2bc61130476e5aab67d2dfc7324253db202f70e868"
+        ],
+        "key": "nli:8cd19737-da1a-4603-97da-e28cf0a3bee0",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "8287b3931fd3a2eec76c7c2287671543009ad4a5e82a812796af729eb54598be"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.227757Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.100850Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 56,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 56
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.0017951651411723766,
+          "entailment": 0.0008660522044642638,
+          "neutral": 0.9973387826543635
+        },
+        "left": "927c1aa3355aa493451d439e090e576de1ed1eaebd1939f7fab743e74471d09b",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0007679889265394004,
+          "entailment": 0.9934664001995329,
+          "neutral": 0.005765610873927706
+        },
+        "right": "f4bf7246adc883e9a8cb4d2bc61130476e5aab67d2dfc7324253db202f70e868"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.329627Z",
+        "input_refs": [
+          "e0d2b2f769b3ceab3049c11ccdea2cbe253ca4afab6d21ae34a32868ba8e9bab",
+          "88ac6b635ad1556e1a213f2ac65db88d5768b1fe8cd651435b9d2745fae50d1a"
+        ],
+        "key": "nli:d9b8d839-b6bd-42a7-8912-193a1c3843a5",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "2e1b1dc3c87705e2e17fca075525e1bb2311b59c061cecd9468e11e6b1fb01cc"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.329627Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.231452Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 56,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 56
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.0007745877274587044,
+          "entailment": 0.990183219585838,
+          "neutral": 0.009042192686703164
+        },
+        "left": "e0d2b2f769b3ceab3049c11ccdea2cbe253ca4afab6d21ae34a32868ba8e9bab",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0007754488366811566,
+          "entailment": 0.0011528730958786507,
+          "neutral": 0.9980716780674401
+        },
+        "right": "88ac6b635ad1556e1a213f2ac65db88d5768b1fe8cd651435b9d2745fae50d1a"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.426504Z",
+        "input_refs": [
+          "e3cd5b4715aad93b36234d0ea952f820537fba0e0a6e25b346745a37da6dcb2d",
+          "94d578f1b935de969d5ec73f528ee2a39be229c3c3058d6b5010d023995ffe91"
+        ],
+        "key": "nli:69aa9c2b-005a-477e-bb1b-258bd38e5587",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "d66c59097c9bea2c97f13dda0e35902ef5b2ba9a741f541f54735725549bec65"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.426504Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.332959Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 46,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 46
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00037281488426770134,
+          "entailment": 0.9954216117811482,
+          "neutral": 0.004205573334584193
+        },
+        "left": "e3cd5b4715aad93b36234d0ea952f820537fba0e0a6e25b346745a37da6dcb2d",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0008605540590269793,
+          "entailment": 0.0005061557964704609,
+          "neutral": 0.9986332901445024
+        },
+        "right": "94d578f1b935de969d5ec73f528ee2a39be229c3c3058d6b5010d023995ffe91"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.520547Z",
+        "input_refs": [
+          "afac82db215c8c5c18aed6b53f7943266c8ffacb959d70b3bb320280629faad7",
+          "255635d6aa05935251e8c0ee2198e42e4ac494abf0615c5cbd14611a57e36825"
+        ],
+        "key": "nli:cd0f4776-594c-45bc-8d1a-4f1e9cc231b7",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "98e9b6efa6a748b470de0ad75380758f404c49a9251e960648ac61d8034ddd0d"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.520547Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.430311Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 44,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 44
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.0009280137786883767,
+          "entailment": 0.0004006656350650772,
+          "neutral": 0.9986713205862465
+        },
+        "left": "afac82db215c8c5c18aed6b53f7943266c8ffacb959d70b3bb320280629faad7",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0006035525088310346,
+          "entailment": 0.9923033535906169,
+          "neutral": 0.0070930939005518666
+        },
+        "right": "255635d6aa05935251e8c0ee2198e42e4ac494abf0615c5cbd14611a57e36825"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.641652Z",
+        "input_refs": [
+          "f8ffbf3b06bce0640b47f69d7d50c737cf133c9a9465c3d3360007f530d08d77",
+          "c109c172067a8fd75378111823c52641f6c4bcfa1517832ca0d37d8d959ac180"
+        ],
+        "key": "nli:a27cc67c-af77-4bf8-9cf6-883fda4e5540",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "802b35b3c8f682bea127aa95b91e8c54f9a50543d85345bc9e0908ccdb49a4aa"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.641652Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.525077Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 54,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 54
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.027592774515299037,
+          "entailment": 0.9458425535439048,
+          "neutral": 0.02656467194079618
+        },
+        "left": "f8ffbf3b06bce0640b47f69d7d50c737cf133c9a9465c3d3360007f530d08d77",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.010105255594047294,
+          "entailment": 0.9744149685586477,
+          "neutral": 0.015479775847304988
+        },
+        "right": "c109c172067a8fd75378111823c52641f6c4bcfa1517832ca0d37d8d959ac180"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.727806Z",
+        "input_refs": [
+          "cfc869446b66d53661a04449457f3ede8e4b55992233c9f32539987b75e7f481",
+          "1fdac321afb25085aac8e838fbfaf12386967cd83bfb05926538495863888b92"
+        ],
+        "key": "nli:f2a40a18-21c7-464b-92b8-a6caea18e2f3",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "0b70e0baf3adc87cd4a8d94a51908ffb6dd5be87aa9d319ee4d6d6fc244ec13c"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.727806Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.645363Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 40,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 40
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.0003154069345371378,
+          "entailment": 0.9945705459329295,
+          "neutral": 0.0051140471325333975
+        },
+        "left": "cfc869446b66d53661a04449457f3ede8e4b55992233c9f32539987b75e7f481",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.001402003897123159,
+          "entailment": 0.001386341530409716,
+          "neutral": 0.9972116545724673
+        },
+        "right": "1fdac321afb25085aac8e838fbfaf12386967cd83bfb05926538495863888b92"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.830391Z",
+        "input_refs": [
+          "3faabca9ed5bdf0a9a1d3ab8b6c22610e67013d64f1d364ae526ac0072333b20",
+          "d7cd395fe5f8db6a6e0ff3a6b6ea1c9cbf3a9969ae9f16a8c8e3cc9951c369a2"
+        ],
+        "key": "nli:49bb1eb2-8835-4563-b222-902b7ad9eeb7",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "d9f6e86043fac5b9ff161e58920b1987ebe3143c46440c9b0617c1e5a1eb3fd6"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.830391Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.731102Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 52,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 52
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9953711971596392,
+          "entailment": 0.001646383251621018,
+          "neutral": 0.0029824195887398213
+        },
+        "left": "3faabca9ed5bdf0a9a1d3ab8b6c22610e67013d64f1d364ae526ac0072333b20",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9975291632767961,
+          "entailment": 0.0008246962662484797,
+          "neutral": 0.0016461404569554103
+        },
+        "right": "d7cd395fe5f8db6a6e0ff3a6b6ea1c9cbf3a9969ae9f16a8c8e3cc9951c369a2"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.917896Z",
+        "input_refs": [
+          "b178bab0841b77926aca0e0a4c2f3c0807b4053d441e4fbc20d4890fe994a1c0",
+          "d9acf41c815bfc9f263b3863645fe966a676e9f4e9f300b9b7518c4a83450df3"
+        ],
+        "key": "nli:a2fbb9ee-17f5-421e-9378-42462ffd323e",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "972a0efd02efc6389c194b7c1a5a460bec7a706338fe21dbdc0e537ebdc8a865"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.917896Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.833862Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 44,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 44
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.2806787334500011,
+          "entailment": 0.3242314204690317,
+          "neutral": 0.39508984608096726
+        },
+        "left": "b178bab0841b77926aca0e0a4c2f3c0807b4053d441e4fbc20d4890fe994a1c0",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0043428982505925575,
+          "entailment": 0.9796089401841415,
+          "neutral": 0.016048161565265923
+        },
+        "right": "d9acf41c815bfc9f263b3863645fe966a676e9f4e9f300b9b7518c4a83450df3"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:52.990633Z",
+        "input_refs": [
+          "6120510c6fc7b41a1c0a4e067945687b7f2c7b3fdc17695740cec01e2a519db1",
+          "8ba7e67346e2fc4cbcdc17aa878745f08c598a3163a4adfe3f8d1ac6ba408dba"
+        ],
+        "key": "nli:09eb7e86-1195-481e-b0ac-0f056ac68e0c",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "0f1ed5240b75f430716e6e57c421b7279e17d702ae00aaca85ccd3a81e458683"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:52.990633Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.921207Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 64,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 64
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.7194335416930565,
+          "entailment": 0.02775218433371865,
+          "neutral": 0.2528142739732248
+        },
+        "left": "6120510c6fc7b41a1c0a4e067945687b7f2c7b3fdc17695740cec01e2a519db1",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.8071005671490052,
+          "entailment": 0.08629664370242755,
+          "neutral": 0.10660278914856713
+        },
+        "right": "8ba7e67346e2fc4cbcdc17aa878745f08c598a3163a4adfe3f8d1ac6ba408dba"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.070370Z",
+        "input_refs": [
+          "1650dabe77f6eb8cdce0a9c9bf9a21288f41150812179d5232a45a2bf514d4a2",
+          "3d82f5d87277028d4c32af617873fb7e732c5960a5c672f72ac782506262c2b8"
+        ],
+        "key": "nli:39c12f9f-76bc-4998-839e-4c98183b1722",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "10379aca3ec880e6c76494a78ad8693a42cf54e942c265e0eea06194eeb99d22"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.070370Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:52.994289Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 70,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 70
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9184797481273046,
+          "entailment": 0.0019781835354952737,
+          "neutral": 0.07954206833720023
+        },
+        "left": "1650dabe77f6eb8cdce0a9c9bf9a21288f41150812179d5232a45a2bf514d4a2",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9033965442834387,
+          "entailment": 0.0025800842407863148,
+          "neutral": 0.09402337147577493
+        },
+        "right": "3d82f5d87277028d4c32af617873fb7e732c5960a5c672f72ac782506262c2b8"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.143045Z",
+        "input_refs": [
+          "bf9efe7d9e49ca610eb803f1f0b1979aba4094a39131cfb1cf580604acd33762",
+          "bc2b18444062480e6b85b4669927c1b8e9d7b3d639a0e00ed153c4c22f7d6d27"
+        ],
+        "key": "nli:f987749c-07cc-4167-8039-5e5f154758c3",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "7c7f11dd01dbc436ad0f4b053f461f4f2e46c1b80435a0658b00d64f79f3d8bc"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.143045Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.073792Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 60,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 60
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.014225513881527409,
+          "entailment": 0.13578989868521346,
+          "neutral": 0.8499845874332591
+        },
+        "left": "bf9efe7d9e49ca610eb803f1f0b1979aba4094a39131cfb1cf580604acd33762",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.014681317501620912,
+          "entailment": 0.1817014865726821,
+          "neutral": 0.8036171959256971
+        },
+        "right": "bc2b18444062480e6b85b4669927c1b8e9d7b3d639a0e00ed153c4c22f7d6d27"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.285874Z",
+        "input_refs": [
+          "963e425828ed32ee6222776f00871982e03f8d2cccc234db50f5b0898252bdf4",
+          "b5c8025e15d42baa1349768721f55049f669901d3303f47c23b214ae79a50a45"
+        ],
+        "key": "nli:2ac0d794-a493-41d0-8186-67c9a372db04",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "d2e26afe1893d2b6e0526998d2de33ea4e8f62c12576a318c8ba91e29d1e21f3"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.285874Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.146341Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 38,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 38
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9989193572393412,
+          "entailment": 0.000543878637749169,
+          "neutral": 0.000536764122909602
+        },
+        "left": "963e425828ed32ee6222776f00871982e03f8d2cccc234db50f5b0898252bdf4",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9978845763866133,
+          "entailment": 0.0012345082701714822,
+          "neutral": 0.0008809153432152044
+        },
+        "right": "b5c8025e15d42baa1349768721f55049f669901d3303f47c23b214ae79a50a45"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.365334Z",
+        "input_refs": [
+          "14d718e985d600ac0718ba4709b22634f3209de994072b236fee4d1a82c65fcc",
+          "888f7f87079dd854f7190b27233728f5cb96d69508882208eccaaeada4696507"
+        ],
+        "key": "nli:10f8ceea-25bc-434b-ab38-ac4fc028cdb7",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "edc2377a7e61b63582d8480081a59914ce0bd59a21b2a43d31e20ab1eea0a888"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.365334Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.294291Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 46,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 46
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9994514881316912,
+          "entailment": 0.00023358249298571424,
+          "neutral": 0.0003149293753231869
+        },
+        "left": "14d718e985d600ac0718ba4709b22634f3209de994072b236fee4d1a82c65fcc",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9990322955462431,
+          "entailment": 0.00045703043696218446,
+          "neutral": 0.0005106740167948239
+        },
+        "right": "888f7f87079dd854f7190b27233728f5cb96d69508882208eccaaeada4696507"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.431371Z",
+        "input_refs": [
+          "2256b10ba2816405377e9ab4a1ad63b99acc9636bce23f0b95e529b9eeeca0a5",
+          "cf733999dd53169bd3317483ab0ce85a079f835750e29930be8639c4797ab29b"
+        ],
+        "key": "nli:8e9a30f0-e6fc-43b2-9958-d06f359b8c96",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "6e76f68a9ff07fb46e6b7ae1c5d3b4895816e0aaffa9d14ab4d0b458cd3e6c02"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.431371Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.369072Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 44,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 44
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9995262131512802,
+          "entailment": 0.00022131025413339535,
+          "neutral": 0.000252476594586545
+        },
+        "left": "2256b10ba2816405377e9ab4a1ad63b99acc9636bce23f0b95e529b9eeeca0a5",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9986832233641028,
+          "entailment": 0.000792067423813056,
+          "neutral": 0.0005247092120841318
+        },
+        "right": "cf733999dd53169bd3317483ab0ce85a079f835750e29930be8639c4797ab29b"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.541468Z",
+        "input_refs": [
+          "ca3ba3aaa72727cc68a166af4edcd67f8d5649b3e557f10792b5596ef3a2a959",
+          "a6035490f162be3202e0b07bb0b86f71cf3ed1313cc7e4245830693b0fde4c6c"
+        ],
+        "key": "nli:5915ec3e-5257-461d-bd4c-77a1c1de99d2",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "24d34fb250f5ce483c881c188eef63d1ec4e90aed278239f296e2258b31c40d9"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.541468Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.434482Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 38,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 38
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.34519155875877283,
+          "entailment": 0.03603869493556176,
+          "neutral": 0.6187697463056655
+        },
+        "left": "ca3ba3aaa72727cc68a166af4edcd67f8d5649b3e557f10792b5596ef3a2a959",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.043999291973989024,
+          "entailment": 0.747545368808412,
+          "neutral": 0.2084553392175989
+        },
+        "right": "a6035490f162be3202e0b07bb0b86f71cf3ed1313cc7e4245830693b0fde4c6c"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.634569Z",
+        "input_refs": [
+          "b56969977e143f2e8a5930a8afa1dbb9ccee0482399e6eaa1010a6dbde7c66cc",
+          "e9c850fa758e945ce62a9c6adce0ab4927e2fbebef56459d70c4152f05a142da"
+        ],
+        "key": "nli:3c19ecd4-cb43-4423-8618-b4201d071027",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "dc78914bba41bca4f468061ac6b429b517759ae654a8389c4dbc78cc5e4f3797"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.634569Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.545907Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 46,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 46
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.0006154270393326075,
+          "entailment": 0.9948449356125544,
+          "neutral": 0.004539637348112881
+        },
+        "left": "b56969977e143f2e8a5930a8afa1dbb9ccee0482399e6eaa1010a6dbde7c66cc",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0030750206386874475,
+          "entailment": 0.9873260335773598,
+          "neutral": 0.009598945783952682
+        },
+        "right": "e9c850fa758e945ce62a9c6adce0ab4927e2fbebef56459d70c4152f05a142da"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.699808Z",
+        "input_refs": [
+          "e8e2689540f096b72346406a9151dc7b56ed3babeb759fe7ae69464a38cc09a5",
+          "71a51417274ee800f5cfaddfa331d0363ee74a8bc268a14761fbb3413a8c22e3"
+        ],
+        "key": "nli:73b03c90-b62f-4c69-a78c-a92a3a16ccc8",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "6f8169b8ec827e48561e56dda1ede3669c34d8cf2c069381eec92e523737dba5"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.699808Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.638001Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 34,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 34
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9945940542467167,
+          "entailment": 0.0009369749003227611,
+          "neutral": 0.004468970852960597
+        },
+        "left": "e8e2689540f096b72346406a9151dc7b56ed3babeb759fe7ae69464a38cc09a5",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9902596022545981,
+          "entailment": 0.003698908554944985,
+          "neutral": 0.00604148919045701
+        },
+        "right": "71a51417274ee800f5cfaddfa331d0363ee74a8bc268a14761fbb3413a8c22e3"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.769004Z",
+        "input_refs": [
+          "880443df55019ea916f6117c2f77868e3cd170f407b473e3769761a010e1add7",
+          "9ec5cb19f4aef65d22c56737f8cabe9906f15dda72b586359ca325ce33083f88"
+        ],
+        "key": "nli:ef27f906-bc82-42d4-bf87-5e34100f7593",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "9166c6b807b20ae9f6b1ea75052e4665b6190cdccf7168f31c2df8355666a39a"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.769004Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.705084Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 40,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 40
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.000261155089702717,
+          "entailment": 0.9972749187193287,
+          "neutral": 0.002463926190968603
+        },
+        "left": "880443df55019ea916f6117c2f77868e3cd170f407b473e3769761a010e1add7",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.00019894250440662695,
+          "entailment": 0.9978468743066289,
+          "neutral": 0.001954183188964372
+        },
+        "right": "9ec5cb19f4aef65d22c56737f8cabe9906f15dda72b586359ca325ce33083f88"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.876360Z",
+        "input_refs": [
+          "ed327d586fb7385fd6261e80b371cc66843b13c6bf446d1de73e6014d7564e66",
+          "b9ad17baf8336917441adcdbd8cfbf64e83785928c4b5246c1793b88c96feedb"
+        ],
+        "key": "nli:ca83ebd0-8fe8-4857-a062-0c153a66ae99",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "4f934e808f1bf248c9d232adb07f7158e4318f881d0270354e1c7c18b303832d"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.876360Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.772340Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 58,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 58
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9737329212662308,
+          "entailment": 0.015802953444952528,
+          "neutral": 0.010464125288816711
+        },
+        "left": "ed327d586fb7385fd6261e80b371cc66843b13c6bf446d1de73e6014d7564e66",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9236910972656649,
+          "entailment": 0.03443274506663172,
+          "neutral": 0.041876157667703306
+        },
+        "right": "b9ad17baf8336917441adcdbd8cfbf64e83785928c4b5246c1793b88c96feedb"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:53.945801Z",
+        "input_refs": [
+          "a37536499e970c1134892ad5d183ba626a154faecc973d0b60f9df19834bd30d",
+          "182823a166a9a980a47dc4e061d8f9f312c575604e6e9e547c53c72fcdff1da3"
+        ],
+        "key": "nli:a0eeb6ad-f756-40f0-a920-454171612484",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "9afbf6ff0a88d1465ecfbdcb3ac63f374a07cffc579741e321de312f26878e2f"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:53.945801Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.879680Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 50,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 50
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9257632766092313,
+          "entailment": 0.04373075956981868,
+          "neutral": 0.03050596382095005
+        },
+        "left": "a37536499e970c1134892ad5d183ba626a154faecc973d0b60f9df19834bd30d",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9874382291429037,
+          "entailment": 0.006102801962712887,
+          "neutral": 0.006458968894383518
+        },
+        "right": "182823a166a9a980a47dc4e061d8f9f312c575604e6e9e547c53c72fcdff1da3"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:54.028333Z",
+        "input_refs": [
+          "9a23491bd2ef51f7b932d1f01a0e018fc38057fc4758c4f299b19957471d0c53",
+          "d0626c0f2f524a40e5697915cc6a89ee657bb10a94e849cb101e1b91e14dbd79"
+        ],
+        "key": "nli:cfc218f8-f45f-4223-9b90-fdee381637c2",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "33ad3c2d66626ffe7a3198bc8f18e2d70b5726fc001b216f779b219d13c65b81"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:54.028333Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:53.951076Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 74,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 74
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.7689506186747872,
+          "entailment": 0.004186145603804697,
+          "neutral": 0.22686323572140807
+        },
+        "left": "9a23491bd2ef51f7b932d1f01a0e018fc38057fc4758c4f299b19957471d0c53",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.7906026133210036,
+          "entailment": 0.0029670238621902663,
+          "neutral": 0.20643036281680616
+        },
+        "right": "d0626c0f2f524a40e5697915cc6a89ee657bb10a94e849cb101e1b91e14dbd79"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:54.111109Z",
+        "input_refs": [
+          "bdb1f58b0e3af484996e37252e8c8cc3ccd9f3a46ea201aac02f677d9d0c385d",
+          "38e13c50ac6812180ce9817083ebbddc76a3f28100c606ab9f224d164bb0e076"
+        ],
+        "key": "nli:b5243d74-9dcc-49aa-9e6c-a1b7320e02cc",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "c2755a8ce49f9daca6ac0cd5f0a33114e4823765ee5754d5d526a7a37dd85283"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:54.111109Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:54.034236Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 48,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 48
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9700501022771747,
+          "entailment": 0.0170868523998168,
+          "neutral": 0.012863045323008348
+        },
+        "left": "bdb1f58b0e3af484996e37252e8c8cc3ccd9f3a46ea201aac02f677d9d0c385d",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9785321285060591,
+          "entailment": 0.001434739003358548,
+          "neutral": 0.020033132490582393
+        },
+        "right": "38e13c50ac6812180ce9817083ebbddc76a3f28100c606ab9f224d164bb0e076"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:54.181903Z",
+        "input_refs": [
+          "96b87400d53746f7f87dd5b8db1c352c857318f322cfa2e3b5888f5609ad2a3e",
+          "9d8a2ebc733c3174f7e1eb8c7c15395bcd391b9d5b10a95632c3be5805c1f857"
+        ],
+        "key": "nli:f3b4d5e2-2a3e-4c37-965a-ef24a6f8b6f7",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "85d6f4628a4b62ab786e5090cb6bc5729dd1ee17a84aa5fece0f31550b962166"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:54.181903Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:54.114877Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 36,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 36
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.000302811997060566,
+          "entailment": 0.9968675450879851,
+          "neutral": 0.00282964291495423
+        },
+        "left": "96b87400d53746f7f87dd5b8db1c352c857318f322cfa2e3b5888f5609ad2a3e",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.00022660384893738477,
+          "entailment": 0.9972227685187055,
+          "neutral": 0.0025506276323569873
+        },
+        "right": "9d8a2ebc733c3174f7e1eb8c7c15395bcd391b9d5b10a95632c3be5805c1f857"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:54.248867Z",
+        "input_refs": [
+          "bc621487a77ff07c360f02d84554cf626d7513d6791fd63068db12ec35d46881",
+          "b13513f504bdff7cf55f86d0f0e9f4c6cc5beb6d8d7e909cac9959e99bfbb38e"
+        ],
+        "key": "nli:678a2fec-be57-44f9-84f2-747e844aefc9",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "eabc6dd8775813c9e656f21bf6c9d34cc982c1ebe2835ddfc089fdcc1b632f01"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:54.248867Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:54.185112Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 42,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 42
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00031451763848195193,
+          "entailment": 0.9968030515844825,
+          "neutral": 0.00288243077703557
+        },
+        "left": "bc621487a77ff07c360f02d84554cf626d7513d6791fd63068db12ec35d46881",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.00031451763848195193,
+          "entailment": 0.9968030515844825,
+          "neutral": 0.00288243077703557
+        },
+        "right": "b13513f504bdff7cf55f86d0f0e9f4c6cc5beb6d8d7e909cac9959e99bfbb38e"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:54.317168Z",
+        "input_refs": [
+          "bb1e2144d7d84d599ea63e948c5ef4bbcc6555b67035d6be3b495044b589b87f",
+          "40b15971cb95b3a376a8e44694fb74c9e02c083fafb659b16fc0131d5d28c535"
+        ],
+        "key": "nli:935f7203-4ffd-4a70-b469-68535a1d67bc",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "2584497f07c92fca328edd560b88198f70e6f3e910cd0c71ceb05b67f9639378"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:54.317168Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:54.253217Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 52,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 52
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9837568601477957,
+          "entailment": 0.012115794696726865,
+          "neutral": 0.004127345155477402
+        },
+        "left": "bb1e2144d7d84d599ea63e948c5ef4bbcc6555b67035d6be3b495044b589b87f",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9803469058972337,
+          "entailment": 0.012052355764533652,
+          "neutral": 0.007600738338232554
+        },
+        "right": "40b15971cb95b3a376a8e44694fb74c9e02c083fafb659b16fc0131d5d28c535"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:54.377120Z",
+        "input_refs": [
+          "10b2c6af57df990a80ec6643f4b62d3801303997ba9580770e1200c1cf216c74",
+          "be9570936cc41c9efc57df21670214cf8cb0af3ff8572b5690fc0a18693e12a6"
+        ],
+        "key": "nli:101d6e6f-d202-4baa-837d-9c3ba879e7d9",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "64bcc777af1a5472e370f5aebbb80ff20e48e978fbe9714e44d2c6252f0399ff"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:54.377120Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:54.320280Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 44,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 44
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00019064093885110385,
+          "entailment": 0.9979336075622464,
+          "neutral": 0.0018757514989024865
+        },
+        "left": "10b2c6af57df990a80ec6643f4b62d3801303997ba9580770e1200c1cf216c74",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.00019108049278803205,
+          "entailment": 0.9976974997217101,
+          "neutral": 0.002111419785501893
+        },
+        "right": "be9570936cc41c9efc57df21670214cf8cb0af3ff8572b5690fc0a18693e12a6"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:54.432835Z",
+        "input_refs": [
+          "096fb9dc5f5c0d2cae6fd4d4d34d8ff04db4ca7d60381bc152addfeac92d380f",
+          "8c3c7878b5959f1d9192d0c00f0dcf2a8278d9c5ae4bdc2a4fc69ee85287f01d"
+        ],
+        "key": "nli:51ebb842-a71e-4608-8618-828087d8032d",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "1ea6b1bc98873e2fa44b24b7596faf96133a406153ff2932a3dff76fc6019286"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:54.432835Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:54.380187Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 40,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 40
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.9991661694744707,
+          "entailment": 0.0003122111921410013,
+          "neutral": 0.0005216193333882657
+        },
+        "left": "096fb9dc5f5c0d2cae6fd4d4d34d8ff04db4ca7d60381bc152addfeac92d380f",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.9980894551777624,
+          "entailment": 0.001133446625196923,
+          "neutral": 0.0007770981970407921
+        },
+        "right": "8c3c7878b5959f1d9192d0c00f0dcf2a8278d9c5ae4bdc2a4fc69ee85287f01d"
+      }
+    },
+    {
+      "execution": {
+        "configuration_version": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "cost": {
+          "amount": "0",
+          "currency": "USD"
+        },
+        "finished_at": "2026-12-19T19:24:54.502109Z",
+        "input_refs": [
+          "270bf2381882d859794b6db631ec48cd3405060f1dc8538e7035cbcb3d5e5b67",
+          "4f825e94d0ec5aa5d219407ac6b0bdeca0aa37f529c987926d2887d4f14caf35"
+        ],
+        "key": "nli:3a7386d8-371a-4d0e-bf0b-c7ada8651851",
+        "model_name": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "model_version": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "outcome": "succeeded",
+        "output_refs": [
+          "f4c33eddc5076981b1d18385f3692fb9e12d265926e0d6af37f9bd55da060ae7"
+        ],
+        "prompt_version": null,
+        "provider": "local-cpu",
+        "recorded_at": "2026-12-19T19:24:54.502109Z",
+        "reservation_id": null,
+        "started_at": "2026-12-19T19:24:54.436160Z",
+        "tokens": {
+          "cached_input_tokens": null,
+          "input_tokens": 46,
+          "other_billable_tokens": null,
+          "output_tokens": null,
+          "total_tokens": 46
+        }
+      },
+      "votes": {
+        "forward": {
+          "contradiction": 0.00037553570541638045,
+          "entailment": 0.9954213928441257,
+          "neutral": 0.004203071450457968
+        },
+        "left": "270bf2381882d859794b6db631ec48cd3405060f1dc8538e7035cbcb3d5e5b67",
+        "profile": "cf44a8b6bf512ea4dcc472471363af41e5f977db2e1cb396f65b664a52e9feb6",
+        "reverse": {
+          "contradiction": 0.0009441950736034083,
+          "entailment": 0.0005507559275080693,
+          "neutral": 0.9985050489988885
+        },
+        "right": "4f825e94d0ec5aa5d219407ac6b0bdeca0aa37f529c987926d2887d4f14caf35"
+      }
+    }
+  ],
+  "threshold": 0.8,
+  "transfer": {
+    "input_tokens": 2372,
+    "rows": [
+      {
+        "agreed": "equivalent",
+        "basis": "explicit_agent",
+        "id": 1,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "explicit_agent",
+        "id": 2,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "explicit_agent",
+        "id": 3,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "explicit_agent",
+        "id": 4,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "explicit_agent",
+        "id": 5,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "explicit_agent",
+        "id": 6,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "same_clause",
+        "id": 7,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "equivalent",
+        "basis": "same_clause",
+        "id": 8,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [],
+        "rule": "equivalent"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 9,
+        "model": "equivalent",
+        "previous": "equivalent",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 10,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 11,
+        "model": "conflict",
+        "previous": "conflict",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 12,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 13,
+        "model": "conflict",
+        "previous": "conflict",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "conflict",
+        "basis": "opposite_duty",
+        "id": 14,
+        "model": "conflict",
+        "previous": "conflict",
+        "reasons": [],
+        "rule": "conflict"
+      },
+      {
+        "agreed": "hold",
+        "basis": "duration",
+        "id": 15,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "model_disagrees"
+        ],
+        "rule": "forward"
+      },
+      {
+        "agreed": "hold",
+        "basis": "duration",
+        "id": 16,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "model_disagrees"
+        ],
+        "rule": "reverse"
+      },
+      {
+        "agreed": "hold",
+        "basis": "duration",
+        "id": 17,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "model_uncertain"
+        ],
+        "rule": "reverse"
+      },
+      {
+        "agreed": "hold",
+        "basis": "duration",
+        "id": 18,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "model_uncertain"
+        ],
+        "rule": "forward"
+      },
+      {
+        "agreed": "hold",
+        "basis": "duration",
+        "id": 19,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "model_disagrees"
+        ],
+        "rule": "forward"
+      },
+      {
+        "agreed": "hold",
+        "basis": "duration",
+        "id": 20,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "model_disagrees"
+        ],
+        "rule": "reverse"
+      },
+      {
+        "agreed": "hold",
+        "basis": "conditional_duty",
+        "id": 21,
+        "model": "reverse",
+        "previous": "hold",
+        "reasons": [
+          "model_disagrees"
+        ],
+        "rule": "forward"
+      },
+      {
+        "agreed": "hold",
+        "basis": "conditional_duty",
+        "id": 22,
+        "model": "forward",
+        "previous": "hold",
+        "reasons": [
+          "model_disagrees"
+        ],
+        "rule": "reverse"
+      },
+      {
+        "agreed": "forward",
+        "basis": "frequency",
+        "id": 23,
+        "model": "forward",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "forward"
+      },
+      {
+        "agreed": "reverse",
+        "basis": "frequency",
+        "id": 24,
+        "model": "reverse",
+        "previous": "hold",
+        "reasons": [],
+        "rule": "reverse"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object+subject",
+        "id": 25,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "object+subject"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "unparsed",
+        "id": 26,
+        "model": "forward",
+        "previous": "hold",
+        "reasons": [
+          "unparsed"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "subject",
+        "id": 27,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "subject"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object",
+        "id": 28,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "object"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "context",
+        "id": 29,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "context"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "conditions",
+        "id": 30,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "conditions"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "exceptions",
+        "id": 31,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "exceptions"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 32,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 33,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 34,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "predicate",
+        "id": 35,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "predicate"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "unparsed",
+        "id": 36,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "unparsed"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "modality",
+        "id": 37,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "modality"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "modality",
+        "id": 38,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "modality"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "quantity",
+        "id": 39,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "quantity"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object+quantity",
+        "id": 40,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "object+quantity"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object+quantity",
+        "id": 41,
+        "model": "hold",
+        "previous": "hold",
+        "reasons": [
+          "object+quantity"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object+quantity",
+        "id": 42,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "object+quantity"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "object+quantity",
+        "id": 43,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "object+quantity"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "definitions",
+        "id": 44,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "definitions"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "applicability",
+        "id": 45,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "applicability"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "section",
+        "id": 46,
+        "model": "equivalent",
+        "previous": "hold",
+        "reasons": [
+          "section"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "authority",
+        "id": 47,
+        "model": "conflict",
+        "previous": "hold",
+        "reasons": [
+          "authority"
+        ],
+        "rule": "hold"
+      },
+      {
+        "agreed": "hold",
+        "basis": "revision",
+        "id": 48,
+        "model": "forward",
+        "previous": "hold",
+        "reasons": [
+          "revision"
+        ],
+        "rule": "hold"
+      }
+    ],
+    "stats": {
+      "agreed": {
+        "correct": 38,
+        "correct_direction": 2,
+        "false_conflict": 0,
+        "false_equivalence": 0,
+        "held": 34,
+        "missed": 10,
+        "wrong_links": 0
+      },
+      "model": {
+        "correct": 21,
+        "correct_direction": 2,
+        "false_conflict": 15,
+        "false_equivalence": 6,
+        "held": 7,
+        "missed": 2,
+        "wrong_links": 25
+      },
+      "previous": {
+        "correct": 30,
+        "correct_direction": 0,
+        "false_conflict": 0,
+        "false_equivalence": 0,
+        "held": 42,
+        "missed": 18,
+        "wrong_links": 0
+      },
+      "rule": {
+        "correct": 46,
+        "correct_direction": 10,
+        "false_conflict": 0,
+        "false_equivalence": 0,
+        "held": 26,
+        "missed": 2,
+        "wrong_links": 0
+      }
+    },
+    "version": "english-transfer/1"
+  }
+}

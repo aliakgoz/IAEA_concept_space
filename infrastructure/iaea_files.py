@@ -10,7 +10,7 @@ from pydantic import Field
 from core.knowledge_model.source import OriginalContent, SourceIntegrityError
 from infrastructure.iaea_hierarchy import DIRECTORY, Fixed, hierarchy
 
-FILE_DIGEST = "55679731a5a2ce3c284d386bbf818c353a9f22a7250b16a1fb428eba04873c12"
+FILE_DIGEST = "9668dba445d28acd97bc7993408a58040102452062ac4be0c489926fb8f4d329"
 FILES = DIRECTORY / "english-files.jsonl"
 RIGHTS_URL = "https://www.iaea.org/publications/rights-and-permissions"
 
@@ -43,8 +43,10 @@ def reviewed_files(path: Path = FILES) -> tuple[EnglishFile, ...]:
         "safety_fundamentals", "requirements", "security_fundamentals", "recommendations",
     )]
     # Append each wave in register order. Do not renumber archived file slots.
-    expected.extend([r for r in catalogue if r.level == "safety_guides"][:5])
-    expected.extend([r for r in catalogue if r.level == "implementing_guides"][:2])
+    safety = [r for r in catalogue if r.level == "safety_guides"]
+    security = [r for r in catalogue if r.level == "implementing_guides"]
+    expected.extend(safety[:5] + security[:2])
+    expected.extend(safety[5:6] + security[2:3])
     if len(rows) != len(expected) or len({r.sha256 for r in rows}) != len(rows):
         raise SourceIntegrityError("Incomplete or duplicate PDF identity")
     for r, p in zip(rows, expected, strict=True):

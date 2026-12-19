@@ -7,11 +7,12 @@ from uuid import UUID
 
 from pydantic import Field, StringConstraints
 
-from core.knowledge_model.entailment import Digest, fingerprint
+from core.knowledge_model.entailment import Claim, Digest, Votes, fingerprint
 from core.knowledge_model.pdf import PdfAnchor
 from core.knowledge_model.records import Record
 from core.knowledge_model.source import SourceIntegrityError
 from core.source_traceability.entailment import POLICY, Screen, screen
+from core.source_traceability.support import Review, compare
 from infrastructure.hybrid_search import approved_source, numbered_passages, recheck
 from infrastructure.iaea_page_review import page_screen
 
@@ -21,6 +22,7 @@ _INTERROGATIVE = re.compile(r"^(who|what|which|when|where|why|how|is|are|do|does
 
 def is_question(text: str) -> bool:
     return "?" in text or bool(_INTERROGATIVE.match(text.strip()))
+
 
 Number = Annotated[str, StringConstraints(min_length=1, max_length=64, pattern=r"^[0-9]+(?:\.[0-9]+)*$")]
 
@@ -112,3 +114,28 @@ def reopen(reader, originals, receipt: Receipt) -> tuple[Item, ...]:
     if new != receipt:
         raise SourceIntegrityError("Changed context, evidence, controls or review request")
     return rows
+
+
+def compare_evidence(reader, originals, receipt: Receipt, left: Claim, right: Claim, votes: Votes,
+                     *, profile: str, minimum: float) -> Review:
+    """Recheck two selected assertions against authorized lines before releasing a suggestion.
+
+    The controller supplies reviewed scope and model provenance. Both assertions must
+    correspond to complete retrieved paragraphs. A query can never supply a premise.
+    """
+    items = reopen(reader, originals, receipt)
+    index = {tuple(a.statement.id for a in item.lines): item for item in items}
+    if left.statements == right.statements:
+        raise SourceIntegrityError("Select two different passages")
+    sections = []
+    for claim in (left, right):
+        item = index.get(claim.statements)
+        if (not item or item.hold or claim.revision != receipt.request.revision
+                or claim.text != " ".join(a.fragment.text for a in item.lines)):
+            raise SourceIntegrityError("Unmatched or held evidence")
+        sections.append(tuple(a.statement.id for a in item.headings))
+    if sections[0] != sections[1]:
+        raise SourceIntegrityError("Different heading paths require review")
+    comparison = compare(left, right, votes, profile=profile, minimum=minimum)
+    recheck(reader, receipt.request.revision)
+    return comparison

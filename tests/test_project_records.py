@@ -87,7 +87,7 @@ def test_ready_queue_preserves_stage_gates_and_visible_blockers():
     plan = json.loads(_read("TASK_QUEUE.json"))
     stage = {item["id"]: item for item in plan["tasks"]}
     result = inspect_plan(plan)
-    assert result["ready"][:3] == ["TASK-003-D2", "TASK-002-N", "TASK-002-J"]
+    assert result["ready"][:3] == ["TASK-002-N", "TASK-003-D3", "TASK-002-J"]
     steps = {item["id"]: item for s in stage.values() for item in s.get("subtasks", [])}
     assert set(steps["TASK-003-C"]["dependencies"]) == {"TASK-002-F", "TASK-003-B"}
     assert steps["TASK-003-C"]["status"] == "completed" and steps["TASK-003-C"]["evidence"]
@@ -95,6 +95,8 @@ def test_ready_queue_preserves_stage_gates_and_visible_blockers():
     first, second, third = steps["TASK-003-D"]["subtasks"]
     assert first["id"] == "TASK-003-D1" and first["status"] == "completed" and first["evidence"]
     assert second["dependencies"] == [first["id"]] and third["dependencies"] == [second["id"]]
+    assert second["status"] == "completed" and second["evidence"]
+    assert third["status"] == "ready" and second["id"] not in result["ready"]
     assert steps["TASK-003-D"]["status"] == "in_progress"
     worker = steps["TASK-003-E"]
     assert worker["status"] == "in_progress"

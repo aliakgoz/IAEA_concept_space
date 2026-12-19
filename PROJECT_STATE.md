@@ -1,6 +1,6 @@
 # Project state
 
-**English-only checkpoint, 2026-12-19.** The active search and inference sets are English v2. Prior evidence is preserved in Git. Admission and reuse require reviewed English metadata. No new IAEA documents or verified claims were added.
+**English-only checkpoint, 2026-12-19.** The active search and inference sets include English v2 and the separate English transfer tests. Prior evidence is preserved in Git. Admission and reuse require reviewed English metadata. No new IAEA documents or verified claims were added.
 
 **Current state** — Stage 0 audit and local Stage 1 foundation checks complete. Stage 2 document processing in progress. Checkpoint 2026-12-19.
 
@@ -21,7 +21,7 @@
 - TASK-002-F adds [revision history and selective comparison](documentation/PDF_REVISIONS.md). Four approved test editions produced zero new proposals for a layout change, one for a modal change and four for a change of applicability. Confirmed historical access after database restore.
 - TASK-003-B adds a [24-query development baseline](evaluation/RETRIEVAL.md). Correct passages stayed at 13 of 17 after numeric checks removed three extra matches. Four paraphrases remain unresolved. The prior checkpoint passed 159 local tests.
 - TASK-002-G adds [structured PDF evidence and DOCX, HTML and XML imports](documentation/STRUCTURE.md). Both PDF drawing orders matched 34 source positions. Each of the three other formats retained four test blocks, element paths and original bytes. All 189 local tests passed without skips. Independent review remains open.
-- Stage 2 has eight verified requirements and two partial requirements. Stage 3 has an early search implementation and still needs Stage 2 before acceptance. Run `python -m scripts.check_plan` for the next steps. TASK-003-D2 has the highest ready priority for directional and passive-voice checks in English. Follow with TASK-002-N. TASK-003-E3 needs authorized infrastructure. TASK-002-E and L passed for the personal reference scope. [Task queue](TASK_QUEUE.json) · [Draft pull request](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
+- Stage 2 has eight verified requirements and two partial requirements. Stage 3 has an early search implementation and still needs Stage 2 before acceptance. Run `python -m scripts.check_plan` for the next steps. TASK-002-N has the highest ready priority. Follow with TASK-003-D3 for durable review. TASK-003-E3 needs authorized infrastructure. TASK-002-E and L passed for the personal reference scope. [Task queue](TASK_QUEUE.json) · [Draft pull request](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
 
 - TASK-003-C completed the [CPU development benchmark](documentation/SEMANTIC.md) with real local models and an interrupted process. Retrieval reached 16 of 16 positive top hits. A score-only cutoff still selected five of eight unsupported controls. No claim was accepted. No GPU or cloud service was used.
 
@@ -30,6 +30,8 @@
 - TASK-003-E1 verified [local controller recovery](documentation/WORKER_RECOVERY.md). A deliberate exit left two objects and one database receipt. The restored CPU process reused 16 paragraphs, computed two and then reused all 18 on a second read. All source locations and three vector representations matched the reference. The run did not require a GPU, remote host or provider spending.
 
 ## Semantic review on 2026-12-19
+
+TASK-003-D2 completed the [new English comparison](documentation/TRANSFER.md). Agreement gave 38 correct decisions out of 48 compared with 30 under D1. It suggested 14 correct links and held ten more, including eight of ten one-way relations. The earlier 40 fell from 35 correct to 34. The 20 new questions produced ten correct first hits and two high scoring but unsupported first hits. All 100 candidate positions matched. No answer or graph edge was created.
 
 TASK-003-D1 [replayed 24 English queries and evaluated 40 pairs](documentation/ENTAILMENT.md). The 0.5 screen retained all 13 supported first hits and flagged all five unsupported candidates above that cutoff. Without the cutoff two unsupported questions remain unresolved. All 120 original candidate positions matched. A separate local NLI run and replay recovered all 40 pairs. Context checks held 27, including a passive construction and four one-way relations. The 13 remaining suggestions matched the development labels. The next task extends this evaluation. No source was promoted to a knowledge claim.
 
@@ -41,7 +43,9 @@ A separate self-authored CPU experiment reused 16 paragraphs, computed two and v
 
 ## IAEA coverage
 
-TASK-002-M checked the [first guides and 128 page flags](documentation/GUIDE_REVIEW.md). The current two-series snapshot has 185 publications and 29 ISBNs. Of 26 exact English files, 23 entered the private collection with 2,506 pages. Three remain view-only. A local copy of the stopped object store and a restored database reproduced 259 sampled literal results and all 23 file identities. This is a source test. No IAEA concept or paragraph association has been accepted.
+TASK-002-N checked GSG-5 and NSS No. 8-G (Rev. 1). The same 185 records now have 31 verified ISBNs. There are 28 checked files with 2,886 pages, 25 screened with 2,638 pages, 137 page holds and 18 held diagram regions. Two new files await private archive intake and restart checks. Three remain view-only.
+
+TASK-002-M checked the [first guides and 128 page flags](documentation/GUIDE_REVIEW.md). At that checkpoint the two series had 185 publications and 29 ISBNs. Of 26 exact English files, 23 entered the private collection with 2,506 pages. Three remain view-only. A local copy of the stopped object store and a restored database reproduced 259 sampled literal results and all 23 file identities. This is a source test. No IAEA concept or paragraph association has been accepted.
 
 ### Initial private reference check
 

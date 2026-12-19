@@ -1,6 +1,6 @@
 # Implementation plan
 
-**Scope update, 2026-12-19.** Use only English editions, input examples, tasks, interface text and outputs in every stage. Maintain the [English benchmark](documentation/SEMANTIC.md). Test voice, modality and implication in English in TASK-003-D2.
+**Scope update, 2026-12-19.** Use only English editions, input examples, tasks, interface text and outputs in every stage. Maintain the [English benchmark](documentation/SEMANTIC.md). Retain the [English transfer results](documentation/TRANSFER.md) alongside both v2 benchmarks.
 
 All stages retain the complete ESKU architecture and the NROKS application scope in PROJECT_SCOPE.md. Use eligible IAEA publications first, then expand progressively to other nuclear and radiation sources. Task IDs and dependencies are in TASK_QUEUE.json. A stage is complete only when its requirements have implementation and verification evidence. See [BASELINE_AUDIT.md](documentation/BASELINE_AUDIT.md) for the initial mapping and environment review.
 
@@ -35,7 +35,7 @@ The stage numbers identify acceptance gates. A subtask can start when its own in
 | 5d | 003-E3 | When resources and processing locations are authorized, verify cross-host recovery, GPU quality, termination and actual costs. No automated rental. |
 | 6 | 002-J, 002-I | Route missing text to review. Use OCR only where required. Obtain independent evaluation of the supported layouts and formats before accepting the document stage. |
 
-Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. TASK-003-D1 [screened candidates and measured directed inference](documentation/ENTAILMENT.md). Start TASK-003-D2 with independent examples and the five missed links. Keep controlled model routing in TASK-003-D3. Use TASK-002-N to continue in official IAEA guide order and verify diagram structure. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
+Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. TASK-003-D1 [screened candidates and measured directed inference](documentation/ENTAILMENT.md). TASK-003-D2 compared the new policy on 48 pairs and 20 questions. Resume TASK-002-N with the two screened files and independent verification of the two held diagrams. Then test durable review, synonym scope, unanswered questions and controlled model routing in TASK-003-D3. Keep the previous failures visible. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
 
 ## Working method
 

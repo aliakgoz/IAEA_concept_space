@@ -21,3 +21,5 @@
 {"code":"GSG-3","sha256":"715e663943dbbd60f0fab8b2211cdf4828a17977018f2527b69f43ac2dfa6349","kinds":{"distribution":[171],"print_mark":[174],"trace":[116,168,170,173],"white":[18]},"no_terms":[18,116,168,170,173,174],"replacement":[171]}
 {"code":"NSS No. 2-G (Rev. 1)","sha256":"b1023463a2c957c8eaddea816a8bcbf1df613d8e121d47dcfdb6e6ee65547902","kinds":{"catalogue":[79],"print_mark":[78],"white":[12,56,77]},"no_terms":[12,56,77,78],"replacement":[]}
 {"code":"NSS No. 7","sha256":"473dfffa3aa3ba37903919c96914a67c0092f55f5ac90b177d93685ff6bb5f09","kinds":{},"no_terms":[],"replacement":[]}
+{"code":"GSG-5","sha256":"5e220d9eecbd97506152016a9a05e793158a822fe462ec6f818f533841ccaed8","kinds":{"print_mark":[78],"white":[8,74,77]},"no_terms":[8,74,77,78],"replacement":[]}
+{"code":"NSS No. 8-G (Rev. 1)","sha256":"1a29932bca0661ce27d7782fa0eb8860b3e86ee6a857256c9ac02d25aa391f08","kinds":{"catalogue":[51],"cover":[1],"print_mark":[50],"series_note":[2],"white":[48]},"no_terms":[48,50],"replacement":[]}

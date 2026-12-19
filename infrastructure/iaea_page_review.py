@@ -5,12 +5,16 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field
+
 from core.knowledge_model.source import OriginalContent, SourceIntegrityError
 from infrastructure.iaea_files import reviewed_files
 from infrastructure.iaea_hierarchy import DIRECTORY, Fixed
 
 PAGES = DIRECTORY / "reviewed-pages.jsonl"
-REVIEW_DIGEST = "d6e938ff5bd08093ce06b25dc1a8a178d3a3d975b5b555963648c4ef0ed88354"
+REVIEW_DIGEST = "755639588b5e00625ce6037a478c0fb25ef3e89d2fbc45809b90d386b86f4c4c"
+REGIONS = DIRECTORY / "definition-regions.jsonl"
+REGION_DIGEST = "830734c0bae95425b195f11b00cd623b9ca6f4ca71f07fe675d1cb5cabe8e6c6"
 Kind = Literal["white", "trace", "print_mark", "cover", "catalogue", "distribution",
                "series_note", "definition_diagram"]
 
@@ -60,6 +64,46 @@ def reviews(path: Path = PAGES) -> tuple[PageReview, ...]:
     return tuple(r.model_copy(deep=True) for _, _, r in _load(path))
 
 
+class Region(Fixed):
+    parent: int | None
+    box: tuple[float, float, float, float]
+    symbols: str = Field(pattern="^[0-9a-f]{64}$")
+
+
+class Diagram(Fixed):
+    code: str
+    sha256: str
+    page: int
+    printed: int = Field(gt=0)
+    scope: Literal["plant_design", "research_facility_design"]
+    width: float = Field(gt=0)
+    height: float = Field(gt=0)
+    regions: tuple[Region, ...]
+    state: Literal["hold"]
+
+    def check(self) -> None:
+        if tuple(r.parent for r in self.regions) != (None, 0, 0, 1, 1, 2, 2, 6, 6):
+            raise SourceIntegrityError("Unexpected definition branches")
+        for region in self.regions:
+            x, y, right, bottom = region.box
+            if not (0 <= x < right <= self.width and 0 <= y < bottom <= self.height):
+                raise SourceIntegrityError("Invalid region box")
+
+
+def diagrams(path: Path = REGIONS) -> tuple[Diagram, ...]:
+    """Return held image references. Line fingerprints preserve extraction errors."""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != REGION_DIGEST:
+        raise SourceIntegrityError("Unreviewed diagram record")
+    items = tuple(Diagram.model_validate_json(line) for line in raw.splitlines())
+    expected = [(r.code, r.sha256, n) for r in reviews() for n in r.kinds.get("definition_diagram", ())]
+    if [(d.code, d.sha256, d.page) for d in items] != expected:
+        raise SourceIntegrityError("Definition pages do not match")
+    for item in items:
+        item.check()
+    return items
+
+
 def page_screen(original: OriginalContent, pages: tuple[int, ...]) -> Literal[
         "unreviewed", "hold", "no_flag"]:
     """Additional quality veto. No result grants access or confirms a proposition."""
@@ -82,7 +126,7 @@ def main() -> None:
     print(json.dumps(dict(files=len(records), flagged=sum(by_kind.values()), kinds=by_kind,
                           no_terms=sum(len(item.no_terms) for item in records),
                           replacement=sum(len(item.replacement) for item in records),
-                          expert_review=False), indent=2))
+                          diagram_regions=sum(len(d.regions) for d in diagrams()), expert_review=False), indent=2))
 
 
 if __name__ == "__main__":

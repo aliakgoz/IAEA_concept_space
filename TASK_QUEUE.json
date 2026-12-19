@@ -430,12 +430,13 @@
         {
           "id": "TASK-002-N",
           "title": "Continue the two IAEA guide sequences and resolve the two definition diagrams",
-          "status": "ready",
+          "status": "in_progress",
           "priority": 77,
           "dependencies": [
             "TASK-002-M"
           ],
-          "acceptance": "Resume Safety Guides at GSG-5 and Nuclear Security Implementing Guides at NSS No. 8-G (Rev. 1). Keep reviewed editions and exclusions in IAEA order. Review each new English file and page flag. Verify the diagram labels, branches and scope on SSR-2/1 (Rev. 1) physical page 89 and SSR-3 physical page 143 against original images. Retain the observed symbols and source boxes. Keep them on hold until independently checked."
+          "acceptance": "Resume Safety Guides at GSG-5 and Nuclear Security Implementing Guides at NSS No. 8-G (Rev. 1). Keep reviewed editions and exclusions in IAEA order. Review each new English file and page flag. Verify the diagram labels, branches and scope on SSR-2/1 (Rev. 1) physical page 89 and SSR-3 physical page 143 against original images. Retain the observed symbols and source boxes. Keep them on hold until independently checked.",
+          "evidence": "2026-12-19. Verified GSG-5 and NSS No. 8-G (Rev. 1) from the two official sequences. Screened 132 pages and reviewed nine flags. Pinned 18 held regions from two older diagrams. Confirm the private restore, then replay both new files. Independent diagram checks remain open. See documentation/GUIDE_REVIEW.md."
         }
       ]
     },
@@ -561,22 +562,23 @@
             {
               "id": "TASK-003-D2",
               "title": "Validate one-way support, English passive voice and independent examples",
-              "status": "ready",
+              "status": "completed",
               "priority": 78,
               "dependencies": [
                 "TASK-003-D1"
               ],
-              "acceptance": "Keep all five English v2 misses and both unresolved questions. Test numeric implication, scoped definitions, English modality and passive voice, opposing verbs, false equivalence and neutral questions on new examples. Check source context and candidate coverage independently. Do not calibrate on the test split."
+              "acceptance": "Keep all five English v2 misses and both unresolved questions. Test numeric implication, scoped definitions, English modality and passive voice, opposing verbs, false equivalence and neutral questions on new examples. Check source context and candidate coverage independently. Do not calibrate on the test split.",
+              "evidence": "2026-12-19. Preserved the 40 pairs and 24 questions. Compared the earlier policy and the new policy on 48 separate English pairs and 20 more questions. The new policy scored 38/48 and regressed from 35 to 34 on the earlier 40. Two unsupported questions passed the ranking cutoff. All 100 evidence positions reopened. See documentation/TRANSFER.md for limits and reproducibility."
             },
             {
               "id": "TASK-003-D3",
               "title": "Check controlled extraction, model tiers and persistent review",
-              "status": "pending",
+              "status": "ready",
               "priority": 76,
               "dependencies": [
                 "TASK-003-D2"
               ],
-              "acceptance": "Evaluate controlled extraction and all four tiers with durable context, constrained output, resource limits, budget reservations, privacy, hostile inputs, tool denial and revocation. Verify the remaining Stage 3 requirements, including concept search. Keep external spending off without authorization."
+              "acceptance": "Evaluate controlled extraction and all four tiers with durable context, constrained output, resource limits, budget reservations, privacy, hostile inputs, tool denial and revocation. Verify the remaining Stage 3 requirements, including concept search. Keep external spending off without authorization. Start with a durable, revocable review of the missed paraphrases, directional disagreements and unsupported questions. Use fresh examples for any policy change. Keep all prior scores."
             }
           ]
         },

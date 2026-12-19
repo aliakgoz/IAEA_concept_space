@@ -22,13 +22,13 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-DOC-001 | 4.1 | 2 | Support PDF, DOCX, HTML, XML, text and extensible input adapters. | Representative files from every supported format import. | Verified |
 | REQ-DOC-002 | 4.1 | 2 | Provide upload, batch import, directory and authorized external monitoring. | Integration tests for each acquisition route. | Verified |
 | REQ-DOC-003 | 4.2 | 2 | Identify duplicates with hashes and record document/revision metadata and rights. | Duplicate and metadata tests. | Verified |
-| REQ-DOC-004 | 4.3 | 2 | Parse document structure, tables, figures, equations, footnotes and references; OCR when necessary. | Expert-reviewed parser fixture comparison. | Partial |
-| REQ-DOC-005 | 4.3 | 2 | Store exact text, reading order, page, paragraph, coordinates, offsets and parent section. | Source anchor accuracy checks and a file-specific hold for flagged layouts. | Partial |
+| REQ-DOC-004 | 4.3 | 2 | Parse document structure, tables, figures, equations, footnotes and references; OCR when necessary. | Expert-reviewed parser fixture comparison. Verify image regions against the original editions. | Partial |
+| REQ-DOC-005 | 4.3 | 2 | Store exact text, reading order, page, paragraph, coordinates, offsets and parent section. | Source anchor accuracy checks and a file-specific hold for flagged layouts. Preserve region boxes and native symbol fingerprints. | Partial |
 | REQ-DOC-006 | 4.4 | 2 | Detect revision differences and reprocess affected information only. | Diff and unchanged-fragment regression tests. | Verified |
 | REQ-DOC-007 | 4.4 | 2 | Preserve previous revisions and historical applicability. | Historical citation remains valid after supersession. | Verified |
 | REQ-SEM-001 | 6.1 | 3 | Generate versioned dense, sparse and supported multi-vector embeddings locally by default. | Vector generation and version checks. | Verified |
 | REQ-SEM-002 | 6.1–6.2 | 3 | Implement approximate retrieval, hybrid candidates and cross-encoder reranking. | Retrieval benchmark and reranking test. | Verified |
-| REQ-SEM-003 | 6.3 | 3 | Use NLI and contextual checks to distinguish equivalent, contradictory and neutral statements. | Held-out paraphrase, polarity, modality and scope tests. | Partial |
+| REQ-SEM-003 | 6.3 | 3 | Use NLI and contextual checks to distinguish equivalent, contradictory and neutral statements. | Held-out paraphrase, polarity, modality and scope tests. Compare rule and model decisions on separate English examples. | Partial |
 | REQ-SEM-004 | 6.1, 17 | 6 | Support embedding model migration without knowledge loss. | Dual-index migration and rollback test. | Pending |
 | REQ-REL-001 | 6.2 | 4 | Support all specified directed conditional relationship types. | Schema and integration tests for each listed type. | Verified |
 | REQ-REL-002 | 6.2 | 4 | Store evidence, contrary evidence, direction, scope, confidence, status and version history. | Round-trip and source-inspection tests. | Verified |
@@ -65,7 +65,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-UI-005 | 12.3 | 5 | Provide semantic zoom, spatial indexing, aggregation, progressive loading, instancing and culling. | LOD correctness and frame-time benchmarks. | Pending |
 | REQ-UI-006 | 12.4 | 5 | Provide complete concept panel with all specified properties, evidence and history. | Panel field and source-navigation E2E tests. | Pending |
 | REQ-UI-007 | 12.5 | 5 | Provide all eight alternative views and concept path navigation. | View and graph path interaction tests. | Pending |
-| REQ-SRH-001 | 13 | 3 | Implement exact, semantic, concept and document search with lexical/dense/sparse/graph retrieval. | Relevance and ranking benchmark. | Partial |
+| REQ-SRH-001 | 13 | 3 | Implement exact, semantic, concept and document search with lexical/dense/sparse/graph retrieval. | Relevance and ranking benchmark. Separate ranking from evidence for answers. | Partial |
 | REQ-SRH-002 | 12.5, 13 | 5 | Implement relation, path and hierarchy search with applicability and per-edge evidence. | Path test with invalid inference rejection. | Pending |
 | REQ-SRH-003 | 13 | 7 | Implement analogy, contradiction, gap and natural language search; preserve uncertainty. | Expert-reviewed search evaluation. | Pending |
 | REQ-SRH-004 | 13 | 7 | Provide AI assistant with source citations, inference labels and missing-evidence notices. | Citation accuracy and abstention tests. | Pending |
@@ -92,7 +92,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-DB-005 | 10 | 1 | Keep evidence, before and after states, reason, model and validation data for knowledge changes where applicable. | Replay and reversal tests retain the change history and all applicable metadata. | Verified |
 | REQ-DOC-008 | 4.3 | 2 | Record the parser and version, OCR use and extraction quality with parsed output. | A fixture retains parser metadata and quality information from parsing through retrieval. | Verified |
 | REQ-DOC-009 | PROJECT_SCOPE.md, 4.2 | 2 | Use only official IAEA sources to identify, classify and order the current IAEA Safety Standards and Nuclear Security Series. | Reconcile the published catalogues by revision, retain topic and language links, reject unreviewed records and preserve rights on replay. | Verified |
-| REQ-SEM-005 | 6.3; MASTER_PROMPT.md §7 | 3 | Require two-way entailment and applicability checks before proposing equivalence. Consider context before proposing contradiction. | One-way entailment and differing conditions do not produce equivalence or false contradiction. | Partial |
+| REQ-SEM-005 | 6.3; MASTER_PROMPT.md §7 | 3 | Require two-way entailment and applicability checks before proposing equivalence. Consider context before proposing contradiction. | One-way entailment and differing conditions do not produce equivalence or false contradiction. Reopen full source evidence under current grants. | Partial |
 | REQ-ONT-006 | 17 | 4 | Provide RDF, OWL and SKOS interchange and W3C PROV-O provenance with stable source and knowledge references. | Export fixtures validate against the selected representations and retain IDs, evidence links and provenance. | Pending |
 | REQ-SRH-005 | 13 | 5 | Combine retrieval rankings and filter results by scope, revision, source, language and validation. | Ranking and search API/UI tests verify every filter and combined results. | Pending |
 | REQ-SEC-005 | App A; MASTER_PROMPT.md §18 | 3 | Keep imported text as data and stop it from authorizing tool or external actions. | Tests verify document text cannot grant permissions or trigger tool calls or external dispatch. | Partial |

@@ -1,6 +1,6 @@
 # Session handover
 
-Continue in English only. Use English v2 search and inference results. Keep the original PDF, prior commits and private recovery data intact. No alternate-language workflow is planned. The next ready task is TASK-003-D2.
+Continue in English only. Retain English v2 and the separate transfer measurements. Keep the original PDF, prior commits and private recovery data intact. No alternate-language workflow is planned. Resume TASK-002-N.
 
 ## Checkpoint 2026-12-18
 
@@ -40,12 +40,16 @@ TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 001
 
 TASK-003-D1 added [context screening, two-way inference and repeatable CPU records](documentation/ENTAILMENT.md). Use the recorded evidence in Git. A fresh execution environment can lack local weights, previous work and private checkpoints. Verify all input fingerprints. The two clean runs agreed on all directional scores. Do not re-enable telemetry or network access in the model process.
 
+## Transfer and guide checkpoint on 2026-12-19
+
+TASK-003-D2 measured 48 new pairs and 20 new questions. See [the decision table, missed cases and restart commands](documentation/TRANSFER.md). TASK-002-N screened 132 more pages. The [file slots and held diagrams](documentation/GUIDE_REVIEW.md) are separate from the last verified private backup. A restored working directory can lag behind the draft branch. Compare the full tree and check local changes before editing.
+
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-003-D2. Keep the 24 English v2 queries and 40 English v2 pairs immutable. Investigate cases 8 and 15–18. Test implications, English modality and passive voice and changed predicates on separate data. Preserve unresolved search cases 23 and 24. Keep real IAEA claims and external dispatch disabled in this experiment.
+2. Continue TASK-002-N. Confirm the private backup identity, restore to separate storage and check all 23 prior imports. Reconcile current permissions. Import slots 27 and 28 privately if eligible. Verify a fresh replay and sample locations. Check the two SSR diagrams independently before release. Continue the separate IAEA tracks at GSG-6 and NSS No. 9-G (Rev. 1).
 3. Keep TASK-003-E3 blocked. Before rental require independent host resources, scoped access, encrypted transfer, device checks and a verified provider shutdown path. The Runpod network volume lacks S3 bucket versioning.
-4. Continue TASK-002-N at GSG-5 and NSS No. 8-G (Rev. 1) using only IAEA sources. Keep the two definition diagrams on hold. Retain TASK-002-I and J for independent evaluation and missing text.
+4. Begin TASK-003-D3 with revocable review records for the ten new misses, the regression in pairs 2–4 and the four unresolved questions across the two sets. Test scoped verb equivalence and direct answer evidence on fresh English material. Keep publication inference and external dispatch off. Retain TASK-002-I and J for independent evaluation and missing text.
 
 ## Personal reference checkpoint
 

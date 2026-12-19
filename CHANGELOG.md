@@ -2,6 +2,9 @@
 
 ## Unreleased — source foundation
 
+- Tested agreement between directional inference and controlled English rules. Preserved the earlier scores and all misses. Rechecked ordered PDF evidence and added a question review state. See [transfer results](documentation/TRANSFER.md).
+- Added two English guide identities, nine held pages and 18 source regions for two earlier diagrams. The private archive checkpoint remains separate. See [guide checks](documentation/GUIDE_REVIEW.md).
+
 - REQ-LNG-001 establishes English as the only project language. English search and inference runs replace the previous development inputs. Earlier results remain in Git history. Language checks occur before opening sources and before model use.
 
 - TASK-003-D1 adds [two-way inference and candidate review](documentation/ENTAILMENT.md). Preserve existing ranks, check the selected evidence again after restoration and retain every mismatch and missed relation. No IAEA model processing.
