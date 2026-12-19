@@ -17,7 +17,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-DB-004 | 10, 18 | 1 | Implement migrations, backups, restoration and reversible changes. | Restore and migration tests; original source integrity retained. | Verified |
 | REQ-SEC-001 | App A | 1 | Keep secrets out of source and provide authentication and authorization. | Secret scanning and access control tests. | Verified |
 | REQ-SEC-002 | App A | 1 | Treat document data as untrusted and protect parsing and model instructions. | Malicious document and prompt-injection regression tests. | Verified |
-| REQ-SEC-003 | App A | 8 | Enforce access restrictions on sources, derived knowledge, graph, vectors, caches and model requests. | Cross-user leakage and restricted-provider tests. | Partial |
+| REQ-SEC-003 | App A | 8 | Enforce access restrictions on sources, derived knowledge, graph, vectors, caches and model requests. | Cross-user leakage, restored grant and restricted-provider tests. | Partial |
 | REQ-SEC-004 | App A | 8 | Provide audit, local-only routes, retention, deletion and rights controls. | Audit and deletion tests; licensing review. | Partial |
 | REQ-DOC-001 | 4.1 | 2 | Support PDF, DOCX, HTML, XML, text and extensible input adapters. | Representative files from every supported format import. | Verified |
 | REQ-DOC-002 | 4.1 | 2 | Provide upload, batch import, directory and authorized external monitoring. | Integration tests for each acquisition route. | Verified |
@@ -51,7 +51,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-TKN-006 | 9.4 | 6 | Cache by input/model/prompt/config/permissions and invalidate affected results. | Cache reuse and invalidation tests. | Pending |
 | REQ-WFL-001 | 8, 9.5 | 1 | Establish Temporal durable workflow infrastructure and task identity. | Restart smoke test and duplicate prevention. | Verified |
 | REQ-WFL-002 | 8, 9.5 | 6 | Implement durable workflows for all acquisition, evolution, validation, spatial, migration and index activities. | Workflow integration tests cover each pipeline. | Pending |
-| REQ-WFL-003 | 9.5 | 6 | Support checkpoints, retries, cancellation, pause, resume and dead-letter recovery. | Failure injection tests; completed work retained. | Partial |
+| REQ-WFL-003 | 9.5 | 6 | Support checkpoints, retries, cancellation, pause, resume and dead-letter recovery. | Inject lost acknowledgments and interrupted restores. Retain completed work and reject stale state. | Partial |
 | REQ-WFL-004 | 9.5 | 6 | Implement priority scoring, age, budget-aware scheduling and bounded recursive jobs. | Queue simulation and starvation tests under sustainable load. | Pending |
 | REQ-WFL-005 | 8, 22 | 7 | Coordinate continuous acquisition and consolidation independently; process affected records and periodic global analysis. | New and no-new-document workflows run with recoverable state. | Pending |
 | REQ-WFL-006 | 8 | 7 | Keep search available during updates and test ingestion order. | Concurrent query and order-permutation tests. | Pending |

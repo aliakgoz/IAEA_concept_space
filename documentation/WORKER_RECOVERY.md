@@ -1,5 +1,7 @@
 # Recover an interrupted local encoder
 
+The [independent local service drill](PORTABLE_RECOVERY.md) extends this first test. A second physical host and live billing remain open.
+
 ## What was demonstrated
 
 On 2026-12-18, a local CPU experiment used the [self-authored PDF](../evaluation/semantic_reference.py) and the pinned BGE-M3 FP32 profile. The controller ran on a single Linux host. The test restored a separate database in the same PostgreSQL cluster and new versioned buckets in the same MinIO instance. It launched a new interpreter without database, object store or index clients. This verifies application recovery on one host. The [saved observations](../evaluation/worker_recovery_v1.json) contain no publication text or service credentials.

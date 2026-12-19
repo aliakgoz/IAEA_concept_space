@@ -23,7 +23,11 @@ def main():
                       help="Interrupt a local controller, restore state and verify against CPU")
     parser.add_argument("--resume-python", type=Path,
                         help="Trusted worker-only interpreter for the restored leg")
+    parser.add_argument("--portable", action="store_true",
+                        help="Use separate PostgreSQL and MinIO instances in the local replacement drill")
     args = parser.parse_args()
+    if args.portable and not args.replace_worker:
+        parser.error("--portable requires --replace-worker")
     if args.resume_python and not args.replace_worker:
         parser.error("--resume-python requires --replace-worker")
     if args.tokenizer_only and args.device != "cpu":
@@ -43,6 +47,8 @@ def main():
         suite = "tests/measure_workload.py" if args.tokenizer_only else "tests/measure_semantic.py"
         if args.replace_worker:
             suite = "tests/measure_worker.py"
+            if args.portable:
+                env["ESKU_PORTABLE_DRILL"] = "1"
             if args.resume_python:
                 env["ESKU_RESUME_PYTHON"] = str(args.resume_python.absolute())
         subprocess.run([sys.executable, "-m", "pytest", "--tb=short", "-qs", suite],

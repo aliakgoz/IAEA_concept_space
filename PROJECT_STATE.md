@@ -1,6 +1,6 @@
 # Project state
 
-**Current state** — Stage 0 audit and local Stage 1 foundation checks complete. Stage 2 document processing in progress. Checkpoint 2026-12-18.
+**Current state** — Stage 0 audit and local Stage 1 foundation checks complete. Stage 2 document processing in progress. Checkpoint 2026-12-19.
 
 - TASK-000 mapped the reference architecture, both appendices, the master prompt and NROKS scope. The audit recorded added requirements, available hardware and integration risks. [Baseline audit](documentation/BASELINE_AUDIT.md)
 - TASK-001-A implements stable document, revision and fragment IDs, payload fingerprints and exact UTF-8 text anchors. PostgreSQL stores these records with a transactional revision outbox event. A repeated write of the same record makes no extra event. A conflicting payload with the same ID is rejected.
@@ -19,13 +19,19 @@
 - TASK-002-F adds [revision history and selective comparison](documentation/PDF_REVISIONS.md). Four approved test editions produced zero new proposals for a layout change, one for a modal change and four for a change of applicability. Confirmed historical access after database restore.
 - TASK-003-B adds a [24-query development baseline](evaluation/RETRIEVAL.md). Correct passages stayed at 13 of 17 after numeric checks removed three extra matches. Four paraphrases remain unresolved. The prior checkpoint passed 159 local tests.
 - TASK-002-G adds [structured PDF evidence and DOCX, HTML and XML imports](documentation/STRUCTURE.md). Both PDF drawing orders matched 34 source positions. Each of the three other formats retained the same four Turkish blocks, element paths and original bytes. All 189 local tests passed without skips. Independent review remains open.
-- Stage 2 has eight verified requirements and two partial requirements. Stage 3 has an early search implementation and still needs Stage 2 before acceptance. Run `python -m scripts.check_plan` for the next steps. TASK-003-E2 has the highest ready priority for portable backup and shutdown checks. Follow with TASK-003-D and TASK-002-N. TASK-003-E3 needs authorized infrastructure. TASK-002-E and L passed for the personal reference scope. [Task queue](TASK_QUEUE.json) · [Draft pull request](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
+- Stage 2 has eight verified requirements and two partial requirements. Stage 3 has an early search implementation and still needs Stage 2 before acceptance. Run `python -m scripts.check_plan` for the next steps. TASK-003-D has the highest ready priority for candidate support and context. Follow with TASK-002-N. TASK-003-E3 needs authorized infrastructure. TASK-002-E and L passed for the personal reference scope. [Task queue](TASK_QUEUE.json) · [Draft pull request](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
 
 - TASK-003-C completed the [CPU development benchmark](documentation/SEMANTIC.md) with real local models and an interrupted process. Retrieval reached 16 of 16 positive top hits. A score-only cutoff still selected five of eight unsupported controls. No claim was accepted. No GPU or cloud service was used.
 
 - TASK-002-H adds [publication discovery and monitored intake](documentation/ACQUISITION.md). Manual uploads, directory changes and a disposable TLS origin exercised exact grants and restart behavior. A separate CPU preflight measured 248 tokens in the 18 numbered development paragraphs. No publication entered that test.
 
 - TASK-003-E1 verified [local controller recovery](documentation/WORKER_RECOVERY.md). A deliberate exit left two objects and one database receipt. The restored CPU process reused 16 paragraphs, computed two and then reused all 18 on a second read. All source locations and three vector representations matched the reference. The run did not require a GPU, remote host or provider spending.
+
+## Offline recovery on 2026-12-19
+
+TASK-003-E2 completed an [independent storage exercise](documentation/PORTABLE_RECOVERY.md) on a single host. The private reference data was first reconstructed because an older working environment did not contain the previous database. All 26 IAEA files matched the exact manifest. The new private snapshot and separate object store restored 23 originals and their reading order. A fresh replay reused all 23. Older history was not recovered.
+
+A separate self-authored CPU experiment reused 16 paragraphs, computed two and verified all 18 on replay. All three vector comparisons matched. A missing write reply, interrupted transfer, stale grant or ledger and changed backup were tested. Provider operations were simulated. No external spending or live provider changes occurred.
 
 ## IAEA coverage
 

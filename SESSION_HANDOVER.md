@@ -30,12 +30,16 @@ TASK-002-F adds migration 0015 and [selective PDF revision comparison](documenta
 
 TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 0016 preserves the original reading profile and adds a second one. Migration 0017 protects authorized imports for DOCX, HTML and XML. Publisher layouts still need independent evaluation. The HTML test report is a separate local deliverable. No changes were made to the public website.
 
+## Recovery checkpoint on 2026-12-19
+
+[Portable recovery](documentation/PORTABLE_RECOVERY.md) passed in two new services on one host. All 23 original byte streams matched. The prior private database was missing in a fresh environment. Reconstruction from the verified 26 IAEA files was a separate step before the restore drill. Never assume private state is present because source code or a static report exists. Keep the archive, trusted seal, authority history and access credentials separate. Verify freshness and roles before resuming. The CPU exercise used a self-authored fixture. No IAEA source entered a model.
+
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-003-E2. The fresh database and stopped object-store copy used in TASK-002-M shared one host. No independent provisioning or provider shutdown was tested.
-3. Test separate store provisioning, stale state, permission and cost reconciliation, and provider shutdown offline. Keep TASK-003-E3 blocked pending its prerequisites.
-4. Keep TASK-003-D for scope and negative controls. Continue TASK-002-N at GSG-5 and NSS No. 8-G (Rev. 1), using only IAEA sources. Check the two definition diagrams. Keep TASK-002-I and J for independent evaluation and missing text.
+2. Start TASK-003-D with the 24 existing test queries. Separate candidate retrieval from support and scope. Retain the five known unsupported results at the old cutoff. Verify actor, object, obligation, polarity, exception and numeric applicability. Expand tests before applying a threshold.
+3. Keep TASK-003-E3 blocked. Before rental require independent host resources, scoped access, encrypted transfer, device checks and a verified provider shutdown path. The Runpod network volume lacks S3 bucket versioning.
+4. Continue TASK-002-N at GSG-5 and NSS No. 8-G (Rev. 1) using only IAEA sources. Keep the two definition diagrams on hold. Retain TASK-002-I and J for independent evaluation and missing text.
 
 ## Personal reference checkpoint
 

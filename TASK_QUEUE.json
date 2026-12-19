@@ -558,12 +558,13 @@
             {
               "id": "TASK-003-E2",
               "title": "Verify portable backup and provider shutdown procedures without spending",
-              "status": "ready",
+              "status": "completed",
               "priority": 80,
               "dependencies": [
                 "TASK-003-E1"
               ],
-              "acceptance": "Test an operator-driven export and restore across independently provisioned stores. Reconcile role grants, lost or stale backups and unconfirmed attempts before resume. Test provider-specific object operations and cost shutdown against controlled offline endpoints. Keep live rental disabled."
+              "acceptance": "Test an operator-driven export and restore across independently provisioned stores. Reconcile role grants, lost or stale backups and unconfirmed attempts before resume. Test provider-specific object operations and cost shutdown against controlled offline endpoints. Keep live rental disabled.",
+              "evidence": "2026-12-19. Separate PostgreSQL and MinIO instances on one physical host restored 23 private sources. CPU recovery on 18 self-authored paragraphs reused 16, computed two and retained all three representations. Tests rejected stale grants, altered roles, unreviewed attempts and changed backups. Offline Runpod object and shutdown scenarios only. External charge zero. See documentation/PORTABLE_RECOVERY.md and evaluation/portable_recovery_v1.json."
             },
             {
               "id": "TASK-003-E3",

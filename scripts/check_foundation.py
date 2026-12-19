@@ -48,7 +48,20 @@ def stop(process: subprocess.Popen) -> None:
         process.wait(timeout=10)
 
 
-def run_services(directory: Path, stack: ExitStack) -> dict[str, str]:
+def wait_for_services(servers):
+    deadline = time.monotonic() + 90
+    for name, port, process in servers:
+        while process.poll() is None and time.monotonic() < deadline:
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=1):
+                    break
+            except OSError:
+                time.sleep(0.2)
+        else:
+            raise SystemExit(f"{name} did not start. Check the local binary and system requirements.")
+
+
+def run_services(directory: Path, stack: ExitStack, *, storage_only=False) -> dict[str, str]:
     pg, objects, console, bolt, http, grpc, cache = local_ports(7)
     base = {key: os.environ[key] for key in ("PATH", "LANG", "JAVA_HOME") if key in os.environ}
     base.update(HOME=str(directory), NO_PROXY="127.0.0.1,localhost", TZ="UTC")
@@ -95,6 +108,12 @@ def run_services(directory: Path, stack: ExitStack) -> dict[str, str]:
     env.update(
         ESKU_TEST_S3_ENDPOINT=f"http://127.0.0.1:{objects}",
         ESKU_TEST_S3_ACCESS_KEY=key, ESKU_TEST_S3_SECRET_KEY=secret,
+    )
+    if storage_only:
+        wait_for_services(servers)
+        return env
+
+    env.update(
         ESKU_TEST_MINIO_CLI=executable("minio-client"), ESKU_TEST_TEMPORAL_CLI=executable("temporal"),
     )
 
@@ -142,16 +161,7 @@ def run_services(directory: Path, stack: ExitStack) -> dict[str, str]:
     launch("Neo4j", bolt, [str(home / "bin/neo4j"), "console"])
     env.update(ESKU_TEST_NEO4J_PORT=str(bolt), ESKU_TEST_NEO4J_PASSWORD=password)
 
-    deadline = time.monotonic() + 90
-    for name, port, process in servers:
-        while process.poll() is None and time.monotonic() < deadline:
-            try:
-                with socket.create_connection(("127.0.0.1", port), timeout=1):
-                    break
-            except OSError:
-                time.sleep(0.2)
-        else:
-            raise SystemExit(f"{name} did not start. Check the local binary and system requirements.")
+    wait_for_services(servers)
     return env
 
 

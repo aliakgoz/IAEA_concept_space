@@ -63,3 +63,7 @@ TASK-002-K reconciled bibliographic records locally and checked the official Eng
 The 16-edition run used native text and deterministic comparisons. It consumed no model tokens and no rented GPU hours. The 79,101 native lines, 65,032 reading blocks and 168,675 term-page pairs are different units. None is an estimate of a billable workload. Restrict future model tests to eligible inputs.
 
 The [guide follow-up](documentation/GUIDE_REVIEW.md) used no model inference. Its 2,506 physical pages and 85,146 reading blocks cannot determine a paragraph or token budget. Measure the selected model and actual paragraph boundaries separately.
+
+## Independent restore on 2026-12-19
+
+The [separate CPU drill](documentation/PORTABLE_RECOVERY.md) issued 248 tokens in three charged local attempts. The first two attempts remained in the recovered ledger including the unconfirmed reply. The simulated hold was 54,000 millionths of a dollar. A separate uninterrupted reference was used for comparison. The provider rehearsal tests one-hour and delayed-shutdown assumptions independently. Neither exercise incurred an external charge. No IAEA text was sent to a model.

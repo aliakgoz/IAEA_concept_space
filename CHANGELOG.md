@@ -2,6 +2,8 @@
 
 ## Unreleased — source foundation
 
+- TASK-003-E2 adds [independent private store recovery](documentation/PORTABLE_RECOVERY.md), permission and spending checks, a CPU recovery drill and offline provider rehearsal. No live deployment.
+
 - TASK-002-M checks seven IAEA guides, classifies 128 page flags and tests source recovery on one host. See [guide review](documentation/GUIDE_REVIEW.md).
 
 - TASK-002-L and E verify [personal IAEA reference search](documentation/PERSONAL_REFERENCE.md) and database recovery. Keep the 19 exact identities separate from access decisions. Support reviewed copy-enabled files, offset crop coordinates, bounded long publications, whole words and independent page checks. Correct the duplicate ADR-045 identifier for the IAEA-only decision to ADR-046.
