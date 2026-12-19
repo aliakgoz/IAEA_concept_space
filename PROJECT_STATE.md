@@ -1,5 +1,7 @@
 # Project state
 
+**English-only checkpoint, 2026-12-19.** The active search and inference sets are English v2. Prior evidence is preserved in Git. Admission and reuse require reviewed English metadata. No new IAEA documents or verified claims were added.
+
 **Current state** — Stage 0 audit and local Stage 1 foundation checks complete. Stage 2 document processing in progress. Checkpoint 2026-12-19.
 
 - TASK-000 mapped the reference architecture, both appendices, the master prompt and NROKS scope. The audit recorded added requirements, available hardware and integration risks. [Baseline audit](documentation/BASELINE_AUDIT.md)
@@ -18,8 +20,8 @@
 - TASK-002-D adds [private edition readiness and batch import](documentation/PDF_BATCH.md). All 148 tests passed locally without skips. A seven-entry batch separated missing, invalid, withheld and duplicate inputs. Only the failed file needed a retry after a database failure. Two concurrent restarts preserved one registration event per revision.
 - TASK-002-F adds [revision history and selective comparison](documentation/PDF_REVISIONS.md). Four approved test editions produced zero new proposals for a layout change, one for a modal change and four for a change of applicability. Confirmed historical access after database restore.
 - TASK-003-B adds a [24-query development baseline](evaluation/RETRIEVAL.md). Correct passages stayed at 13 of 17 after numeric checks removed three extra matches. Four paraphrases remain unresolved. The prior checkpoint passed 159 local tests.
-- TASK-002-G adds [structured PDF evidence and DOCX, HTML and XML imports](documentation/STRUCTURE.md). Both PDF drawing orders matched 34 source positions. Each of the three other formats retained the same four Turkish blocks, element paths and original bytes. All 189 local tests passed without skips. Independent review remains open.
-- Stage 2 has eight verified requirements and two partial requirements. Stage 3 has an early search implementation and still needs Stage 2 before acceptance. Run `python -m scripts.check_plan` for the next steps. TASK-003-D2 has the highest ready priority for directional and multilingual checks. Follow with TASK-002-N. TASK-003-E3 needs authorized infrastructure. TASK-002-E and L passed for the personal reference scope. [Task queue](TASK_QUEUE.json) · [Draft pull request](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
+- TASK-002-G adds [structured PDF evidence and DOCX, HTML and XML imports](documentation/STRUCTURE.md). Both PDF drawing orders matched 34 source positions. Each of the three other formats retained four test blocks, element paths and original bytes. All 189 local tests passed without skips. Independent review remains open.
+- Stage 2 has eight verified requirements and two partial requirements. Stage 3 has an early search implementation and still needs Stage 2 before acceptance. Run `python -m scripts.check_plan` for the next steps. TASK-003-D2 has the highest ready priority for directional and passive-voice checks in English. Follow with TASK-002-N. TASK-003-E3 needs authorized infrastructure. TASK-002-E and L passed for the personal reference scope. [Task queue](TASK_QUEUE.json) · [Draft pull request](https://github.com/aliakgoz/IAEA_concept_space/pull/1)
 
 - TASK-003-C completed the [CPU development benchmark](documentation/SEMANTIC.md) with real local models and an interrupted process. Retrieval reached 16 of 16 positive top hits. A score-only cutoff still selected five of eight unsupported controls. No claim was accepted. No GPU or cloud service was used.
 
@@ -29,7 +31,7 @@
 
 ## Semantic review on 2026-12-19
 
-TASK-003-D1 [replayed 24 queries and evaluated 40 pairs](documentation/ENTAILMENT.md). The 0.5 screen retained the same 12 supported first hits and flagged all five unsupported candidates above that cutoff. Without the cutoff two unsupported questions remain unresolved. All 120 original candidate positions matched. A separate local NLI run and replay recovered all 40 pairs. Context checks held 27, including a translation and four one-way relations. The 13 remaining suggestions matched the development labels. The next task extends this evaluation. No source was promoted to a knowledge claim.
+TASK-003-D1 [replayed 24 English queries and evaluated 40 pairs](documentation/ENTAILMENT.md). The 0.5 screen retained all 13 supported first hits and flagged all five unsupported candidates above that cutoff. Without the cutoff two unsupported questions remain unresolved. All 120 original candidate positions matched. A separate local NLI run and replay recovered all 40 pairs. Context checks held 27, including a passive construction and four one-way relations. The 13 remaining suggestions matched the development labels. The next task extends this evaluation. No source was promoted to a knowledge claim.
 
 ## Offline recovery on 2026-12-19
 

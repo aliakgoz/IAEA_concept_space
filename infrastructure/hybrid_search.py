@@ -10,7 +10,7 @@ from uuid import UUID, uuid4
 from qdrant_client import models as qm
 
 from core.knowledge_model.pdf import PdfAnchor
-from core.knowledge_model.source import Permission, SourceRevision
+from core.knowledge_model.source import Permission, SourceRevision, require_english
 from core.knowledge_model.structure import PROFILE
 from core.source_traceability.archive import SourceAccessDenied
 from infrastructure.pdf_import import _checked_order
@@ -30,6 +30,7 @@ def _approved(row, revision_id):
     if not row:
         raise SourceAccessDenied("No reader grant")
     revision = SourceRevision.model_validate_json(row[0])
+    require_english(revision.language)
     if (revision.id != revision_id or revision.rights.collection != Permission.ALLOWED
             or revision.rights.ai_processing != Permission.ALLOWED
             or _history(row[3:]).state == "superseded"):

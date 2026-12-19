@@ -13,7 +13,7 @@ On 2026-12-18, a local CPU experiment used the [self-authored PDF](../evaluation
 | Restore, verify and finish | 3 | 3 | 2 |
 | Repeat with zero new attempts | 3 | 3 | 0 |
 
-The restored controller validated both objects, including the second object whose write reply was lost. The second attempt was already in the ledger. One attempt remained. All 18 source anchors matched the [CPU reference](../evaluation/hybrid_v1.json). Continuous and resumed dense, sparse and token vectors had a maximum absolute difference of zero for each representation. The test requires identical sparse keys, absolute tolerance 0.00001 and relative tolerance 0.0000001. A second run with the worker-only environment reproduced the output fingerprints. The retained timings include startup and are unsuitable for pricing a corpus.
+The restored controller validated both objects, including the second object whose write reply was lost. The second attempt was already in the ledger. One attempt remained. All 18 source anchors matched the [CPU reference](../evaluation/hybrid_en_v2.json). Continuous and resumed dense, sparse and token vectors had a maximum absolute difference of zero for each representation. The test requires identical sparse keys, absolute tolerance 0.00001 and relative tolerance 0.0000001. A second run with the worker-only environment reproduced the output fingerprints. The retained timings include startup and are unsuitable for pricing a corpus.
 
 No IAEA full text entered the experiment. The local worker cannot start a rental or terminate one. A cloud deployment, cross-host transport, independent service failure and GPU precision, capacity and billing still require separate checks.
 

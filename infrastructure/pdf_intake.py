@@ -18,7 +18,7 @@ from uuid import UUID
 import psycopg
 from botocore.exceptions import BotoCoreError, ClientError
 
-from core.knowledge_model.source import OriginalContent, Permission, SourceRevision
+from core.knowledge_model.source import OriginalContent, Permission, SourceRevision, require_english
 from core.source_traceability.archive import OriginalStore, SourceAccessDenied
 from infrastructure.pdf_batch import BatchItem, Outcome, Status, _bounded, import_batch
 from infrastructure.pdf_import import _import_checked
@@ -126,6 +126,7 @@ def _check(db, originals, target, load, limits):
     if not row or row[1] != target.citation_id:
         raise SourceAccessDenied("Missing active source permit")
     revision = SourceRevision.model_validate_json(row[0])
+    require_english(revision.language)
     if (revision.id != target.revision_id or revision.media_type != "application/pdf"
             or revision.rights.collection != Permission.ALLOWED or not revision.rights.basis
             or not 0 < revision.original.byte_count <= limits.size):

@@ -166,7 +166,7 @@ def archive(service_factory, source_database, s3, create_bucket):
         register(db, (CITATION,))
         revision = approve_pdf(
             db, citation_id=CITATION.id, principal_id=importer, document=DOCUMENT,
-            edition_key="test", original=OriginalContent.from_bytes(RAW), rights=RIGHTS,
+            edition_key="test", language="en", original=OriginalContent.from_bytes(RAW), rights=RIGHTS,
         )
         original = import_pdf(writer, store, revision.id, lambda: BytesIO(RAW))
         SourceRepository(db).grant_original_read(revision_id=revision.id, principal_id=user)

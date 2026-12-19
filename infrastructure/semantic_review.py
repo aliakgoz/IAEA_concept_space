@@ -1,7 +1,7 @@
 """Screen a bounded, ordered candidate list against current, verified PDF evidence."""
 
 from dataclasses import dataclass
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import Field, StringConstraints
@@ -18,6 +18,7 @@ Number = Annotated[str, StringConstraints(min_length=1, max_length=64, pattern=r
 
 
 class Request(Record):
+    language: Literal["en"] = "en"
     revision: UUID
     query: str = Field(min_length=1, max_length=256)
     candidates: tuple[Number, ...] = Field(min_length=1, max_length=5)
@@ -46,7 +47,7 @@ def _references(lines):
 
 def review(reader, originals, request: Request) -> tuple[Receipt, tuple[Item, ...]]:
     """Return every requested item. A score or a clear screen cannot create a claim."""
-    if (not request.query.isprintable() or not request.query.strip()
+    if (request.language != "en" or not request.query.isprintable() or not request.query.strip()
             or len(set(request.candidates)) != len(request.candidates)):
         raise ValueError("Invalid phrase or duplicate candidate")
     source, order = approved_source(reader, originals, request.revision)

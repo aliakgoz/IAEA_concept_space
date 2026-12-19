@@ -15,12 +15,12 @@ from evaluation import semantic_reference as search
 from infrastructure.local_nli import MODEL, PROFILE, REVISION
 
 BASE = Path(__file__).parent
-RANKINGS = "c39cc16578bccd3c01ab06eb03ab0b84b6a98ad27e322df09ea6cfba0074179c"
+RANKINGS = "7ef0fe98458550692c0c14c44cbf9f52e63800f4621d5c4291a698d431320fa7"
 CHALLENGE = fingerprint([ref.VERSION, ref.MIN_SCORE, [asdict(c) for c in ref.CASES]])
 
 
 def replay():
-    data = (BASE / "hybrid_v1.json").read_bytes()
+    data = (BASE / "hybrid_en_v2.json").read_bytes()
     if hashlib.sha256(data).hexdigest() != RANKINGS:
         raise ValueError("Reranker record changed")
     old = json.loads(data)

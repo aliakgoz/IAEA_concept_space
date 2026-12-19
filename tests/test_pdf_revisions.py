@@ -272,11 +272,18 @@ def test_scope_in_heading_and_document_is_independent_of_identical_text(archive)
     assert next(c for c in changed.changes if c.number == "2.1").retained
     assert len(changed.proposals) == 2
     third = add(3, section("Regional offices"), regulatory_status="Revised", authority="Other lab",
-                jurisdiction="Region", language="fr")
+                jurisdiction="Region", language="en-GB")
     result = compare_pdf(reader, store, second.revision.id, third.revision.id)
     assert set(result.context_fields) == {"jurisdiction", "authority", "regulatory_status", "language"}
     assert all(c.kind == "context" for c in result.changes)
-    assert len(result.review) == 5 and not result.proposals
+    # Both editions are English. Headings still need review. Each sentence
+    # requires a new proposal with the revised scope and no inherited approval.
+    assert len(result.review) == 2 and len(result.proposals) == 3
+    assert all(p.validation.status is ValidationStatus.PROPOSED and
+               p.regulatory_status == "Revised" for p in result.proposals)
+    assert not any(c.retained for c in result.changes)
+    with pytest.raises(SourceIntegrityError, match="English edition"):
+        add(4, section("Regional offices"), language="fr")
 
 
 def test_reflow_keeps_multiline_dependencies_until_text_changes(archive):

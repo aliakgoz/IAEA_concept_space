@@ -7,6 +7,7 @@ from pydantic import PositiveInt
 
 from core.knowledge_model.records import Record
 from core.knowledge_model.source import (
+    require_english,
     Permission, PlainTextFragment, SourceDocument, SourceIntegrityError, SourceRevision,
 )
 from core.source_traceability.archive import SourceAccessDenied, SourceArchive
@@ -28,6 +29,7 @@ def import_plain_text(
     limits: TextLimits = TextLimits(),
 ) -> tuple[PlainTextFragment, ...]:
     """The caller supplies trusted metadata and ranges. Only the stream is untrusted."""
+    require_english(revision.language)
     if revision.rights.collection is not Permission.ALLOWED:
         raise SourceAccessDenied("Collection permission is required")
     size = revision.original.byte_count

@@ -1,5 +1,7 @@
 # Session handover
 
+Continue in English only. Use English v2 search and inference results. Keep the original PDF, prior commits and private recovery data intact. No alternate-language workflow is planned. The next ready task is TASK-003-D2.
+
 ## Checkpoint 2026-12-18
 
 TASK-000 completed on the audit of architecture 1.1. TASK-001-A added source records, the initial PostgreSQL migration and an atomic revision outbox event. The source-record code and Python dependency lock are in the implementation branch. [Baseline audit](documentation/BASELINE_AUDIT.md) · [Traceability matrix](TRACEABILITY_MATRIX.md)
@@ -41,7 +43,7 @@ TASK-003-D1 added [context screening, two-way inference and repeatable CPU recor
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-003-D2. Keep the 24 queries and 40 pairs immutable. Investigate cases 8 and 15–18. Test implications, multilingual modality and changed predicates on separate data. Preserve unresolved search cases 23 and 24. Keep real IAEA claims and external dispatch disabled in this experiment.
+2. Start TASK-003-D2. Keep the 24 English v2 queries and 40 English v2 pairs immutable. Investigate cases 8 and 15–18. Test implications, English modality and passive voice and changed predicates on separate data. Preserve unresolved search cases 23 and 24. Keep real IAEA claims and external dispatch disabled in this experiment.
 3. Keep TASK-003-E3 blocked. Before rental require independent host resources, scoped access, encrypted transfer, device checks and a verified provider shutdown path. The Runpod network volume lacks S3 bucket versioning.
 4. Continue TASK-002-N at GSG-5 and NSS No. 8-G (Rev. 1) using only IAEA sources. Keep the two definition diagrams on hold. Retain TASK-002-I and J for independent evaluation and missing text.
 
@@ -105,7 +107,7 @@ Migration 0018 stores public observations outside the permission system. Two com
 - At TASK-002-F and TASK-003-B the local six-service suite passed 159 tests with no skips. Both environments passed dependency checks. Gitleaks reported no issues and the disposable services stopped. The isolated catalogue copy upgraded to migration 0015. All 18 citations matched, with zero permissions, source revisions, knowledge atoms or outbox events.
 - A four-edition example reproduced changes in layout, modality and application scope. Backup and restore preserved the exact historical lines. The literal reference set contains 24 requests. Before the boundary check three extra results were returned. After the change 13 of 17 expected passages were recovered with no extra matches. No project AI calls or OCR ran.
 
-- At TASK-002-G all 189 local tests passed without skips. The offline catalogue copy upgraded through migration 0017 with all 18 citations and no permits, source revisions, claims or outbox events. Repeated continuation captions at the top margin first lost four data rows. After adjusting only the clearance above repeated headers, the three-page table test retained all six rows and rejected a continuation after intervening prose. All 34 source locations and both PDF drawing orders passed. The DOCX, HTML and XML tests retained all twelve expected Turkish elements. A database restore preserved the separate withdrawal and active grants.
+- At TASK-002-G all 189 local tests passed without skips. The offline catalogue copy upgraded through migration 0017 with all 18 citations and no permits, source revisions, claims or outbox events. Repeated continuation captions at the top margin first lost four data rows. After adjusting only the clearance above repeated headers, the three-page table test retained all six rows and rejected a continuation after intervening prose. All 34 source locations and both PDF drawing orders passed. The DOCX, HTML and XML tests retained all twelve expected test elements. A database restore preserved the separate withdrawal and active grants.
 - No OCR, model or external budget ran. Both dependency checks passed, Gitleaks returned no findings and all disposable services stopped. See [limits and expected outputs](documentation/STRUCTURE.md).
 
 The test setup is in [README.md](README.md). Corpus rights, production credentials, a distribution license and an approved external spend budget remain open. Use the public repository for code and permitted test data.

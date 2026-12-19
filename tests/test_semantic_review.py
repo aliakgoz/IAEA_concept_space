@@ -19,8 +19,8 @@ BASE = Path(__file__).resolve().parents[1] / "evaluation"
 
 def test_all_ranked_evidence_after_restore_and_revocation(
         source_database, service_factory, s3, create_bucket, restore_database, request, monkeypatch, tmp_path):
-    prior = json.loads((BASE / "hybrid_v1.json").read_text())
-    rows = json.loads((BASE / "entailment_v1.json").read_text())["retrieval"]["rows"]
+    prior = json.loads((BASE / "hybrid_en_v2.json").read_text())
+    rows = json.loads((BASE / "entailment_en_v2.json").read_text())["retrieval"]["rows"]
     with training(source_database, service_factory, s3, create_bucket) as (db, reader, store, revision, _):
         decisions = []
         for case, (_, phrase, _), expected in zip(prior["cases"], QUERIES, rows, strict=True):

@@ -12,7 +12,7 @@ from psycopg import Connection
 from psycopg.types.json import Jsonb
 
 from core.knowledge_model.markup import FORMATS, MarkupLayout, MarkupSource
-from core.knowledge_model.source import Permission, SourceDocument, SourceIntegrityError, SourceRevision
+from core.knowledge_model.source import Permission, SourceDocument, SourceIntegrityError, SourceRevision, require_english
 from core.source_traceability.archive import OriginalStore, SourceAccessDenied
 from infrastructure.postgresql.records import insert_record
 from infrastructure.postgresql.services import Service, ServiceDatabase
@@ -23,6 +23,7 @@ _MAX_OUTPUT = 8 * 1024**2
 
 
 def _check(revision: SourceRevision) -> None:
+    require_english(revision.language)
     if revision.rights.collection is not Permission.ALLOWED or not revision.rights.basis:
         raise SourceAccessDenied("Explicit collection rights and a basis are required")
     if revision.media_type not in FORMATS or not 0 < revision.original.byte_count <= _MAX_SIZE:

@@ -104,6 +104,7 @@ class LocalBGE:
         import onnxruntime as ort
         import tokenizers
 
+        ort.disable_telemetry_events()
         if (ort.__version__, tokenizers.__version__, np.__version__) != tuple(RUNTIME.values()):
             raise RuntimeError("Unapproved local model runtime")
         self.providers = _providers(device, ort.get_available_providers())

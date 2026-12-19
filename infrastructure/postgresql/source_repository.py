@@ -6,6 +6,7 @@ from uuid import UUID
 from psycopg import Connection
 
 from core.knowledge_model.source import (
+    require_english,
     OriginalContent,
     PlainTextFragment,
     PlainTextSource,
@@ -32,6 +33,7 @@ class SourceRepository:
     ) -> None:
         """Register a revision, its fragments and its creation event in one transaction."""
         revision = source.revision
+        require_english(revision.language)
         if revision.document_id != document.id:
             raise SourceIntegrityError("The revision belongs to a different document")
         fragments = sorted(fragments, key=lambda fragment: (fragment.start, fragment.end))

@@ -20,11 +20,11 @@ from infrastructure.local_nli import PROFILE, LocalNLI, classify, inputs, verify
 from infrastructure.semantic_review import Request
 from scripts.measure_entailment import run, save
 
-RECORDED = json.loads((Path(__file__).resolve().parents[1] / "evaluation/entailment_v1.json").read_text())
+RECORDED = json.loads((Path(__file__).resolve().parents[1] / "evaluation/entailment_en_v2.json").read_text())
 
 
 def test_grade_saved_inference_and_unchanged_retrieval():
-    assert CHALLENGE == "744d9c50e805f7f4eb3958249271c62303512be9e42fc0247d44305cc0d3e0c6"
+    assert CHALLENGE == "f8a7ef0697aa9cfe2833d4efd99013452c715b137c649d99801e8ed6752a5e86"
     assert grade(RECORDED["samples"]) == RECORDED
     stats = RECORDED["stats"]
     assert stats["raw_false_equivalence"] == 8 and stats["raw_false_conflict"] == 9
@@ -33,8 +33,8 @@ def test_grade_saved_inference_and_unchanged_retrieval():
     assert [row["id"] for row, case in zip(RECORDED["rows"], CASES, strict=True)
             if row["candidate"] != case.expected] == [8, 15, 16, 17, 18]
     assert RECORDED["retrieval"]["stats"] == dict(
-        pairs=120, old_positive=12, old_negative=5, positive=16, negative=2,
-        retained_positive=12, retained_negative=0, unresolved=[23, 24])
+        pairs=120, old_positive=13, old_negative=5, positive=16, negative=2,
+        retained_positive=13, retained_negative=0, unresolved=[23, 24])
     assert len({x["execution"]["key"] for x in RECORDED["samples"]}) == 40
 
 

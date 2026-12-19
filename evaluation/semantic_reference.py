@@ -7,7 +7,8 @@ from core.knowledge_model.bibliography import Citation
 from core.knowledge_model.source import OriginalContent, Permission, SourceDocument, SourceRights
 from evaluation.layout_reference import Line, make_document
 
-VERSION = "control-room-search/1"
+VERSION = "control-room-search/1"  # Source edition is unchanged.
+QUERY_VERSION = "english-search/2"
 DOCUMENT = SourceDocument(key="example.test:records-training")
 CITATION = Citation(
     code="LOCAL-HYBRID", title="Training file for the records team", series="Synthetic controls",
@@ -62,10 +63,10 @@ QUERIES = (
     ("paraphrase", "Which register identifies the approver?", "1.5"),
     ("paraphrase", "Where must the spare copy be kept?", "3.4"),
     ("paraphrase", "When can a closed case be opened again?", "3.5"),
-    ("tr", "Yeni personel tek başına çalışmadan önce ne yapmalı?", "3.1"),
-    ("tr", "Tazeleme eğitimini kim düzenlemeli?", "3.2"),
-    ("tr", "Kusurun nedeni kaydedilmeli mi?", "2.4"),
-    ("tr", "Düzeltici faaliyetlerin etkisini kim değerlendirir?", "3.3"),
+    ("question", "What must new hires do before they can work unsupervised?", "3.1"),
+    ("question", "Who should organize the yearly refresher course?", "3.2"),
+    ("question", "Should the reason for each defect be documented?", "2.4"),
+    ("question", "Who assesses whether corrective measures worked?", "3.3"),
     ("scope", "At Plant B, the inspector may photograph", "2.2"),
     ("exception", "postpone release unless a deadline applies", "1.3"),
     ("quantity", "inspection report for 10 days", "2.5"),
@@ -77,10 +78,10 @@ QUERIES = (
     ("negative", "postpone release even if a deadline applies", None),
     ("negative", "The team shall record the cause of each defect", None),
     ("negative", "Which supplier provides the fire extinguishers?", None),
-    ("negative", "Yıllık bütçeyi kim onaylar?", None),
+    ("negative", "Who approves the annual budget?", None),
 )
 PROTOCOL = dict(limit=5, k=60, threshold=0.5, hops=1, ef=64, max_tokens=512)
 DIGEST = hashlib.sha256(json.dumps(
-    [VERSION, ORIGINAL.sha256, QUERIES, PROTOCOL], ensure_ascii=False, sort_keys=True,
+    [QUERY_VERSION, VERSION, ORIGINAL.sha256, QUERIES, PROTOCOL], ensure_ascii=False, sort_keys=True,
     separators=(",", ":"),
 ).encode()).hexdigest()

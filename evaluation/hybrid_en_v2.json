@@ -1,8 +1,9 @@
 {
-  "dataset": "control-room-search/1",
+  "dataset": "english-search/2",
+  "edition": "control-room-search/1",
   "revision": "e6b5047d-6a03-53ab-b488-97fc134401f0",
   "original": "7bda22544e5984b7a6b3d59d142ddcce0cd6e369fe9324e3ae5d1b18007dcb12",
-  "digest": "3493ae45f688925f2c6232a551e0ba8ebf5edfc1ddd315c981ee74f30b0d7fb6",
+  "digest": "3eed160289307547156292fe99ccd1404eacf10406e61c601d6bcea3b0dd6ac9",
   "profile": "bge-m3/local-fp32/1",
   "runtime": {
     "onnxruntime": "1.32.0",
@@ -24,29 +25,29 @@
   "pairs": 120,
   "executions": [
     {
-      "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-18T06:24:29.403400+00:00",
+      "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-19T11:49:24.787803+00:00",
       "reservation_id": null,
       "provider": "local/cpu",
       "model_name": "BAAI/bge-m3",
       "model_version": "5617a9f61b028005a4858fdac845db406aefb181",
       "configuration_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84",
       "prompt_version": null,
-      "started_at": "2026-12-18T06:24:29.403400Z",
-      "recorded_at": "2026-12-18T06:24:33.546806Z",
-      "finished_at": "2026-12-18T06:24:33.546806Z",
+      "started_at": "2026-12-19T11:49:24.787803Z",
+      "recorded_at": "2026-12-19T11:49:28.019481Z",
+      "finished_at": "2026-12-19T11:49:28.019481Z",
       "outcome": "succeeded",
       "input_refs": [
-        "5dd4a1fcb79be8f3a294886ec3607132ed3918476b13bca5487d03e5b2a2c4d5"
+        "6972de97f466fe3b028682ba8f27a2983fb3dffac3358a6842e57334bd4a6aae"
       ],
       "output_refs": [
-        "0ddba625d8a6a27787d18a502e07b8a782bf4a6dbd3ed1d94687c1c6b001da37"
+        "8973fa9ba61993c22578a543621aa041186edd8547a54e73e9da615b58a4fda2"
       ],
       "tokens": {
-        "input_tokens": 493,
+        "input_tokens": 499,
         "output_tokens": 0,
         "cached_input_tokens": null,
         "other_billable_tokens": null,
-        "total_tokens": 493
+        "total_tokens": 499
       },
       "cost": {
         "amount": "0",
@@ -54,29 +55,29 @@
       }
     },
     {
-      "key": "ranker/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-18T06:24:34.473843+00:00",
+      "key": "ranker/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-19T11:49:28.878932+00:00",
       "reservation_id": null,
       "provider": "local/cpu",
       "model_name": "onnx-community/bge-reranker-v2-m3-ONNX",
       "model_version": "6f5ff65298512715a1e669753bc754d2bc8f367b",
       "configuration_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84",
       "prompt_version": null,
-      "started_at": "2026-12-18T06:24:34.473843Z",
-      "recorded_at": "2026-12-18T06:24:49.013450Z",
-      "finished_at": "2026-12-18T06:24:49.013450Z",
+      "started_at": "2026-12-19T11:49:28.878932Z",
+      "recorded_at": "2026-12-19T11:49:40.093715Z",
+      "finished_at": "2026-12-19T11:49:40.093715Z",
       "outcome": "succeeded",
       "input_refs": [
-        "ea4391a18310d46c86609d693a7522aa36d38ff7bd07d3ed47c56cca4017c834"
+        "e364358dcc92d3eba5f4af8d49a2166f11ea92686f3b9564f0caef015cd98cff"
       ],
       "output_refs": [
-        "15dfe3bafb5cce3ac0c96685e3ad527a784020068ab6e5c59aa84e490e74572a"
+        "0b566b393d973624ba5fbcf9fccaad13f9220a6967ae72ae6ee3916bf6f6f9b0"
       ],
       "tokens": {
-        "input_tokens": 2921,
+        "input_tokens": 2942,
         "output_tokens": 0,
         "cached_input_tokens": null,
         "other_billable_tokens": null,
-        "total_tokens": 2921
+        "total_tokens": 2942
       },
       "cost": {
         "amount": "0",
@@ -104,9 +105,9 @@
         "negative_returns": 8
       },
       "sparse": {
-        "first": 9,
-        "covered": 11,
-        "negative_returns": 7
+        "first": 12,
+        "covered": 15,
+        "negative_returns": 8
       },
       "multi": {
         "first": 16,
@@ -114,7 +115,7 @@
         "negative_returns": 8
       },
       "fused": {
-        "first": 14,
+        "first": 15,
         "covered": 16,
         "negative_returns": 8
       },
@@ -124,8 +125,8 @@
         "negative_returns": 8
       },
       "cutoff": {
-        "first": 12,
-        "covered": 12,
+        "first": 13,
+        "covered": 13,
         "negative_returns": 5
       }
     },
@@ -895,50 +896,56 @@
     },
     {
       "id": 9,
-      "group": "tr",
+      "group": "question",
       "target": "3.1",
       "literal": [],
       "graph": [],
       "fused": [
         "3.1",
-        "1.1",
         "1.4",
-        "3.2",
+        "1.1",
+        "3.5",
         "1.2"
       ],
       "dense": [
         "3.1",
         "1.1",
         "1.4",
-        "3.2",
-        "1.2"
+        "1.2",
+        "3.5"
       ],
       "exact_dense": [
         "3.1",
         "1.1",
         "1.4",
-        "3.2",
-        "1.2"
+        "1.2",
+        "3.5"
       ],
-      "sparse": [],
+      "sparse": [
+        "1.4",
+        "3.5",
+        "1.1",
+        "2.3",
+        "3.1"
+      ],
       "multi": [
         "3.1",
         "1.1",
         "1.4",
-        "3.2",
-        "2.3"
+        "1.3",
+        "3.5"
       ],
       "scores": {
-        "3.1": 0.9798626799591349,
-        "1.1": 1.6192722916924473e-05,
-        "1.4": 7.36708239117485e-05,
-        "3.2": 3.655731164835628e-05,
-        "1.2": 1.604691282269041e-05
+        "3.1": 0.9454096081439606,
+        "1.4": 2.3166700796637522e-05,
+        "1.1": 1.7571429099690576e-05,
+        "3.5": 1.811426444773865e-05,
+        "1.2": 1.6108304301682237e-05
       },
       "reranked": [
         "3.1",
         "1.4",
-        "3.2",
+        "3.5",
         "1.1",
         "1.2"
       ],
@@ -948,52 +955,58 @@
     },
     {
       "id": 10,
-      "group": "tr",
+      "group": "question",
       "target": "3.2",
       "literal": [],
       "graph": [],
       "fused": [
         "3.2",
-        "3.1",
         "1.1",
-        "3.3",
-        "3.5"
+        "3.1",
+        "2.4",
+        "3.6"
       ],
       "dense": [
         "3.2",
         "3.1",
-        "1.1",
+        "2.4",
         "3.3",
-        "1.5"
+        "3.6"
       ],
       "exact_dense": [
         "3.2",
         "3.1",
-        "1.1",
+        "2.4",
         "3.3",
-        "1.5"
+        "3.6"
       ],
-      "sparse": [],
+      "sparse": [
+        "3.2",
+        "3.6",
+        "2.4",
+        "1.1",
+        "1.4"
+      ],
       "multi": [
         "3.2",
-        "3.1",
         "1.1",
-        "3.5",
+        "1.4",
+        "3.1",
         "3.3"
       ],
       "scores": {
-        "3.2": 0.9181955618021133,
-        "3.1": 2.4443459018993598e-05,
-        "1.1": 0.0002804745154948318,
-        "3.3": 0.00011753852037253431,
-        "3.5": 4.8885746504319125e-05
+        "3.2": 0.9978121971687918,
+        "1.1": 1.7854398734217463e-05,
+        "3.1": 0.00025720524056792896,
+        "2.4": 0.0004537597670049204,
+        "3.6": 0.0001675119644361922
       },
       "reranked": [
         "3.2",
-        "1.1",
-        "3.3",
-        "3.5",
-        "3.1"
+        "2.4",
+        "3.1",
+        "3.6",
+        "1.1"
       ],
       "cutoff": [
         "3.2"
@@ -1001,107 +1014,116 @@
     },
     {
       "id": 11,
-      "group": "tr",
+      "group": "question",
       "target": "2.4",
       "literal": [],
       "graph": [],
       "fused": [
-        "2.1",
-        "2.2",
         "2.4",
-        "3.4",
-        "1.4"
+        "1.1",
+        "2.1",
+        "3.2",
+        "2.2"
       ],
       "dense": [
         "2.4",
-        "3.4",
+        "1.1",
         "2.1",
-        "2.2",
-        "2.5"
+        "3.2",
+        "2.2"
       ],
       "exact_dense": [
         "2.4",
-        "3.4",
+        "1.1",
         "2.1",
-        "2.2",
-        "2.5"
+        "3.2",
+        "2.2"
       ],
       "sparse": [
-        "1.4",
-        "2.1",
-        "2.2"
+        "2.4",
+        "1.1",
+        "3.2",
+        "2.6",
+        "2.5"
       ],
       "multi": [
         "2.4",
-        "2.1",
-        "3.4",
+        "1.1",
         "3.5",
+        "2.1",
         "2.2"
       ],
       "scores": {
-        "2.1": 0.0001135065899944016,
-        "2.2": 5.955782987034378e-05,
-        "2.4": 0.3303748368752168,
-        "3.4": 0.00010293619811748272,
-        "1.4": 1.612774874103758e-05
+        "2.4": 0.9825227741966563,
+        "1.1": 0.00024347810715338042,
+        "2.1": 3.101563464754496e-05,
+        "3.2": 1.8246969463348684e-05,
+        "2.2": 2.654402686927625e-05
       },
       "reranked": [
         "2.4",
+        "1.1",
         "2.1",
-        "3.4",
         "2.2",
-        "1.4"
+        "3.2"
       ],
-      "cutoff": []
+      "cutoff": [
+        "2.4"
+      ]
     },
     {
       "id": 12,
-      "group": "tr",
+      "group": "question",
       "target": "3.3",
       "literal": [],
       "graph": [],
       "fused": [
         "3.3",
         "1.1",
-        "3.2",
-        "1.5",
-        "1.2"
+        "2.4",
+        "1.4",
+        "2.1"
       ],
       "dense": [
         "3.3",
         "1.1",
-        "3.2",
-        "1.5",
-        "1.2"
+        "2.4",
+        "2.1",
+        "2.3"
       ],
       "exact_dense": [
         "3.3",
         "1.1",
-        "3.2",
-        "1.5",
-        "1.2"
+        "2.4",
+        "2.1",
+        "2.3"
       ],
-      "sparse": [],
+      "sparse": [
+        "3.3",
+        "1.4",
+        "2.1",
+        "2.2"
+      ],
       "multi": [
         "3.3",
         "1.1",
-        "3.2",
-        "1.5",
-        "2.1"
+        "2.4",
+        "2.3",
+        "1.4"
       ],
       "scores": {
-        "3.3": 0.7502246161104708,
-        "1.1": 0.00027730559975832535,
-        "3.2": 0.00014691099221762007,
-        "1.5": 1.9136088035456804e-05,
-        "1.2": 1.6528869449801484e-05
+        "3.3": 0.957983997250844,
+        "1.1": 0.002465178911935906,
+        "2.4": 0.0002149367044869841,
+        "1.4": 1.6110055645344045e-05,
+        "2.1": 0.00011997105575628698
       },
       "reranked": [
         "3.3",
         "1.1",
-        "3.2",
-        "1.5",
-        "1.2"
+        "2.4",
+        "2.1",
+        "1.4"
       ],
       "cutoff": [
         "3.3"
@@ -1758,45 +1780,51 @@
       "graph": [],
       "fused": [
         "1.1",
+        "1.5",
         "3.2",
         "3.3",
-        "1.5",
-        "1.3"
+        "1.2"
       ],
       "dense": [
         "1.1",
         "3.2",
         "3.3",
         "1.5",
-        "3.6"
+        "1.2"
       ],
       "exact_dense": [
         "1.1",
         "3.2",
         "3.3",
         "1.5",
-        "3.6"
+        "1.2"
       ],
-      "sparse": [],
-      "multi": [
-        "3.2",
+      "sparse": [
+        "3.6",
         "1.1",
+        "1.2",
+        "1.5",
+        "2.4"
+      ],
+      "multi": [
+        "1.1",
+        "3.2",
         "3.3",
         "1.5",
-        "1.3"
+        "1.4"
       ],
       "scores": {
-        "1.1": 0.0016335641452873157,
-        "3.2": 7.174530186920335e-05,
-        "3.3": 7.001904368275543e-05,
-        "1.5": 0.00022366914339481142,
-        "1.3": 7.723075551104448e-05
+        "1.1": 0.009432328184884157,
+        "1.5": 0.00013802344128676253,
+        "3.2": 7.666084991311122e-05,
+        "3.3": 5.381730653681628e-05,
+        "1.2": 7.503095579403435e-05
       },
       "reranked": [
         "1.1",
         "1.5",
-        "1.3",
         "3.2",
+        "1.2",
         "3.3"
       ],
       "cutoff": []
@@ -1811,16 +1839,16 @@
     "atol": 1e-05,
     "executions": [
       {
-        "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-18T06:24:20.670820+00:00",
+        "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-19T11:49:17.813609+00:00",
         "reservation_id": null,
         "provider": "local/cpu",
         "model_name": "BAAI/bge-m3",
         "model_version": "5617a9f61b028005a4858fdac845db406aefb181",
         "configuration_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84",
         "prompt_version": null,
-        "started_at": "2026-12-18T06:24:20.670820Z",
-        "recorded_at": "2026-12-18T06:24:23.661859Z",
-        "finished_at": "2026-12-18T06:24:23.661859Z",
+        "started_at": "2026-12-19T11:49:17.813609Z",
+        "recorded_at": "2026-12-19T11:49:20.141274Z",
+        "finished_at": "2026-12-19T11:49:20.141274Z",
         "outcome": "succeeded",
         "input_refs": [
           "72d970de9f8e9b04fc568d13306069d90371a81251ec5e7f77e8aefd866d3a45"
@@ -1841,16 +1869,16 @@
         }
       },
       {
-        "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-18T06:24:23.757026+00:00",
+        "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-19T11:49:20.189541+00:00",
         "reservation_id": null,
         "provider": "local/cpu",
         "model_name": "BAAI/bge-m3",
         "model_version": "5617a9f61b028005a4858fdac845db406aefb181",
         "configuration_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84",
         "prompt_version": null,
-        "started_at": "2026-12-18T06:24:23.757026Z",
-        "recorded_at": "2026-12-18T06:24:23.915773Z",
-        "finished_at": "2026-12-18T06:24:23.915773Z",
+        "started_at": "2026-12-19T11:49:20.189541Z",
+        "recorded_at": "2026-12-19T11:49:20.278861Z",
+        "finished_at": "2026-12-19T11:49:20.278861Z",
         "outcome": "succeeded",
         "input_refs": [
           "1e739352cff98fc888e77aa7a7f3d49892e65d21e87c3c1b7b389f2becfb51cc"
@@ -1871,16 +1899,16 @@
         }
       },
       {
-        "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-18T06:24:23.948510+00:00",
+        "key": "encoder/eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84/2026-12-19T11:49:20.308577+00:00",
         "reservation_id": null,
         "provider": "local/cpu",
         "model_name": "BAAI/bge-m3",
         "model_version": "5617a9f61b028005a4858fdac845db406aefb181",
         "configuration_version": "eb2c53cdaedf8c8fc515c07b97ab451f33889343bff643db37afb5bf5211eb84",
         "prompt_version": null,
-        "started_at": "2026-12-18T06:24:23.948510Z",
-        "recorded_at": "2026-12-18T06:24:25.199394Z",
-        "finished_at": "2026-12-18T06:24:25.199394Z",
+        "started_at": "2026-12-19T11:49:20.308577Z",
+        "recorded_at": "2026-12-19T11:49:21.116846Z",
+        "finished_at": "2026-12-19T11:49:21.116846Z",
         "outcome": "succeeded",
         "input_refs": [
           "a26e284cc13a3f6d39fb366e6d24be58a42cc4429bfb32ca132e3c5dce0f7c5f"

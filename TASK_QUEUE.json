@@ -451,6 +451,7 @@
         "REQ-SEM-001",
         "REQ-SEM-002",
         "REQ-SEM-003",
+        "REQ-LNG-001",
         "REQ-AI-001",
         "REQ-AI-003",
         "REQ-SRH-001",
@@ -490,13 +491,13 @@
         "tests/test_retrieval_baseline.py",
         "tests/test_hybrid_search.py",
         "tests/measure_semantic.py",
-        "evaluation/hybrid_v1.json",
+        "evaluation/hybrid_en_v2.json",
         "tests/test_embedding_controller.py",
         "tests/measure_worker.py",
         "evaluation/worker_recovery_v1.json",
         "evaluation/entailment_probe.py",
         "evaluation/inference_reference.py",
-        "evaluation/entailment_v1.json",
+        "evaluation/entailment_en_v2.json",
         "tests/test_semantic_review.py",
         "tests/test_entailment.py"
       ],
@@ -534,7 +535,7 @@
             "TASK-002-F"
           ],
           "acceptance": "Use approved model inputs only. Test versioned dense, sparse and supported multi-vector representations, approximate retrieval, graph candidates, reranking and evidence coverage against the baseline.",
-          "evidence": "2026-12-18. CPU FP32 on a separate self-authored PDF. Frozen 24-query comparison, 18 anchored paragraphs and 120 reranked pairs. HNSW, exact dense, sparse, token MaxSim, explicit references and reciprocal rank fusion. Literal first hits 8/16, reranked 16/16. Five negative controls crossed 0.5. Simulated lost acknowledgement in a separate process. Reused eight and computed ten. See evaluation/hybrid_v1.json."
+          "evidence": "2026-12-19. CPU FP32 on a separate self-authored PDF. Frozen English v2 24-query comparison, 18 anchored paragraphs and 120 reranked pairs. HNSW, exact dense, sparse, token MaxSim, explicit references and reciprocal rank fusion. Literal first hits 8/16, reranked 16/16. Five negative controls crossed 0.5. Simulated lost acknowledgement in a separate process. Reused eight and computed ten. See evaluation/hybrid_en_v2.json."
         },
         {
           "id": "TASK-003-D",
@@ -555,17 +556,17 @@
                 "TASK-003-C"
               ],
               "acceptance": "Replay the original 24 queries and test both directions on a separate set of complete claims. Verify evidence, context, restart and rejection paths.",
-              "evidence": "2026-12-19. Verified 120 PDF positions. At the diagnostic cutoff 12 supported candidates remained and five mismatches were flagged. On 40 separate pairs the checked classifier proposed 13 correct links with 27 holds. Five valid links were missed. See documentation/ENTAILMENT.md."
+              "evidence": "2026-12-19. Verified 120 PDF positions. At the diagnostic cutoff 13 supported candidates remained and five mismatches were flagged. On 40 separate pairs the checked classifier proposed 13 correct links with 27 holds. Five valid links were missed. See documentation/ENTAILMENT.md."
             },
             {
               "id": "TASK-003-D2",
-              "title": "Validate one-way support, multilingual scope and independent examples",
+              "title": "Validate one-way support, English passive voice and independent examples",
               "status": "ready",
               "priority": 78,
               "dependencies": [
                 "TASK-003-D1"
               ],
-              "acceptance": "Keep all previous misses. Test numeric implication, scoped definitions, Turkish and English modality, opposing verbs, false equivalence and neutral questions on new examples. Check source context and candidate coverage independently. Do not calibrate on the test split."
+              "acceptance": "Keep all five English v2 misses and both unresolved questions. Test numeric implication, scoped definitions, English modality and passive voice, opposing verbs, false equivalence and neutral questions on new examples. Check source context and candidate coverage independently. Do not calibrate on the test split."
             },
             {
               "id": "TASK-003-D3",

@@ -1,4 +1,6 @@
 # Evolving Semantic Knowledge Universe (ESKU)
+
+The [English-only policy](PROJECT_SCOPE.md#language-policy) applies across the application and processing pipeline. Preserve original provenance. Language metadata identifies the reviewed edition and must never authorize another edition.
 ## System Architecture and Technical Description
 
 **Baseline:** 1.1 — proposed reference design for NROKS, not an implemented or validated system.

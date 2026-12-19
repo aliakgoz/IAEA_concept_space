@@ -6,12 +6,12 @@ The [search experiment](SEMANTIC.md) selects passages. The [screen](../core/sour
 
 ### Search questions
 
-Replay the [unchanged 24 queries](../evaluation/semantic_reference.py) against the five [recorded candidates](../evaluation/hybrid_v1.json) per query. The evaluator checks the original file and search fingerprints. The screen receives the query and one paragraph. It cannot read the expected answer, query category or score. Grade the first result only to preserve the previous comparison. No substitution of lower ranks.
+Replay the [24 English queries](../evaluation/semantic_reference.py) against the five [recorded candidates](../evaluation/hybrid_en_v2.json) per query. The evaluator checks the original file and search fingerprints. The screen receives the query and one paragraph. It cannot read the expected answer, query category or score. Grade the first result only to preserve the previous comparison. No substitution of lower ranks.
 
 | First candidate retained for inspection | Supported first hits out of 16 | Unsupported first hits out of 8 |
 |---|---:|---:|
-| Score of at least 0.5 | 12 | 5 |
-| Same score cutoff plus mismatch screen | 12 | 0 |
+| Score of at least 0.5 | 13 | 5 |
+| Same score cutoff plus mismatch screen | 13 | 0 |
 | Mismatch screen on all first hits | 16 | 2 |
 
 Cases 18 and 22 change modality. Cases 19 and 20 attach a duration to the wrong object. Case 21 changes the exception. With no score cutoff case 17 changes the actor and action. Two unrelated questions, 23 and 24, have no explicit mismatch that this screen can identify. Keep both unresolved. A fragment or question often lacks a complete proposition. A clear screen does not establish support.
@@ -22,7 +22,7 @@ Store the receipt JSON privately. It contains the phrase and source identifiers.
 
 ### Complete claims
 
-The [40 development pairs](../evaluation/inference_reference.py) and minimum score of 0.80 were fixed before measurement. Each pair supplies text and separately declared context. Run the classifier in both directions. It receives only the two sentences. No question is rewritten into an assertion. Both directional scores must reach the minimum for the corresponding label. Use two entailments for an equivalence suggestion, two contradictions for a possible conflict, and an entailment with reverse neutrality for one-way support. Otherwise hold the pair.
+The current English v2 set replaces pair 8 with a passive construction. The preceding commit preserves the original evidence. The [40 development pairs](../evaluation/inference_reference.py) and minimum score of 0.80 were fixed before measurement. Each pair supplies text and separately declared context. Run the classifier in both directions. It receives only the two sentences. No question is rewritten into an assertion. Both directional scores must reach the minimum for the corresponding label. Use two entailments for an equivalence suggestion, two contradictions for a possible conflict, and an entailment with reverse neutrality for one-way support. Otherwise hold the pair.
 
 The [context check](../core/source_traceability/entailment.py) binds each vote to the input order, statements, revision and model profile. It compares the edition, jurisdiction, authority, document status, applicability, section and definitions before a suggestion can pass. Missing metadata requires review. The supported English clauses retain the actor, object, qualifiers, conditions, exceptions, polarity, modality and ordered decimal values with case-sensitive units. A possible conflict also requires opposite polarity for the same mandatory action. Different contexts alone never establish a conflict. Unsupported constructions go to review. Alternative wording of a verb can still produce a false suggestion. A human must review evidence before use.
 
@@ -34,7 +34,7 @@ The [context check](../core/source_traceability/entailment.py) binds each vote t
 | Incorrect directional suggestions | 1 | 0 |
 | Held for inspection | 7 | 27 |
 
-The checked run suggested seven of eight expected equivalences and all six expected conflicts. It held the English–Turkish pair and all four directional examples. The other 22 holds matched the reference. These counts describe a small development set with deliberately different metadata. They do not measure independent accuracy. Test additional domains, definitions, translations, opposite verbs, one-way implications and complex exceptions on a new set before calibration. No IAEA text was used.
+The checked run suggested seven of eight expected equivalences and all six expected conflicts. It held the active-to-passive pair and all four directional examples. The other 22 holds matched the reference. These counts describe a small development set with deliberately different metadata. They do not measure independent accuracy. Test additional domains, definitions, passive voice, opposite verbs, one-way implications and complex exceptions on a new set before calibration. No IAEA text was used.
 
 ## Offline reproduction
 
@@ -54,4 +54,4 @@ cmp "$RUN/full.json" "$RUN/replay.json"
 
 Use a new private run directory. Keep model weights outside the repository. The opt-in command accepts no custom document or network settings. Each complete pair has an atomic record and a matching execution. On restart it verifies records before loading the model. An unfinished pair can require another calculation. Use one writer. The token cap covers committed results and the current invocation. This is a local experiment and provides no paid retry accounting. The full replay requires no weights.
 
-The [saved run](../evaluation/entailment_v1.json) used 1,800 input tokens across 80 directional classifications. Resumption reused 13 pairs and computed 27. Replay reused all 40 and reproduced the entire file. A separate fresh computation matched both distributions on all 40 pairs. The two executions have distinct times and identities. Ordinary CI regrades recorded outputs without downloading a model. TASK-003-D2 and D3 retain the remaining semantic and model-routing work.
+The [saved run](../evaluation/entailment_en_v2.json) used 1,796 input tokens across 80 directional classifications. Resumption reused 13 pairs and computed 27. Replay reused all 40 and reproduced the entire file. A separate fresh computation matched both distributions on all 40 pairs. The two executions have distinct times and identities. Ordinary CI regrades recorded outputs without downloading a model. TASK-003-D2 and D3 retain the remaining semantic and model-routing work.

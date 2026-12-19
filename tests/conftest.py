@@ -46,7 +46,7 @@ def make_source(document):
             authors=("Test author",),
             publication_date=date(2026, 12, 13),
             source_url="https://example.test/reading-room",
-            language="tr",
+            language="en",
             applicability="Test fixture only",
             rights=SourceRights(
                 collection=Permission.ALLOWED,

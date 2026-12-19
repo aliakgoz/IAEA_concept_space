@@ -152,7 +152,7 @@ def test_recover_worker(source_database, service_factory, restore_database, s3, 
         # Independently verify each anchor and representation against uninterrupted inference.
         version = digest([VERSION, device])
         rows = approved_passages(restored_reader, recovered, revision)
-        reference = json.loads((Path(__file__).parents[1] / "evaluation/hybrid_v1.json").read_text())
+        reference = json.loads((Path(__file__).parents[1] / "evaluation/hybrid_en_v2.json").read_text())
         assert reference["original"] == ref.ORIGINAL.sha256
         assert list(rows) == list(reference["evidence"])
         for key, passage in rows.items():

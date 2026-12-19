@@ -25,7 +25,7 @@ DOCUMENT = SourceDocument(key="test:elements")
 def edition(media, raw, label="first"):
     return SourceRevision(
         document_id=DOCUMENT.id, edition_key=label, original=OriginalContent.from_bytes(raw),
-        title="Arşiv", media_type=media, language="tr",
+        title="Archive", media_type=media, language="en",
         rights=SourceRights(collection=Permission.ALLOWED, basis="Local test",
                             ai_processing=Permission.PROHIBITED, redistribution=Permission.PROHIBITED),
     )
@@ -69,7 +69,7 @@ def test_element_round_trip_and_withdrawal(archive, media, service_factory, monk
     assert [b.kind for b in doc.layout.blocks] == ["heading", "heading", "paragraph", "cell"]
     assert tuple(doc.resolve(a.fragment) for a in doc.anchors) == TEXT
     assert tuple(a.element.path for a in doc.anchors) == paths
-    assert tuple(a.fragment.start for a in doc.anchors) == (0, 6, 14, 36)
+    assert tuple(a.fragment.start for a in doc.anchors) == (0, 8, 19, 57)
     ids = tuple(s.id for s, _ in doc.sections)
     assert len(ids) == 2 and repo.get_section(ids[1]).parent_id == ids[0]
     assert doc.anchors[-1].ancestors == ids and doc.anchors[1].ancestors == ids[:1]

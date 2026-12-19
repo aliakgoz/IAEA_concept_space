@@ -1,6 +1,6 @@
 """Paired evaluation. Relevance scores are never assertions of entailment."""
 
-from evaluation.semantic_reference import DIGEST, ORIGINAL, PAGES, PROTOCOL, QUERIES, VERSION
+from evaluation.semantic_reference import DIGEST, ORIGINAL, PAGES, PROTOCOL, QUERIES, QUERY_VERSION, VERSION
 from infrastructure.bge import MAX_TOKENS, PROFILE, RUNTIME, VERSION as MODEL_VERSION
 from infrastructure.hybrid_search import approved_passages, candidate_index, fuse, graph_candidates
 from infrastructure.pdf_search import search_pdf
@@ -57,7 +57,7 @@ def measure(reader, store, revision, client, model):
         row["cutoff"] = [k for k in row["reranked"][:1] if row["scores"][k] >= PROTOCOL["threshold"]]
     if next(scores, None) is not None or approved_passages(reader, store, revision) != passages:
         raise ValueError("Unmatched results or changed evidence")
-    return dict(dataset=VERSION, revision=str(revision), original=ORIGINAL.sha256, digest=DIGEST,
+    return dict(dataset=QUERY_VERSION, edition=VERSION, revision=str(revision), original=ORIGINAL.sha256, digest=DIGEST,
                 profile=PROFILE, runtime=RUNTIME, manifest=MODEL_VERSION, device=model.device,
                 embedding_version=model.version, protocol=PROTOCOL, indexed=indexed, pairs=len(pairs),
                 executions=[r.model_dump(mode="json") for r in model.executions],

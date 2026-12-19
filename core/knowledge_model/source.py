@@ -1,5 +1,6 @@
 """Immutable source records and UTF-8 text anchors."""
 
+import re
 from dataclasses import InitVar, dataclass, field
 from datetime import date
 from enum import StrEnum
@@ -17,6 +18,13 @@ _Offset = Annotated[int, Field(ge=0)]
 
 class SourceIntegrityError(ValueError):
     """Source bytes or text do not match the canonical record."""
+
+
+def require_english(language: str | None) -> None:
+    """Use reviewed metadata. Never infer an edition from its text or filename."""
+    if not isinstance(language, str) or not re.fullmatch(
+            r"en(?:-(?:[a-z]{2}|[0-9]{3}))?", language, re.ASCII | re.IGNORECASE):
+        raise SourceIntegrityError("An explicitly identified English edition is required")
 
 
 class Permission(StrEnum):

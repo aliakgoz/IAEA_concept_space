@@ -5,6 +5,7 @@ from typing import Protocol
 from uuid import UUID
 
 from core.knowledge_model.source import (
+    require_english,
     OriginalContent,
     Permission,
     PlainTextFragment,
@@ -51,6 +52,7 @@ class SourceArchive:
         ranges: Sequence[tuple[int, int]] = (),
     ) -> tuple[PlainTextFragment, ...]:
         """Register permitted text and the source ranges requested by the caller."""
+        require_english(revision.language)
         if revision.rights.collection is not Permission.ALLOWED:
             raise SourceAccessDenied("Collection permission is required")
         if revision.document_id != document.id:

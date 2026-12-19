@@ -50,7 +50,7 @@ def document(n):
 def approve(db, principal, row, raw):
     return approve_pdf(
         db, citation_id=row.id, principal_id=principal, document=SourceDocument(key=row.code),
-        edition_key="local", original=OriginalContent.from_bytes(raw), authority=row.publisher,
+        edition_key="local", language="en", original=OriginalContent.from_bytes(raw), authority=row.publisher,
         jurisdiction="Test", applicability="Only this fixture", regulatory_status="Draft",
         rights=SourceRights(collection=Permission.ALLOWED, ai_processing=Permission.PROHIBITED,
                             basis="Written here for the batch tests"),

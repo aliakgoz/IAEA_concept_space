@@ -2,6 +2,8 @@
 
 ## Unreleased — source foundation
 
+- REQ-LNG-001 establishes English as the only project language. English search and inference runs replace the previous development inputs. Earlier results remain in Git history. Language checks occur before opening sources and before model use.
+
 - TASK-003-D1 adds [two-way inference and candidate review](documentation/ENTAILMENT.md). Preserve existing ranks, check the selected evidence again after restoration and retain every mismatch and missed relation. No IAEA model processing.
 
 - TASK-003-E2 adds [independent private store recovery](documentation/PORTABLE_RECOVERY.md), permission and spending checks, a CPU recovery drill and offline provider rehearsal. No live deployment.

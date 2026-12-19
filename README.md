@@ -1,5 +1,7 @@
 # NROKS — Nuclear and Radiation Open Knowledge Space
 
+**English only.** The project uses English for its sources, concept labels, definitions, queries, examples, interfaces and generated output. Read the [language policy](PROJECT_SCOPE.md#language-policy) before importing material.
+
 **Connecting nuclear and radiation knowledge through artificial intelligence.**
 
 NROKS is a proposed AI-based research infrastructure for nuclear and radiation knowledge. It identifies concepts and relationships across publications, including statements that use different terminology. It continuously develops its knowledge structure and provides interactive 3D concept exploration with direct access to original source passages.

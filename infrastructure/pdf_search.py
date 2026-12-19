@@ -5,6 +5,7 @@ import unicodedata
 from dataclasses import dataclass
 from uuid import UUID
 
+from core.knowledge_model.source import require_english
 from core.knowledge_model.pdf import Box, PdfAnchor
 from core.knowledge_model.reading import PROFILE as LEGACY
 from core.knowledge_model.structure import PROFILE, Cell, StructuredOrder
@@ -73,11 +74,12 @@ def _position(text: str, key: str, numeric_boundaries: bool, *, whole_words: boo
 
 def search_pdf(
     database: ServiceDatabase, originals: OriginalStore, revision_id: UUID, phrase: str,
-    *, number: str | None = None, limit: int = 20, include_superseded: bool = False,
+    *, language: str = "en", number: str | None = None, limit: int = 20, include_superseded: bool = False,
     numeric_boundaries: bool = True, whole_words: bool = False, profile: str = PROFILE,
     kinds: tuple[str, ...] = ("paragraph", "item"),
 ) -> SearchResult:
     """Select regions explicitly. Do not concatenate cells, captions or footnotes."""
+    require_english(language)
     allowed = {"paragraph", "item", "heading"}
     if profile == PROFILE:
         allowed.update(("table", "column", "cell", "footnote", "figure", "equation", "reference"))

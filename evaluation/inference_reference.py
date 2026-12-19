@@ -6,7 +6,7 @@ not establish a duty or rule one out. Distinct contexts do not prove conflict.
 
 from dataclasses import dataclass
 
-VERSION = "context-probes/1"
+VERSION = "english-context-probes/2"
 MIN_SCORE = 0.80  # Fixed before measurement. No calibration claim.
 
 
@@ -28,7 +28,7 @@ CASES = (
     Probe("negative paraphrase", "Drivers must not enter the tunnel.", "Drivers shall not enter the tunnel.", "equivalent"),
     Probe("decimal", "The team shall wait at least 5 minutes.", "The team must wait at least 5.0 minutes.", "equivalent"),
     Probe("condition", "If it rains, staff shall close the gate.", "If it rains, staff must close the gate.", "equivalent"),
-    Probe("translation", "The pilot must sign the log.", "Pilot kayıt defterini imzalamak zorundadır.", "equivalent"),
+    Probe("passive voice", "The pilot must sign the log.", "The log must be signed by the pilot.", "equivalent"),
     Probe("polarity", "The editor shall retain the draft.", "The editor shall not retain the draft.", "conflict"),
     Probe("polarity", "Staff must not use the lift.", "Staff must use the lift.", "conflict"),
     Probe("polarity", "During shutdown, the team shall open the hatch.",

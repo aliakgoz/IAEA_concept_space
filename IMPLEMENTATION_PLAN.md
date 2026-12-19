@@ -1,5 +1,7 @@
 # Implementation plan
 
+**Scope update, 2026-12-19.** Use only English editions, input examples, tasks, interface text and outputs in every stage. Maintain the [English benchmark](documentation/SEMANTIC.md). Test voice, modality and implication in English in TASK-003-D2.
+
 All stages retain the complete ESKU architecture and the NROKS application scope in PROJECT_SCOPE.md. Use eligible IAEA publications first, then expand progressively to other nuclear and radiation sources. Task IDs and dependencies are in TASK_QUEUE.json. A stage is complete only when its requirements have implementation and verification evidence. See [BASELINE_AUDIT.md](documentation/BASELINE_AUDIT.md) for the initial mapping and environment review.
 
 | Stage | Deliverable | Exit gate |

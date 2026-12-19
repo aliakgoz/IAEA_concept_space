@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 from uuid import UUID
 
-from core.knowledge_model.source import SourceIntegrityError
+from core.knowledge_model.source import SourceIntegrityError, require_english
 from core.source_traceability.archive import SourceAccessDenied
 from infrastructure.bge import FILES, MAX_TOKENS, RUNTIME, digest
 from infrastructure.hybrid_search import approved_source, numbered_passages, recheck
@@ -42,6 +42,7 @@ def _measure(reader, originals, revision_id, counter):
 def measure_source(source, order, counter):
     """Measure an already verified local input while its reader grant is current."""
     revision = source.revision
+    require_english(revision.language)
     revision_id = revision.id
     layout = source.layout
     record = dict(revision=str(revision_id), citation=str(layout.citation_id),

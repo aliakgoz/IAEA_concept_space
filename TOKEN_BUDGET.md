@@ -42,9 +42,9 @@ Read durable project files at each session. Work in small verifiable tasks; reco
 |---|---|---|---|---|---|---|---|
 | — | — | — | — | — | — | No executions | — |
 
-## Local retrieval measurement on 2026-12-18
+## English retrieval measurement on 2026-12-19
 
-The paired benchmark used 493 encoder tokens and 2,921 pair tokens, excluding padding. The recovery probe ran separately, including one deliberately interrupted process. A zero external inference charge excludes hardware, storage, network and power. No rental was started. Price by accepted work including startup, retries, storage and read-back. Keep a separate limit on each session. [Measurement and recovery](documentation/SEMANTIC.md)
+The paired benchmark used 499 encoder tokens and 2,942 pair tokens per run, excluding padding. The recovery probe ran separately, including one deliberately interrupted process. A zero external inference charge excludes hardware, storage, network and power. No rental was started. Price by accepted work including startup, retries, storage and read-back. Keep a separate limit on each session. [Measurement and recovery](documentation/SEMANTIC.md)
 
 ## Preflight on 2026-12-18
 
@@ -70,4 +70,4 @@ The [separate CPU drill](documentation/PORTABLE_RECOVERY.md) issued 248 tokens i
 
 ## Local inference on 2026-12-19
 
-The [recorded NLI experiment](documentation/ENTAILMENT.md) used 1,800 tokens including special tokens over 40 pairs. Its second process reused 13 and computed 27. Audit replay used no inference. A fresh independent repetition used another 1,800 tokens. These counts describe the saved and comparison runs only. Earlier trials, including an interrupted attempt, are separate. The offline profile permits up to 512 tokens per direction and 8,192 per benchmark. It has no external API dispatch or paid authority. Source screening reused the previous 120 ranks with no additional model tokens.
+The [recorded NLI experiment](documentation/ENTAILMENT.md) used 1,796 tokens including special tokens over 40 pairs. Its second process reused 13 and computed 27. Audit replay used no inference. A fresh independent repetition used another 1,796 tokens. These counts describe the saved and comparison runs only. Earlier trials, including an interrupted attempt, are separate. The offline profile permits up to 512 tokens per direction and 8,192 per benchmark. It has no external API dispatch or paid authority. Source screening reused the previous 120 ranks with no additional model tokens.

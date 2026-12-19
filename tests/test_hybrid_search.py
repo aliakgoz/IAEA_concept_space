@@ -28,12 +28,13 @@ from infrastructure.pdf_import import withdraw_pdf
 from infrastructure.pdf_search import search_pdf
 from infrastructure.postgresql.services import Service
 
-PATH = Path(__file__).resolve().parents[1] / "evaluation" / "hybrid_v1.json"
+PATH = Path(__file__).resolve().parents[1] / "evaluation" / "hybrid_en_v2.json"
 RECORD = json.loads(PATH.read_text(encoding="utf-8"))
 
 
 def test_observed_local_rankings_and_failures():
-    assert RECORD["digest"] == ref.DIGEST == "3493ae45f688925f2c6232a551e0ba8ebf5edfc1ddd315c981ee74f30b0d7fb6"
+    assert RECORD["digest"] == ref.DIGEST == "3eed160289307547156292fe99ccd1404eacf10406e61c601d6bcea3b0dd6ac9"
+    assert RECORD["dataset"] == ref.QUERY_VERSION and RECORD["edition"] == ref.VERSION
     assert RECORD["original"] == ref.ORIGINAL.sha256
     assert RECORD["manifest"] == VERSION
     assert RECORD["embedding_version"] == digest([VERSION, "cpu"])
@@ -55,8 +56,8 @@ def test_observed_local_rankings_and_failures():
         assert row["reranked"] == sorted(row["fused"], key=lambda key: -row["scores"][key])
         assert row["cutoff"] == [k for k in row["reranked"][:1] if row["scores"][k] >= 0.5]
     data = RECORD["metrics"]["channels"]
-    assert (data["literal"]["first"], data["fused"]["first"], data["reranked"]["first"]) == (8, 14, 16)
-    assert data["cutoff"] == {"covered": 12, "first": 12, "negative_returns": 5}
+    assert (data["literal"]["first"], data["fused"]["first"], data["reranked"]["first"]) == (8, 15, 16)
+    assert data["cutoff"] == {"covered": 13, "first": 13, "negative_returns": 5}
     assert [c["id"] for c in RECORD["cases"] if not c["target"] and c["cutoff"]] == [18, 19, 20, 21, 22]
     assert RECORD["recovery"]["recovered"] == 8 and RECORD["recovery"]["verified"] == 18
 
@@ -82,7 +83,7 @@ def test_prohibited_unknown_superseded_and_wrong_revision():
     for permission in Permission:
         revision = SourceRevision(
             document_id=ref.DOCUMENT.id, edition_key=ref.VERSION, original=ref.ORIGINAL,
-            media_type="application/pdf", title="Training",
+            media_type="application/pdf", title="Training", language="en",
             rights=SourceRights(collection=Permission.ALLOWED, ai_processing=permission))
         row = (revision.model_dump_json(), None, None, None, None, None, None)
         if permission == Permission.ALLOWED:

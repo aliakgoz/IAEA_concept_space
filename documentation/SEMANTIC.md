@@ -1,24 +1,24 @@
 # Local candidate retrieval and interruption test
 
-## Scope on 2026-12-18
+## English benchmark on 2026-12-19
 
 The [original literal comparison](../evaluation/RETRIEVAL.md) has no model permission. Its PDF, queries and results stay separate. The [new development set](../evaluation/semantic_reference.py) uses 18 self-authored numbered paragraphs and 24 permitted search phrases. It contains no IAEA text. The PDF, queries, targets and protocol have a combined fingerprint. The paired run uses the same reader grant and revision for every method. Only numbered paragraphs enter this experiment.
 
-[Saved results](../evaluation/hybrid_v1.json) include native evidence IDs, boxes, ranks, exact scores, token counts and successful local execution records. A second CPU run reproduced all cases. This is a development comparison. Independent multilingual and publisher evaluations are open.
+[Saved results](../evaluation/hybrid_en_v2.json) include native evidence IDs, boxes, ranks, exact scores, token counts and successful local execution records. A second CPU run reproduced all cases. This is a development comparison. Independent English cases and publisher evaluations are open. The English v2 queries replace cases 9–12 and 24. The source edition, anchors, targets and protocol are unchanged. Both measurements used the same pinned weights. Compare the unchanged cases separately. The 19 unchanged queries retained identical scores.
 
 | Method | Correct first of 16 | Target in first five | Returned a candidate for unsupported requests out of 8 |
 |---|---:|---:|---:|
 | Literal | 8 | 8 | 0 |
 | Dense HNSW | 16 | 16 | 8 |
-| Sparse lexical | 9 | 11 | 7 |
+| Sparse lexical | 12 | 15 | 8 |
 | Token MaxSim | 16 | 16 | 8 |
-| Fused | 14 | 16 | 8 |
+| Fused | 15 | 16 | 8 |
 | Cross-encoder | 16 | 16 | 8 |
-| Top score at least 0.5 | 12 | 12 | 5 |
+| Top score at least 0.5 | 13 | 13 | 5 |
 
-The cross-encoder restored two first hits after fusion. Dense retrieval alone already reached 16. One query received an explicit reference candidate. No independent gain from the graph was established. The 120 dense neighbors also appeared in exact search. A small index cannot establish large-corpus recall or GPU speed.
+The cross-encoder restored one first hit after fusion. Dense retrieval alone already reached 16. One query received an explicit reference candidate. No independent gain from the graph was established. The 120 dense neighbors also appeared in exact search. A small index cannot establish large-corpus recall or GPU speed.
 
-The 0.5 boundary is a diagnostic. It missed four supported requests and accepted the wrong scope or obligation, duration, object, exception or modality in cases 18 to 22. Keep exact source evidence available for review. Never use this value to accept equivalence, contradiction or a regulatory answer. No knowledge atoms were created.
+The 0.5 boundary is a diagnostic. It missed three supported requests and accepted the wrong scope or obligation, duration, object, exception or modality in cases 18 to 22. Keep exact source evidence available for review. Never use this value to accept equivalence, contradiction or a regulatory answer. No knowledge atoms were created.
 
 ## Reproduce the measurement
 

@@ -299,7 +299,15 @@ def test_clean_worker_environment_and_idle_exit(monkeypatch, tmp_path):
     with LocalEncoder(tmp_path, "cpu", 1, time.monotonic()+20) as client:
         client._start()
         proc = Path("/proc") / str(client._process.pid)
-        names = {v.split(b"=", 1)[0] for v in (proc / "environ").read_bytes().split(b"\0") if v}
+        # A just-spawned process can briefly expose an empty procfs entry. Never
+        # discard a nonempty environment or tolerate an unexpected variable.
+        until = time.monotonic() + 0.5
+        environment = (proc / "environ").read_bytes()
+        while not environment and time.monotonic() < until:
+            assert client._process.poll() is None
+            time.sleep(0.005)
+            environment = (proc / "environ").read_bytes()
+        names = {v.split(b"=", 1)[0] for v in environment.split(b"\0") if v}
         assert names == {b"LANG", b"TZ", b"HOME", b"TMPDIR", b"OPENBLAS_NUM_THREADS",
                          b"OMP_NUM_THREADS", b"TOKENIZERS_PARALLELISM"}
         home = (proc / "cwd").resolve()

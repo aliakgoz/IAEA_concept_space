@@ -11,6 +11,7 @@ from core.knowledge_model.bibliography import Citation
 from core.knowledge_model.pdf import PdfLayout, PdfSource
 from core.knowledge_model.reading import PROFILE, ReadingOrder
 from core.knowledge_model.source import (
+    require_english,
     OriginalContent, Permission, SourceDocument, SourceIntegrityError, SourceRevision, SourceRights,
 )
 from core.source_traceability.archive import OriginalStore, SourceAccessDenied
@@ -31,6 +32,7 @@ def approve_pdf(
     applicability: str | None = None, regulatory_status: str | None = None,
 ) -> SourceRevision:
     """Record a trusted decision and fingerprint. Do not open or fetch the file here."""
+    require_english(language)
     if rights.collection is not Permission.ALLOWED or not rights.basis:
         raise SourceAccessDenied("File-specific permission and a recorded basis are required")
     if not 0 < original.byte_count <= PdfLimits.size:
@@ -137,6 +139,7 @@ def _import_checked(
         raise SourceAccessDenied("No active PDF permission for this importer")
     document = SourceDocument.model_validate_json(row[0])
     revision = SourceRevision.model_validate_json(row[1])
+    require_english(revision.language)
     if (revision.id != revision_id or revision.document_id != document.id
             or revision.media_type != "application/pdf"
             or revision.rights.collection is not Permission.ALLOWED or not revision.rights.basis):
@@ -182,6 +185,7 @@ def _checked_source(row, originals: OriginalStore, revision_id: UUID) -> PdfSour
     if row is None:
         raise SourceAccessDenied("PDF access denied")
     revision = SourceRevision.model_validate_json(row[0])
+    require_english(revision.language)
     if revision.id != revision_id:
         raise SourceIntegrityError("Stored PDF revision mismatch")
     layout = PdfLayout.model_validate_json(row[1])
