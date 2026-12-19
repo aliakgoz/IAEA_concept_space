@@ -21,7 +21,12 @@ def metrics(cases):
                 comparisons=sum(len(c["exact_dense"]) for c in cases))
 
 
-def measure(reader, store, revision, client, model):
+def measure(reader, store, revision, client, model, *, transfer=False):
+    if transfer:
+        from evaluation import transfer_reference as reference
+        queries, version, digest = reference.QUERIES, reference.VERSION, reference.DIGEST
+    else:
+        queries, version, digest = QUERIES, QUERY_VERSION, DIGEST
     passages = approved_passages(reader, store, revision)
     expected = {f"{i}.{j}": s for i, (_, page) in enumerate(PAGES, 1)
                 for j, s in enumerate(page, 1)}
@@ -31,16 +36,16 @@ def measure(reader, store, revision, client, model):
         dict(page=a.page, line=a.line, box=list(a.box), statement=str(a.statement.id))
         for a in p.anchors]) for k, p in passages.items()}
     literal = [[p.number for p in search_pdf(reader, store, revision, phrase).passages]
-               for _, phrase, _ in QUERIES]
+               for _, phrase, _ in queries]
     if approved_passages(reader, store, revision) != passages:
         raise ValueError("Changed input")
-    rows = model.encode(list(expected.values()) + [q[1] for q in QUERIES])
+    rows = model.encode(list(expected.values()) + [q[1] for q in queries])
     entries = dict(zip(expected, rows[:len(expected)], strict=True))
     cases, pairs = [], []
     limit = PROTOCOL["limit"]
     with candidate_index(client, entries, model.version) as (rank, indexed):
         for i, ((group, phrase, target), embedding) in enumerate(
-                zip(QUERIES, rows[len(expected):], strict=True)):
+                zip(queries, rows[len(expected):], strict=True)):
             channels = rank(embedding, limit=limit, ef=PROTOCOL["ef"])
             graph = graph_candidates(passages, literal[i] + channels["dense"][:2])
             fused = fuse([literal[i], channels["dense"], channels["sparse"],
@@ -57,7 +62,7 @@ def measure(reader, store, revision, client, model):
         row["cutoff"] = [k for k in row["reranked"][:1] if row["scores"][k] >= PROTOCOL["threshold"]]
     if next(scores, None) is not None or approved_passages(reader, store, revision) != passages:
         raise ValueError("Unmatched results or changed evidence")
-    return dict(dataset=QUERY_VERSION, edition=VERSION, revision=str(revision), original=ORIGINAL.sha256, digest=DIGEST,
+    return dict(dataset=version, edition=VERSION, revision=str(revision), original=ORIGINAL.sha256, digest=digest,
                 profile=PROFILE, runtime=RUNTIME, manifest=MODEL_VERSION, device=model.device,
                 embedding_version=model.version, protocol=PROTOCOL, indexed=indexed, pairs=len(pairs),
                 executions=[r.model_dump(mode="json") for r in model.executions],

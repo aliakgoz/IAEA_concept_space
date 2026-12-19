@@ -19,6 +19,8 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--tokenizer-only", action="store_true",
                       help="Measure approved development paragraphs without inference")
+    mode.add_argument("--transfer", action="store_true",
+                      help="Evaluate the frozen English transfer questions on the original sample")
     mode.add_argument("--replace-worker", action="store_true",
                       help="Interrupt a local controller, restore state and verify against CPU")
     parser.add_argument("--resume-python", type=Path,
@@ -45,6 +47,8 @@ def main():
                 if key in os.environ:
                     env[key] = os.environ[key]
         suite = "tests/measure_workload.py" if args.tokenizer_only else "tests/measure_semantic.py"
+        if args.transfer:
+            suite = "tests/measure_transfer.py"
         if args.replace_worker:
             suite = "tests/measure_worker.py"
             if args.portable:

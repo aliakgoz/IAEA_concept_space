@@ -53,14 +53,14 @@ def replay():
     return dict(ranking=RANKINGS, revision=old["revision"], stats=stats, rows=rows)
 
 
-def claims(index, probe):
+def claims(index, probe, *, version=ref.VERSION):
     context = Context(edition="edition-a", authority="issuer-a", jurisdiction="jurisdiction-a",
                       status="training", applicability="location-a", section="chapter-a", definitions="terms-a")
     alternate = Context(**(context.model_dump() | dict([probe.change]))) if probe.change else context
 
     def side(text, name, metadata):
-        revision = record_id("training-edition", ref.VERSION, metadata.edition)
-        anchor = record_id("training-sentence", ref.VERSION, index, name, text)
+        revision = record_id("training-edition", version, metadata.edition)
+        anchor = record_id("training-sentence", version, index, name, text)
         return Claim(text=text, revision=revision, statements=(anchor,), context=metadata)
 
     return side(probe.left, "left", context), side(probe.right, "right", alternate)

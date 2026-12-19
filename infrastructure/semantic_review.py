@@ -1,5 +1,6 @@
 """Screen a bounded, ordered candidate list against current, verified PDF evidence."""
 
+import re
 from dataclasses import dataclass
 from typing import Annotated, Literal
 from uuid import UUID
@@ -13,6 +14,13 @@ from core.knowledge_model.source import SourceIntegrityError
 from core.source_traceability.entailment import POLICY, Screen, screen
 from infrastructure.hybrid_search import approved_source, numbered_passages, recheck
 from infrastructure.iaea_page_review import page_screen
+
+REVIEW_POLICY = POLICY + "/questions-1"
+_INTERROGATIVE = re.compile(r"^(who|what|which|when|where|why|how|is|are|do|does|did|can|may|must|should|shall)\b", re.I)
+
+
+def is_question(text: str) -> bool:
+    return "?" in text or bool(_INTERROGATIVE.match(text.strip()))
 
 Number = Annotated[str, StringConstraints(min_length=1, max_length=64, pattern=r"^[0-9]+(?:\.[0-9]+)*$")]
 
@@ -39,6 +47,18 @@ class Item:
     notes: tuple[PdfAnchor, ...]
     check: Screen | None
     hold: str | None
+    question: bool
+
+    @property
+    def disposition(self) -> str:
+        """Distinguish unanswered questions from complete assertions. No approval state."""
+        if self.hold:
+            return self.hold
+        if self.question:
+            return "answer_review"
+        if self.check and self.check.differences:
+            return "mismatch_review"
+        return "clause_review" if self.check and self.check.complete else "fragment_review"
 
 
 def _references(lines):
@@ -76,13 +96,14 @@ def review(reader, originals, request: Request) -> tuple[Receipt, tuple[Item, ..
         elif len(p.text) > 2048:
             hold = "overlength"
         check = None if hold else screen(request.query, p.text)
-        rows.append(Item(k, p.block, p.anchors, before, after, check, hold))
+        item = Item(k, p.block, p.anchors, before, after, check, hold, is_question(request.query))
+        rows.append(item)
         evidence.append([k, str(p.block), _references(before), _references(p.anchors), _references(after),
-                         quality, hold, None if check is None else check.model_dump(mode="json")])
-    stamp = fingerprint([POLICY, request.model_dump(mode="json"), source.revision.model_dump(mode="json"),
+                         quality, hold, item.disposition, None if check is None else check.model_dump(mode="json")])
+    stamp = fingerprint([REVIEW_POLICY, request.model_dump(mode="json"), source.revision.model_dump(mode="json"),
                          order.profile, evidence])
     recheck(reader, request.revision)
-    return Receipt(request=request, policy=POLICY, digest=stamp), tuple(rows)
+    return Receipt(request=request, policy=REVIEW_POLICY, digest=stamp), tuple(rows)
 
 
 def reopen(reader, originals, receipt: Receipt) -> tuple[Item, ...]:
