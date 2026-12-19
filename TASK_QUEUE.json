@@ -474,7 +474,14 @@
         "infrastructure/postgresql/migrations/0019_embedding_controller.sql",
         "requirements-encoder.lock",
         "scripts/measure_semantic.py",
-        "documentation/WORKER_RECOVERY.md"
+        "documentation/WORKER_RECOVERY.md",
+        "core/knowledge_model/entailment.py",
+        "core/source_traceability/entailment.py",
+        "infrastructure/local_nli.py",
+        "infrastructure/offline_process.py",
+        "infrastructure/semantic_review.py",
+        "scripts/measure_entailment.py",
+        "documentation/ENTAILMENT.md"
       ],
       "test_refs": [
         "tests/test_pdf_reading.py",
@@ -486,7 +493,12 @@
         "evaluation/hybrid_v1.json",
         "tests/test_embedding_controller.py",
         "tests/measure_worker.py",
-        "evaluation/worker_recovery_v1.json"
+        "evaluation/worker_recovery_v1.json",
+        "evaluation/entailment_probe.py",
+        "evaluation/inference_reference.py",
+        "evaluation/entailment_v1.json",
+        "tests/test_semantic_review.py",
+        "tests/test_entailment.py"
       ],
       "blockers": [],
       "subtasks": [
@@ -527,12 +539,45 @@
         {
           "id": "TASK-003-D",
           "title": "Check entailment, applicability and controlled extraction",
-          "status": "ready",
+          "status": "in_progress",
           "priority": 78,
           "dependencies": [
             "TASK-003-C"
           ],
-          "acceptance": "Evaluate bidirectional entailment, false contradiction, applicability, negation, modality, persistent context and all AI tiers with privacy, injection and budget checks. Complete the remaining Stage 3 requirements."
+          "acceptance": "Evaluate bidirectional entailment, false contradiction, applicability, negation, modality, persistent context and all AI tiers with privacy, injection and budget checks. Complete the remaining Stage 3 requirements.",
+          "subtasks": [
+            {
+              "id": "TASK-003-D1",
+              "title": "Screen ranked evidence and test two-way inference offline",
+              "status": "completed",
+              "priority": 78,
+              "dependencies": [
+                "TASK-003-C"
+              ],
+              "acceptance": "Replay the original 24 queries and test both directions on a separate set of complete claims. Verify evidence, context, restart and rejection paths.",
+              "evidence": "2026-12-19. Verified 120 PDF positions. At the diagnostic cutoff 12 supported candidates remained and five mismatches were flagged. On 40 separate pairs the checked classifier proposed 13 correct links with 27 holds. Five valid links were missed. See documentation/ENTAILMENT.md."
+            },
+            {
+              "id": "TASK-003-D2",
+              "title": "Validate one-way support, multilingual scope and independent examples",
+              "status": "ready",
+              "priority": 78,
+              "dependencies": [
+                "TASK-003-D1"
+              ],
+              "acceptance": "Keep all previous misses. Test numeric implication, scoped definitions, Turkish and English modality, opposing verbs, false equivalence and neutral questions on new examples. Check source context and candidate coverage independently. Do not calibrate on the test split."
+            },
+            {
+              "id": "TASK-003-D3",
+              "title": "Check controlled extraction, model tiers and persistent review",
+              "status": "pending",
+              "priority": 76,
+              "dependencies": [
+                "TASK-003-D2"
+              ],
+              "acceptance": "Evaluate controlled extraction and all four tiers with durable context, constrained output, resource limits, budget reservations, privacy, hostile inputs, tool denial and revocation. Verify the remaining Stage 3 requirements, including concept search. Keep external spending off without authorization."
+            }
+          ]
         },
         {
           "id": "TASK-003-E",

@@ -40,4 +40,7 @@
 
 | KI-036 | Storage capability | A Runpod network volume lacks bucket versioning. Use a separate private versioned checkpoint store and test real credentials, conditional writes and termination in TASK-003-E3. The offline exercise cannot prove billing closure. |
 
+| KI-037 | Two-way inference coverage | TASK-003-D1 held all four directional cases and a translation. Two unrelated questions lack a detected mismatch without the old cutoff. Check complex scope, opposite verbs, numeric implication and language coverage independently in TASK-003-D2. The test directory requires one trusted writer. |
+| KI-038 | Inference process isolation | A telemetry connection was blocked during an initial trial. The recorded NLI run used process-wide socket denial and telemetry disabled before session creation. Verify other model runtimes separately before use with private sources. |
+
 Record new risks, owners, mitigation and verification evidence here. Do not close issues without evidence.

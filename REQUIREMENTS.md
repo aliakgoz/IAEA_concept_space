@@ -28,7 +28,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-DOC-007 | 4.4 | 2 | Preserve previous revisions and historical applicability. | Historical citation remains valid after supersession. | Verified |
 | REQ-SEM-001 | 6.1 | 3 | Generate versioned dense, sparse and supported multi-vector embeddings locally by default. | Vector generation and version checks. | Verified |
 | REQ-SEM-002 | 6.1–6.2 | 3 | Implement approximate retrieval, hybrid candidates and cross-encoder reranking. | Retrieval benchmark and reranking test. | Verified |
-| REQ-SEM-003 | 6.3 | 3 | Use NLI and contextual checks to distinguish equivalent, contradictory and neutral statements. | Held-out paraphrase, polarity, modality and scope tests. | Pending |
+| REQ-SEM-003 | 6.3 | 3 | Use NLI and contextual checks to distinguish equivalent, contradictory and neutral statements. | Held-out paraphrase, polarity, modality and scope tests. | Partial |
 | REQ-SEM-004 | 6.1, 17 | 6 | Support embedding model migration without knowledge loss. | Dual-index migration and rollback test. | Pending |
 | REQ-REL-001 | 6.2 | 4 | Support all specified directed conditional relationship types. | Schema and integration tests for each listed type. | Verified |
 | REQ-REL-002 | 6.2 | 4 | Store evidence, contrary evidence, direction, scope, confidence, status and version history. | Round-trip and source-inspection tests. | Verified |
@@ -40,7 +40,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ONT-003 | 7.4 | 7 | Discover general principles and multiple levels of abstraction. | Expert assessment of generated generalizations. | Pending |
 | REQ-ONT-004 | 7.4, 8 | 7 | Explore distant regions via objective, structural and graph similarity and controlled sampling. | Cross-domain retrieval and bounded exploration tests. | Pending |
 | REQ-ONT-005 | 7.4, 23 | 7 | Label new applications as hypotheses until technical assessment. | Review and UI status tests. | Pending |
-| REQ-AI-001 | 9.2, 17 | 3 | Implement deterministic, local embedding, economical LLM and advanced reasoning tiers. | Router test covers each tier and structured outputs. | Pending |
+| REQ-AI-001 | 9.2, 17 | 3 | Implement deterministic, local embedding, economical LLM and advanced reasoning tiers. | Router test covers each tier and structured outputs. | Partial |
 | REQ-AI-002 | 9.2, 17 | 6 | Implement interchangeable model adapters and routing by cost, privacy, complexity and quality. | Provider substitution, escalation and local-only tests. | Pending |
 | REQ-AI-003 | 9.1 | 3 | Use permanent external memory and task-specific source context. | Restart and evidence retrieval tests without conversation history. | Partial |
 | REQ-TKN-001 | 9.4 | 1 | Implement basic persistent budget ledger with external spend disabled until authorized. | Unauthorized cost attempt rejected. | Verified |
@@ -92,7 +92,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-DB-005 | 10 | 1 | Keep evidence, before and after states, reason, model and validation data for knowledge changes where applicable. | Replay and reversal tests retain the change history and all applicable metadata. | Verified |
 | REQ-DOC-008 | 4.3 | 2 | Record the parser and version, OCR use and extraction quality with parsed output. | A fixture retains parser metadata and quality information from parsing through retrieval. | Verified |
 | REQ-DOC-009 | PROJECT_SCOPE.md, 4.2 | 2 | Use only official IAEA sources to identify, classify and order the current IAEA Safety Standards and Nuclear Security Series. | Reconcile the published catalogues by revision, retain topic and language links, reject unreviewed records and preserve rights on replay. | Verified |
-| REQ-SEM-005 | 6.3; MASTER_PROMPT.md §7 | 3 | Require two-way entailment and applicability checks before proposing equivalence. Consider context before proposing contradiction. | One-way entailment and differing conditions do not produce equivalence or false contradiction. | Pending |
+| REQ-SEM-005 | 6.3; MASTER_PROMPT.md §7 | 3 | Require two-way entailment and applicability checks before proposing equivalence. Consider context before proposing contradiction. | One-way entailment and differing conditions do not produce equivalence or false contradiction. | Partial |
 | REQ-ONT-006 | 17 | 4 | Provide RDF, OWL and SKOS interchange and W3C PROV-O provenance with stable source and knowledge references. | Export fixtures validate against the selected representations and retain IDs, evidence links and provenance. | Pending |
 | REQ-SRH-005 | 13 | 5 | Combine retrieval rankings and filter results by scope, revision, source, language and validation. | Ranking and search API/UI tests verify every filter and combined results. | Pending |
 | REQ-SEC-005 | App A; MASTER_PROMPT.md §18 | 3 | Keep imported text as data and stop it from authorizing tool or external actions. | Tests verify document text cannot grant permissions or trigger tool calls or external dispatch. | Partial |

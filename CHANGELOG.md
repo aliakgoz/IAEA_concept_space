@@ -2,6 +2,8 @@
 
 ## Unreleased — source foundation
 
+- TASK-003-D1 adds [two-way inference and candidate review](documentation/ENTAILMENT.md). Preserve existing ranks, check the selected evidence again after restoration and retain every mismatch and missed relation. No IAEA model processing.
+
 - TASK-003-E2 adds [independent private store recovery](documentation/PORTABLE_RECOVERY.md), permission and spending checks, a CPU recovery drill and offline provider rehearsal. No live deployment.
 
 - TASK-002-M checks seven IAEA guides, classifies 128 page flags and tests source recovery on one host. See [guide review](documentation/GUIDE_REVIEW.md).

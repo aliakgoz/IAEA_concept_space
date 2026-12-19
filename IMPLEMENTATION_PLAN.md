@@ -33,7 +33,7 @@ The stage numbers identify acceptance gates. A subtask can start when its own in
 | 5d | 003-E3 | When resources and processing locations are authorized, verify cross-host recovery, GPU quality, termination and actual costs. No automated rental. |
 | 6 | 002-J, 002-I | Route missing text to review. Use OCR only where required. Obtain independent evaluation of the supported layouts and formats before accepting the document stage. |
 
-Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. Start TASK-003-D with the existing negative controls. Use TASK-002-N to continue in official IAEA guide order and verify diagram structure. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
+Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. TASK-003-D1 [screened candidates and measured directed inference](documentation/ENTAILMENT.md). Start TASK-003-D2 with independent examples and the five missed links. Keep controlled model routing in TASK-003-D3. Use TASK-002-N to continue in official IAEA guide order and verify diagram structure. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
 
 ## Working method
 

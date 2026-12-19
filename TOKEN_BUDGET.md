@@ -67,3 +67,7 @@ The [guide follow-up](documentation/GUIDE_REVIEW.md) used no model inference. It
 ## Independent restore on 2026-12-19
 
 The [separate CPU drill](documentation/PORTABLE_RECOVERY.md) issued 248 tokens in three charged local attempts. The first two attempts remained in the recovered ledger including the unconfirmed reply. The simulated hold was 54,000 millionths of a dollar. A separate uninterrupted reference was used for comparison. The provider rehearsal tests one-hour and delayed-shutdown assumptions independently. Neither exercise incurred an external charge. No IAEA text was sent to a model.
+
+## Local inference on 2026-12-19
+
+The [recorded NLI experiment](documentation/ENTAILMENT.md) used 1,800 tokens including special tokens over 40 pairs. Its second process reused 13 and computed 27. Audit replay used no inference. A fresh independent repetition used another 1,800 tokens. These counts describe the saved and comparison runs only. Earlier trials, including an interrupted attempt, are separate. The offline profile permits up to 512 tokens per direction and 8,192 per benchmark. It has no external API dispatch or paid authority. Source screening reused the previous 120 ranks with no additional model tokens.

@@ -34,10 +34,14 @@ TASK-002-G adds [structured evidence](documentation/STRUCTURE.md). Migration 001
 
 [Portable recovery](documentation/PORTABLE_RECOVERY.md) passed in two new services on one host. All 23 original byte streams matched. The prior private database was missing in a fresh environment. Reconstruction from the verified 26 IAEA files was a separate step before the restore drill. Never assume private state is present because source code or a static report exists. Keep the archive, trusted seal, authority history and access credentials separate. Verify freshness and roles before resuming. The CPU exercise used a self-authored fixture. No IAEA source entered a model.
 
+## Semantic checkpoint on 2026-12-19
+
+TASK-003-D1 added [context screening, two-way inference and repeatable CPU records](documentation/ENTAILMENT.md). Use the recorded evidence in Git. A fresh execution environment can lack local weights, previous work and private checkpoints. Verify all input fingerprints. The two clean runs agreed on all directional scores. Do not re-enable telemetry or network access in the model process.
+
 ## Next actions
 
 1. Read baseline and control files. Inspect Git and the latest push check on draft PR 1. Reproduce the full run with both locked environments and six [disposable services](documentation/FOUNDATION_CHECKS.md). Run `python -m scripts.check_plan` for ready work.
-2. Start TASK-003-D with the 24 existing test queries. Separate candidate retrieval from support and scope. Retain the five known unsupported results at the old cutoff. Verify actor, object, obligation, polarity, exception and numeric applicability. Expand tests before applying a threshold.
+2. Start TASK-003-D2. Keep the 24 queries and 40 pairs immutable. Investigate cases 8 and 15–18. Test implications, multilingual modality and changed predicates on separate data. Preserve unresolved search cases 23 and 24. Keep real IAEA claims and external dispatch disabled in this experiment.
 3. Keep TASK-003-E3 blocked. Before rental require independent host resources, scoped access, encrypted transfer, device checks and a verified provider shutdown path. The Runpod network volume lacks S3 bucket versioning.
 4. Continue TASK-002-N at GSG-5 and NSS No. 8-G (Rev. 1) using only IAEA sources. Keep the two definition diagrams on hold. Retain TASK-002-I and J for independent evaluation and missing text.
 
