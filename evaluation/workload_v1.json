@@ -1,0 +1,113 @@
+{
+  "format": "local-preflight/1",
+  "vocabulary_sha256": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790",
+  "runtime": "1.0.0",
+  "maximum": 512,
+  "rows": [
+    {
+      "revision": "e6b5047d-6a03-53ab-b488-97fc134401f0",
+      "citation": "d0f89820-e6f7-5e2e-8a00-12bad5fde37c",
+      "publisher": "Local test archive",
+      "series": "Synthetic controls",
+      "edition": "control-room-search/1",
+      "language": "en",
+      "sha256": "7bda22544e5984b7a6b3d59d142ddcce0cd6e369fe9324e3ae5d1b18007dcb12",
+      "bytes": 3109,
+      "profile": "reading-order/2",
+      "pages": 3,
+      "no_text": [],
+      "no_body": [],
+      "replacements": 0,
+      "blocks": {
+        "heading": 3,
+        "paragraph": 18
+      },
+      "state": "measured",
+      "lengths": [
+        {
+          "block": "c97a5ff1-0db6-51a2-beb9-f0291410a68a",
+          "tokens": 14
+        },
+        {
+          "block": "9e8a7451-ba0d-5dc7-8c12-234d7de4dd09",
+          "tokens": 12
+        },
+        {
+          "block": "9e8e368b-25e7-588a-938b-eed97a4f9aff",
+          "tokens": 14
+        },
+        {
+          "block": "cb448eca-0846-53db-989e-fc3aa8d9b41e",
+          "tokens": 14
+        },
+        {
+          "block": "dfc25a6d-c702-5560-bd49-515e1d88d3b1",
+          "tokens": 15
+        },
+        {
+          "block": "a88ff1d1-5ad0-5e93-a0cd-3c47338308ab",
+          "tokens": 12
+        },
+        {
+          "block": "855c0d37-5277-5c83-8a1e-4f13a0151cb0",
+          "tokens": 15
+        },
+        {
+          "block": "7fbad04f-ac04-5b99-a5e9-8ae347b1f6ba",
+          "tokens": 15
+        },
+        {
+          "block": "88ebd920-8fc1-5e30-a4c2-b27619ceca6d",
+          "tokens": 14
+        },
+        {
+          "block": "1bc80421-320a-5dad-b00a-3cb72d20f3fb",
+          "tokens": 12
+        },
+        {
+          "block": "3373bebd-4439-505b-b917-5447e4515311",
+          "tokens": 16
+        },
+        {
+          "block": "f29d0e0f-aa78-5298-919f-a435c05816d6",
+          "tokens": 16
+        },
+        {
+          "block": "292b6dfd-b7ff-5f79-aa14-1b878b7b4dcd",
+          "tokens": 11
+        },
+        {
+          "block": "8c75f3b7-30ce-566a-8227-c715316bed2a",
+          "tokens": 14
+        },
+        {
+          "block": "dec8f786-71c5-5987-8251-244e06140fa8",
+          "tokens": 15
+        },
+        {
+          "block": "7ce5bfa3-a2b6-56b6-a8fa-d04270fb3c74",
+          "tokens": 14
+        },
+        {
+          "block": "67afd665-40d0-56ce-8c4d-487ccc732b51",
+          "tokens": 15
+        },
+        {
+          "block": "3d97e5b2-ab30-5567-8226-5c656e55ea9f",
+          "tokens": 10
+        }
+      ],
+      "paragraphs": 18,
+      "input_tokens": 248,
+      "excluded_blocks": 3,
+      "outside_profile": 0
+    }
+  ],
+  "counts": {
+    "measured": 1
+  },
+  "repeated_requests": 0,
+  "measured_tokens": 248,
+  "distinct_originals": 1,
+  "fingerprint": "8037da958f779d1346e96688457079e70434fd6f35fd1c80d28a4f21590f6606"
+}

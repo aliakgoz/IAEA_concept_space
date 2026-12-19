@@ -1,22 +1,28 @@
 {
-  "schema_version": 1,
-  "notes": "Initial stage-level backlog. Split into atomic tasks after audit. Dependencies are provisional stage gates; permit parallel work after explicit dependency review. No tasks completed.",
+  "schema_version": 2,
+  "notes": "Dependencies control when work can start. Completion dependencies also control stage acceptance. Stage completion requires all children and all requirement evidence. Local priorities rank actionable subtasks. Blocked items stay visible.",
   "tasks": [
     {
       "id": "TASK-000",
       "title": "Audit baseline and environment",
       "priority": 100,
-      "status": "ready",
+      "status": "completed",
       "dependencies": [],
       "requirement_ids": [
         "REQ-ARCH-001",
-        "REQ-ARCH-002",
+        "REQ-ARCH-008",
         "REQ-ARCH-004",
         "REQ-ARCH-005"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
-      "implementation_refs": [],
-      "test_refs": [],
+      "implementation_refs": [
+        "documentation/BASELINE_AUDIT.md",
+        "REQUIREMENTS.md",
+        "TRACEABILITY_MATRIX.md"
+      ],
+      "test_refs": [
+        "tests/test_project_records.py"
+      ],
       "blockers": [],
       "subtasks": []
     },
@@ -24,7 +30,7 @@
       "id": "TASK-001",
       "title": "Knowledge foundation",
       "priority": 95,
-      "status": "pending",
+      "status": "completed",
       "dependencies": [
         "TASK-000"
       ],
@@ -42,19 +48,163 @@
         "REQ-TKN-001",
         "REQ-WFL-001",
         "REQ-VAL-001",
-        "REQ-TST-001"
+        "REQ-TST-001",
+        "REQ-DB-005",
+        "REQ-SEC-006",
+        "REQ-WFL-007"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
-      "implementation_refs": [],
-      "test_refs": [],
+      "implementation_refs": [
+        "core/knowledge_model/source.py",
+        "infrastructure/postgresql/migrations/0001_source_records.sql",
+        "infrastructure/postgresql/source_repository.py",
+        "core/source_traceability/archive.py",
+        "infrastructure/object_storage/s3.py",
+        "infrastructure/postgresql/migrations/0002_original_access.sql",
+        "core/knowledge_model/knowledge.py",
+        "infrastructure/postgresql/migrations/0003_knowledge_records.sql",
+        "infrastructure/postgresql/knowledge_repository.py",
+        "core/knowledge_model/relations.py",
+        "core/knowledge_model/execution.py",
+        "core/knowledge_model/spatial.py",
+        "infrastructure/postgresql/migrations/0004_canonical_entities.sql",
+        "infrastructure/postgresql/migrations/0005_jobs_and_budget.sql",
+        "infrastructure/postgresql/job_repository.py",
+        "infrastructure/postgresql/budget_ledger.py",
+        "infrastructure/temporal/source_verification.py",
+        "workflows/source_verification.py",
+        "core/source_traceability/text_input.py",
+        "core/verification_policy.py",
+        "infrastructure/postgresql/migrations/0006_service_access.sql",
+        "infrastructure/postgresql/migrations/0007_index_replay.sql",
+        "infrastructure/postgresql/services.py",
+        "infrastructure/index_replay.py",
+        "scripts/check_foundation.py",
+        "documentation/FOUNDATION_CHECKS.md",
+        "infrastructure/postgresql/migrations/0008_relationship_history.sql",
+        "infrastructure/review_relationship.py",
+        "scripts/ci_services.sh",
+        "scripts/run_ci.sh",
+        ".github/workflows/foundation.yml",
+        "core/source_traceability/extraction.py",
+        "infrastructure/graph_writer.py",
+        "infrastructure/index_setup.py",
+        "infrastructure/postgresql/migrations/0009_projection_access.sql",
+        "infrastructure/postgresql/migrations/0010_rule_extraction.sql"
+      ],
+      "test_refs": [
+        "tests/test_source_records.py",
+        "tests/test_postgresql_source_repository.py",
+        "tests/test_source_archive.py",
+        "tests/test_s3_original_store.py",
+        "tests/test_postgresql_original_access.py",
+        "tests/test_source_archive_integration.py",
+        "tests/test_knowledge_records.py",
+        "tests/test_postgresql_knowledge_repository.py",
+        "tests/test_canonical_entities.py",
+        "tests/test_postgresql_canonical_entities.py",
+        "tests/test_postgresql_budget_ledger.py",
+        "tests/test_temporal_source_verification.py",
+        "tests/test_service_access.py",
+        "tests/test_index_replay.py",
+        "tests/test_project_records.py",
+        "tests/test_extraction.py"
+      ],
       "blockers": [],
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": "TASK-001-A",
+          "title": "Immutable source records and version-specific text anchors",
+          "status": "completed",
+          "dependencies": [],
+          "acceptance": "Write and retrieve a source, revision and exact UTF-8 fragment. Verify concurrent retries, rollback of a failed event write and restore of source records."
+        },
+        {
+          "id": "TASK-001-B",
+          "title": "Original object storage and source access",
+          "status": "completed",
+          "dependencies": [
+            "TASK-001-A"
+          ],
+          "acceptance": "Store exact bytes through the S3-compatible adapter by digest, test denied and allowed reads with least-privilege roles, and restore the original and its DB reference."
+        },
+        {
+          "id": "TASK-001-C",
+          "title": "Canonical meta-ontology and event history",
+          "status": "completed",
+          "dependencies": [
+            "TASK-001-A"
+          ],
+          "acceptance": "Persist the full meta-ontology with stable IDs, many-to-many evidence, typed propositions and distinct origin and validation. Test reversible change events and retained evidence.",
+          "subtasks": [
+            {
+              "id": "TASK-001-C1",
+              "title": "Source statements, typed atoms and reversible change history",
+              "status": "completed",
+              "dependencies": [
+                "TASK-001-A"
+              ],
+              "acceptance": "Persist and retrieve revision sections, statements, propositions, concepts, atoms and evidence. Verify immutable history and reversible edits."
+            },
+            {
+              "id": "TASK-001-C2",
+              "title": "Remaining canonical entity records",
+              "status": "completed",
+              "dependencies": [
+                "TASK-001-C1"
+              ],
+              "acceptance": "Persist typed relationships, inference and its dependencies, model execution records and spatial representations with stable IDs. Verify round-trip and reference integrity for the remaining meta-ontology."
+            }
+          ]
+        },
+        {
+          "id": "TASK-001-D",
+          "title": "Durable jobs and development budget ledger",
+          "status": "completed",
+          "dependencies": [
+            "TASK-001-A"
+          ],
+          "acceptance": "Persist job metadata and recover jobs across Temporal restart. Reject unauthorized external spend through the persistent ledger."
+        },
+        {
+          "id": "TASK-001-E",
+          "title": "Authorized services, derived stores and foundation verification",
+          "status": "completed",
+          "dependencies": [
+            "TASK-001-B",
+            "TASK-001-C",
+            "TASK-001-D"
+          ],
+          "acceptance": "Verify authenticated access, the untrusted input boundary, role permissions, replay/rebuild of derived stores, tested configuration and the foundation exit gate.",
+          "evidence": "Local gate passed on 2026-12-16. All 77 tests ran with six local services. See documentation/FOUNDATION_CHECKS.md and SESSION_HANDOVER.md. Stage 1 still has open acceptance items."
+        },
+        {
+          "id": "TASK-001-F",
+          "title": "Complete change history and continuous foundation checks",
+          "status": "completed",
+          "dependencies": [
+            "TASK-001-E"
+          ],
+          "acceptance": "Verify auditable before and after versions, actor, reason and reversal for relationship edits. Run the full local checks in continuous integration and record any remaining Stage 1 gaps against the register. Retain the source, workflow and index recovery tests.",
+          "evidence": "2026-12-17. GitHub Actions run 49996150336 passed 84 tests. The full local suite with internal review passed 85. See SESSION_HANDOVER.md for migration, reversal, replay and recovery results. Three Stage 1 requirements remain partial."
+        },
+        {
+          "id": "TASK-001-G",
+          "title": "Verify restricted index access, untrusted inputs and structured extraction",
+          "status": "completed",
+          "dependencies": [
+            "TASK-001-F"
+          ],
+          "acceptance": "Verify least privilege for derived services including denial of unrelated operations (REQ-SEC-006). Exercise hostile parser inputs and embedded model instructions without external dispatch (REQ-SEC-002). Compare extracted context, scope, modality, negation, conditions, exceptions, units and quantities with expected values after persistence (REQ-KNW-003). Retain full recovery tests and report open Stage 1 evidence.",
+          "evidence": "2026-12-17. Four controlled-language persistence cases, negative parsing and selection tests, restricted replay and old-login migration tests passed. See TRACEABILITY_MATRIX.md and SESSION_HANDOVER.md."
+        }
+      ]
     },
     {
       "id": "TASK-002",
       "title": "Universal document processing",
       "priority": 90,
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
         "TASK-001"
       ],
@@ -66,35 +216,419 @@
         "REQ-DOC-005",
         "REQ-DOC-006",
         "REQ-DOC-007",
-        "REQ-ARCH-007"
+        "REQ-ARCH-007",
+        "REQ-DOC-008",
+        "REQ-DOC-009"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
-      "implementation_refs": [],
-      "test_refs": [],
+      "implementation_refs": [
+        "core/knowledge_model/bibliography.py",
+        "data/iaea/publications.jsonl",
+        "infrastructure/publications.py",
+        "infrastructure/postgresql/migrations/0011_bibliography.sql",
+        "documentation/IAEA_CATALOGUE.md",
+        "core/knowledge_model/pdf.py",
+        "core/source_traceability/extraction.py",
+        "infrastructure/pdf_import.py",
+        "infrastructure/pdf_parser.py",
+        "infrastructure/pdf_worker.py",
+        "infrastructure/postgresql/migrations/0012_pdf_import.sql",
+        "requirements-pdf.lock",
+        "documentation/PDF_IMPORT.md",
+        "core/knowledge_model/reading.py",
+        "core/source_traceability/reading.py",
+        "infrastructure/postgresql/migrations/0013_pdf_reading.sql",
+        "documentation/PDF_READING.md",
+        "data/nroks/source_priority.json",
+        "infrastructure/pdf_batch.py",
+        "infrastructure/postgresql/migrations/0014_pdf_readiness.sql",
+        "documentation/PDF_BATCH.md",
+        "core/source_traceability/revisions.py",
+        "infrastructure/pdf_revisions.py",
+        "infrastructure/postgresql/migrations/0015_pdf_revisions.sql",
+        "infrastructure/postgresql/revision_impact.sql",
+        "documentation/PDF_REVISIONS.md",
+        "core/knowledge_model/structure.py",
+        "core/source_traceability/structure.py",
+        "core/knowledge_model/markup.py",
+        "infrastructure/markup_import.py",
+        "infrastructure/markup_worker.py",
+        "infrastructure/postgresql/migrations/0016_pdf_structure.sql",
+        "infrastructure/postgresql/migrations/0017_markup.sql",
+        "documentation/STRUCTURE.md",
+        "infrastructure/discovery.py",
+        "infrastructure/pdf_intake.py",
+        "infrastructure/workload.py",
+        "scripts/refresh_discovery.py",
+        "infrastructure/postgresql/migrations/0018_discovery.sql",
+        "data/iaea/crossref-2026-12-18/manifest.json",
+        "documentation/ACQUISITION.md"
+      ],
+      "test_refs": [
+        "tests/test_publications.py",
+        "tests/test_pdf_import.py",
+        "evaluation/layout_reference.py",
+        "tests/test_pdf_reading.py",
+        "tests/test_pdf_batch.py",
+        "evaluation/revision_reference.py",
+        "tests/test_pdf_revisions.py",
+        "tests/test_pdf_structure.py",
+        "evaluation/structure_reference.py",
+        "tests/test_markup.py",
+        "evaluation/element_reference.py",
+        "tests/test_discovery.py",
+        "tests/test_pdf_intake.py",
+        "tests/measure_workload.py",
+        "evaluation/workload_v1.json"
+      ],
       "blockers": [],
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": "TASK-002-A",
+          "title": "Register and search reviewed IAEA citations",
+          "status": "completed",
+          "dependencies": [
+            "TASK-001"
+          ],
+          "acceptance": "Register real bibliographic editions separately from publication content and grants. Verify input checks, exact search, safe retries, conflict rollback and restore.",
+          "evidence": "2026-12-17. The pilot added 18 citations and zero publication texts. The exact repeat added no rows. See documentation/IAEA_CATALOGUE.md."
+        },
+        {
+          "id": "TASK-002-B",
+          "title": "Import authorized original files with verified page anchors",
+          "status": "completed",
+          "dependencies": [
+            "TASK-002-A"
+          ],
+          "acceptance": "Verify file-specific permission before collection. Link an authorized source revision to a citation, preserve the original object, record the parser version and quality, and verify exact page and paragraph locations. Use a permitted fixture while publication rights are unresolved. Test duplicate imports, changed revisions and malformed files.",
+          "evidence": "2026-12-17. Fourteen PDF tests passed with self-authored fixtures. They cover permissions, exact bytes, printed labels, coordinates, proposed evidence, duplicate imports, changed files, a separate edition, database restore and withdrawal. No IAEA full text entered the corpus. See documentation/PDF_IMPORT.md."
+        },
+        {
+          "id": "TASK-002-C",
+          "title": "Validate reading order and logical structure on controlled digital PDFs",
+          "status": "completed",
+          "dependencies": [
+            "TASK-002-B"
+          ],
+          "acceptance": "Compare a reviewed reference set with multi-line and multi-column paragraphs, headings, repeating headers and footers, page breaks and a raster page. Retain physical evidence, mark uncertain cases and flag missing body text for inspection. Preserve native-lines/1 evidence. Review the page before deciding if OCR is necessary.",
+          "evidence": "2026-12-17. All 36 native lines on the five-page fixture were retained with their coordinates. The reference matched after reversing drawing order. This development check is separate from independent review in TASK-002-I."
+        },
+        {
+          "id": "TASK-002-D",
+          "title": "Rank catalogue editions and batch only permitted digital PDFs",
+          "status": "completed",
+          "priority": 94,
+          "dependencies": [
+            "TASK-002-A",
+            "TASK-002-B",
+            "TASK-002-C"
+          ],
+          "acceptance": "Use configurable source priorities. Show a per-edition readiness summary for the 18 IAEA citations under the designated importer. Keep collection, AI and redistribution separate. Test a mixed batch, retries, rollback per file and zero file opens for unapproved editions.",
+          "evidence": "2026-12-17. A private copy of the pilot returned 18 first-priority editions and zero active file permissions. Seven mixed entries produced two imports, one duplicate, one withheld, two invalid and one unavailable. Verified withdrawal after preflight, per-file rollback, retry and concurrent restart with self-authored files. See documentation/PDF_BATCH.md."
+        },
+        {
+          "id": "TASK-002-E",
+          "title": "Verify an eligible IAEA digital edition end to end",
+          "status": "completed",
+          "priority": 96,
+          "dependencies": [
+            "TASK-002-D",
+            "TASK-003-A"
+          ],
+          "acceptance": "Check source terms, file identity and permitted processing. Import one eligible revision and verify its search results against the displayed source before increasing the actual corpus count.",
+          "evidence": "2026-12-18. Personal, non-model test. SF-1 yielded 37 physical pages, 988 native lines and three independently located hits for safety culture on PDF pages 22 and 27. The test retained the exact source bytes. All 16 imported publications survived database restore and replay. See documentation/PERSONAL_REFERENCE.md."
+        },
+        {
+          "id": "TASK-002-F",
+          "title": "Compare revision impact and retain historical applicability",
+          "status": "completed",
+          "priority": 90,
+          "dependencies": [
+            "TASK-002-C",
+            "TASK-003-A"
+          ],
+          "acceptance": "Separate moved evidence from changed meaning. Retain prior applicability, mark supersession, identify affected atoms, links and inferences, and test selective reprocessing. Use approved fixtures independently of publisher availability.",
+          "evidence": "2026-12-18. Four approved fixture editions produced 0, 1 and 4 new rule proposals for layout, modality and scope changes. A single changed clause reached three atom versions, one concept, two relationship versions and three inferences. Verified history, permissions, concurrent replay, rollback, cycles and restore. See documentation/PDF_REVISIONS.md."
+        },
+        {
+          "id": "TASK-002-G",
+          "title": "Extend native layout coverage and format adapters",
+          "status": "completed",
+          "priority": 84,
+          "dependencies": [
+            "TASK-002-C"
+          ],
+          "acceptance": "Evaluate nested logical sections, tables, figures, footnotes, equations and references. Add DOCX, HTML and XML and verify all supported formats preserve original evidence.",
+          "evidence": "2026-12-18. Two drawing orders preserved 34 native lines, three section levels, all 12 table values, six header locations, a footnote, an image box, a numbered equation and a reference. Verified cell changes, structural search and historical evidence. HTML, XML and DOCX retained exact originals, element locations and nested sections after import. See documentation/STRUCTURE.md for limits. Independent evaluation remains in TASK-002-I."
+        },
+        {
+          "id": "TASK-002-H",
+          "title": "Add monitored acquisition and upload routes",
+          "status": "completed",
+          "priority": 85,
+          "dependencies": [
+            "TASK-002-D"
+          ],
+          "acceptance": "Test upload and directory ingestion, authorized external monitoring, batch restart and duplicate, change and withdrawal handling. Freeze an inventory by publisher, series, edition, language and hash. Report exclusions, counts and token lengths before scheduling any paid work.",
+          "evidence": "2026-12-18. Two complete public metadata passes gave the same 1,506 unique DOI records. Six matched pilot ISBNs with identical title and year. The combined 1,518 rows include 44 review flags at row level. PostgreSQL register and replay inserted 1,506 then zero. Restore, manual intake, directory restart, TLS monitoring, change, withdrawal and denial tests passed. A local tokenizer measured 248 input tokens on 18 permitted development paragraphs. Zero IAEA publication files entered intake. See documentation/ACQUISITION.md."
+        },
+        {
+          "id": "TASK-002-I",
+          "title": "Obtain independent review of layout and evidence",
+          "status": "pending",
+          "priority": 76,
+          "dependencies": [
+            "TASK-002-G",
+            "TASK-002-J"
+          ],
+          "acceptance": "Have an independent expert check a separate permitted evaluation set. Record transcription, order, boundaries, geometry, ambiguous cases and page coverage by format. Retain all errors and review decisions."
+        },
+        {
+          "id": "TASK-002-J",
+          "title": "Handle missing or unusable text only when necessary",
+          "status": "ready",
+          "priority": 65,
+          "dependencies": [
+            "TASK-002-C"
+          ],
+          "acceptance": "Keep native text as the default. Separate blank, raster and damaged pages. Test an explicit local OCR fallback only for eligible pages that need it. Record provenance and quality, preserve native text, and verify no OCR runs on good digital PDFs."
+        },
+        {
+          "id": "TASK-002-K",
+          "title": "Build the active register from the IAEA hierarchy and IAEA publication pages only",
+          "status": "completed",
+          "priority": 81,
+          "dependencies": [
+            "TASK-002-H"
+          ],
+          "acceptance": "Use only IAEA sources for the active two series. Retain each published revision, status page, topic, language link and exception. Reconcile the electronic index and keep ISBN checks separate from file permissions. Apply hierarchy order in batch readiness and restart. Preserve previous observations as inactive history.",
+          "evidence": "2026-12-18. The 6 November IAEA register yielded 136 safety standards and 49 nuclear security publications. All 213 portal entries are accounted for. Registration on a copy inserted 185 records and seven additional ISBN citations, then zero of either on repeat. Reversed file manifests respected series order without opening unapproved files. See documentation/IAEA_HIERARCHY.md."
+        },
+        {
+          "id": "TASK-002-L",
+          "title": "Check the IAEA acquisition basis for SF-1 and the seven GSR parts",
+          "status": "completed",
+          "priority": 81,
+          "dependencies": [
+            "TASK-002-K"
+          ],
+          "acceptance": "Use the IAEA register and IAEA publication and permissions pages only. Check SF-1 first, then GSR Parts 1 to 7. Retain the exact edition, language, official URL, scope and evidence for collection, private processing, remote processing and redistribution. Record unknown or prohibited actions explicitly. Prepare a file manifest only where acquisition is authorized. Continue with the SSR entries and safety guides in order. Keep the NSS series separate, starting with No. 20.",
+          "evidence": "2026-12-18. Verified 19 IAEA English originals in series order. All eight initial editions permit native copying. Three further files remain view-only. Local personal reference only. No model or distribution grant. Public records contain bibliographic data and file identities only. Follow the guide levels in TASK-002-M."
+        },
+        {
+          "id": "TASK-002-M",
+          "title": "Continue through the IAEA safety guides and audit the 96 flagged pages",
+          "status": "completed",
+          "priority": 81,
+          "dependencies": [
+            "TASK-002-L",
+            "TASK-002-E"
+          ],
+          "acceptance": "Start with current guides in reviewed portal order. Confirm the exact English editions from IAEA sites, preserving supersession and file-level restrictions. Audit the 96 flagged physical pages separately for no words, unresolved symbols, layout and reader disagreement. Retain the unmodified originals. Test literal and whole-word searches and preserve the current restart and private storage controls. Keep the separate NSS track aligned with its own levels.",
+          "evidence": "2026-12-18. Checked seven official guide files, the original 96 flags and 32 new flags. Held two definition diagrams. Recovered 23 files, 259 literal results and a 259-result whole-word sample on the same host. See documentation/GUIDE_REVIEW.md."
+        },
+        {
+          "id": "TASK-002-N",
+          "title": "Continue the two IAEA guide sequences and resolve the two definition diagrams",
+          "status": "ready",
+          "priority": 77,
+          "dependencies": [
+            "TASK-002-M"
+          ],
+          "acceptance": "Resume Safety Guides at GSG-5 and Nuclear Security Implementing Guides at NSS No. 8-G (Rev. 1). Keep reviewed editions and exclusions in IAEA order. Review each new English file and page flag. Verify the diagram labels, branches and scope on SSR-2/1 (Rev. 1) physical page 89 and SSR-3 physical page 143 against original images. Retain the observed symbols and source boxes. Keep them on hold until independently checked."
+        }
+      ]
     },
     {
       "id": "TASK-003",
       "title": "Semantic intelligence",
       "priority": 85,
-      "status": "pending",
+      "status": "in_progress",
       "dependencies": [
-        "TASK-002"
+        "TASK-001"
       ],
       "requirement_ids": [
         "REQ-SEM-001",
         "REQ-SEM-002",
         "REQ-SEM-003",
+        "REQ-LNG-001",
         "REQ-AI-001",
         "REQ-AI-003",
-        "REQ-SRH-001"
+        "REQ-SRH-001",
+        "REQ-SEM-005",
+        "REQ-SEC-005"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
-      "implementation_refs": [],
-      "test_refs": [],
+      "implementation_refs": [
+        "infrastructure/pdf_search.py",
+        "infrastructure/pdf_import.py",
+        "evaluation/retrieval_baseline.py",
+        "evaluation/RETRIEVAL.md",
+        "infrastructure/bge.py",
+        "infrastructure/embedding_checkpoint.py",
+        "infrastructure/hybrid_search.py",
+        "documentation/SEMANTIC.md",
+        "infrastructure/embedding_controller.py",
+        "infrastructure/embedding_format.py",
+        "infrastructure/model_worker.py",
+        "infrastructure/local_encoder.py",
+        "infrastructure/postgresql/migrations/0019_embedding_controller.sql",
+        "requirements-encoder.lock",
+        "scripts/measure_semantic.py",
+        "documentation/WORKER_RECOVERY.md",
+        "core/knowledge_model/entailment.py",
+        "core/source_traceability/entailment.py",
+        "infrastructure/local_nli.py",
+        "infrastructure/offline_process.py",
+        "infrastructure/semantic_review.py",
+        "scripts/measure_entailment.py",
+        "documentation/ENTAILMENT.md"
+      ],
+      "test_refs": [
+        "tests/test_pdf_reading.py",
+        "evaluation/retrieval_reference.py",
+        "evaluation/literal_v1.json",
+        "tests/test_retrieval_baseline.py",
+        "tests/test_hybrid_search.py",
+        "tests/measure_semantic.py",
+        "evaluation/hybrid_en_v2.json",
+        "tests/test_embedding_controller.py",
+        "tests/measure_worker.py",
+        "evaluation/worker_recovery_v1.json",
+        "evaluation/entailment_probe.py",
+        "evaluation/inference_reference.py",
+        "evaluation/entailment_en_v2.json",
+        "tests/test_semantic_review.py",
+        "tests/test_entailment.py"
+      ],
       "blockers": [],
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": "TASK-003-A",
+          "title": "Verify literal paragraph retrieval against the physical PDF",
+          "status": "completed",
+          "priority": 92,
+          "dependencies": [
+            "TASK-002-C"
+          ],
+          "acceptance": "Search one authorized revision across line and page boundaries. Retain original evidence, exclude uncertain joins, enforce revocation and reject corrupted order.",
+          "evidence": "2026-12-17. Verified an exact phrase across two physical pages, its section and paragraph, a negative recommendation and no matches across unrelated blocks."
+        },
+        {
+          "id": "TASK-003-B",
+          "title": "Set a retrieval baseline before adding models",
+          "status": "completed",
+          "priority": 88,
+          "dependencies": [
+            "TASK-003-A"
+          ],
+          "acceptance": "Freeze a permitted query set with paraphrases, negation, units, scope and exclusions. Record literal retrieval and abstention errors separately from model results. Keep identifiers and access constraints.",
+          "evidence": "2026-12-18. Froze 24 local information needs and the PDF identity. Replayed the initial substring search and the numeric boundary check. Correct passages stayed at 13 of 17. Extra passages fell from three to zero. Four paraphrases were missed. Eight negative queries returned no hits after the change. No models ran."
+        },
+        {
+          "id": "TASK-003-C",
+          "title": "Evaluate local embeddings and hybrid candidate retrieval",
+          "status": "completed",
+          "priority": 82,
+          "dependencies": [
+            "TASK-003-B",
+            "TASK-002-F"
+          ],
+          "acceptance": "Use approved model inputs only. Test versioned dense, sparse and supported multi-vector representations, approximate retrieval, graph candidates, reranking and evidence coverage against the baseline.",
+          "evidence": "2026-12-19. CPU FP32 on a separate self-authored PDF. Frozen English v2 24-query comparison, 18 anchored paragraphs and 120 reranked pairs. HNSW, exact dense, sparse, token MaxSim, explicit references and reciprocal rank fusion. Literal first hits 8/16, reranked 16/16. Five negative controls crossed 0.5. Simulated lost acknowledgement in a separate process. Reused eight and computed ten. See evaluation/hybrid_en_v2.json."
+        },
+        {
+          "id": "TASK-003-D",
+          "title": "Check entailment, applicability and controlled extraction",
+          "status": "in_progress",
+          "priority": 78,
+          "dependencies": [
+            "TASK-003-C"
+          ],
+          "acceptance": "Evaluate bidirectional entailment, false contradiction, applicability, negation, modality, persistent context and all AI tiers with privacy, injection and budget checks. Complete the remaining Stage 3 requirements.",
+          "subtasks": [
+            {
+              "id": "TASK-003-D1",
+              "title": "Screen ranked evidence and test two-way inference offline",
+              "status": "completed",
+              "priority": 78,
+              "dependencies": [
+                "TASK-003-C"
+              ],
+              "acceptance": "Replay the original 24 queries and test both directions on a separate set of complete claims. Verify evidence, context, restart and rejection paths.",
+              "evidence": "2026-12-19. Verified 120 PDF positions. At the diagnostic cutoff 13 supported candidates remained and five mismatches were flagged. On 40 separate pairs the checked classifier proposed 13 correct links with 27 holds. Five valid links were missed. See documentation/ENTAILMENT.md."
+            },
+            {
+              "id": "TASK-003-D2",
+              "title": "Validate one-way support, English passive voice and independent examples",
+              "status": "ready",
+              "priority": 78,
+              "dependencies": [
+                "TASK-003-D1"
+              ],
+              "acceptance": "Keep all five English v2 misses and both unresolved questions. Test numeric implication, scoped definitions, English modality and passive voice, opposing verbs, false equivalence and neutral questions on new examples. Check source context and candidate coverage independently. Do not calibrate on the test split."
+            },
+            {
+              "id": "TASK-003-D3",
+              "title": "Check controlled extraction, model tiers and persistent review",
+              "status": "pending",
+              "priority": 76,
+              "dependencies": [
+                "TASK-003-D2"
+              ],
+              "acceptance": "Evaluate controlled extraction and all four tiers with durable context, constrained output, resource limits, budget reservations, privacy, hostile inputs, tool denial and revocation. Verify the remaining Stage 3 requirements, including concept search. Keep external spending off without authorization."
+            }
+          ]
+        },
+        {
+          "id": "TASK-003-E",
+          "title": "Prepare a replaceable GPU worker and prove recovery across hosts",
+          "status": "in_progress",
+          "priority": 83,
+          "dependencies": [
+            "TASK-003-C"
+          ],
+          "acceptance": "Start offline. Separate controller credentials from the worker. Persist receipts, pins, progress and cost. Bound retries, stop dispatch on budget limits and restore in a fresh environment. Test the chosen storage API and GPU with authorized resources. Compare precision, eligible throughput, evidence, rejection and all costs against the CPU reference. No automatic spending.",
+          "subtasks": [
+            {
+              "id": "TASK-003-E1",
+              "title": "Recover a local encoder with independently restored objects and database",
+              "status": "completed",
+              "priority": 83,
+              "dependencies": [
+                "TASK-003-C"
+              ],
+              "acceptance": "Isolate the computation from service credentials. Stop after a write with a missing reply. Check all three vector types, evidence, persistent attempts, limits and restart in a fresh interpreter.",
+              "evidence": "2026-12-18. The offline CPU run restored a database and two versioned buckets on the same host. Reused 16 paragraphs, computed two and then reused 18. Maximum absolute difference was zero on this fixture. External charges were zero. See evaluation/worker_recovery_v1.json and documentation/WORKER_RECOVERY.md."
+            },
+            {
+              "id": "TASK-003-E2",
+              "title": "Verify portable backup and provider shutdown procedures without spending",
+              "status": "completed",
+              "priority": 80,
+              "dependencies": [
+                "TASK-003-E1"
+              ],
+              "acceptance": "Test an operator-driven export and restore across independently provisioned stores. Reconcile role grants, lost or stale backups and unconfirmed attempts before resume. Test provider-specific object operations and cost shutdown against controlled offline endpoints. Keep live rental disabled.",
+              "evidence": "2026-12-19. Separate PostgreSQL and MinIO instances on one physical host restored 23 private sources. CPU recovery on 18 self-authored paragraphs reused 16, computed two and retained all three representations. Tests rejected stale grants, altered roles, unreviewed attempts and changed backups. Offline Runpod object and shutdown scenarios only. External charge zero. See documentation/PORTABLE_RECOVERY.md and evaluation/portable_recovery_v1.json."
+            },
+            {
+              "id": "TASK-003-E3",
+              "title": "Verify cross-host recovery and run a controlled GPU comparison",
+              "status": "blocked",
+              "priority": 82,
+              "dependencies": [
+                "TASK-003-E2"
+              ],
+              "blocker": "No second authorized host, compatible GPU and provider storage or approved rental budget. Offline checks cannot establish host isolation, device parity or provider billing.",
+              "acceptance": "Use only an approved environment and inputs. Verify secure handoff, scoped permissions, transfer, idle termination and separate evidence that billing stopped. Measure cold and warm runs, total costs, resource use, quality and recovery against the CPU result. Keep external spending off without explicit approval."
+            }
+          ]
+        }
+      ],
+      "completion_dependencies": [
+        "TASK-002"
+      ]
     },
     {
       "id": "TASK-004",
@@ -113,7 +647,9 @@
         "REQ-CON-002",
         "REQ-ONT-001",
         "REQ-ONT-002",
-        "REQ-VAL-002"
+        "REQ-VAL-002",
+        "REQ-ONT-006",
+        "REQ-VAL-005"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [],
@@ -143,7 +679,8 @@
         "REQ-SRH-002",
         "REQ-SRC-001",
         "REQ-SRC-002",
-        "REQ-SRC-003"
+        "REQ-SRC-003",
+        "REQ-SRH-005"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [],
@@ -236,7 +773,9 @@
         "REQ-PER-002",
         "REQ-TST-002",
         "REQ-TST-003",
-        "REQ-ARCH-006"
+        "REQ-ARCH-006",
+        "REQ-ARCH-002",
+        "REQ-PER-003"
       ],
       "completion_criteria": "Meet the acceptance evidence for all associated requirements; update traceability and handover.",
       "implementation_refs": [],
