@@ -1,5 +1,7 @@
 # Master Implementation Prompt — NROKS (ESKU architecture)
 
+Use English only for all project communication, prompts, interfaces, documentation, data examples, queries, tests and generated results. Process reviewed English editions only. Preserve official identifiers, historical evidence and source bytes. Follow the [language policy](PROJECT_SCOPE.md#language-policy).
+
 Act as a principal software architect, senior AI engineer, knowledge representation specialist, data engineer, computational scientist and full-stack developer. Develop actual working software for Nuclear and Radiation Open Knowledge Space (NROKS), using the complete Evolving Semantic Knowledge Universe (ESKU) architecture.
 
 ## 1. Mission and authoritative baseline

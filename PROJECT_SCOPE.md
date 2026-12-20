@@ -29,8 +29,16 @@ Public access to a publication does not necessarily permit bulk collection, repr
 
 ## Project status and independence
 
-NROKS is an independent research initiative. It does not represent an official product, endorsement or interpretation of IAEA, OECD-NEA, EU, NRC or any other source organization. The current repository contains design and development instructions, not a validated operational system.
+NROKS is an independent research initiative. It does not represent an official product, endorsement or interpretation of IAEA, OECD-NEA, EU, NRC or any other source organization. [PROJECT_STATE.md](PROJECT_STATE.md) records implementation and validation progress.
 
 ## Architecture baseline
 
 ARCHITECTURE.md and MASTER_PROMPT.md define the full ESKU implementation target. Keep all existing requirement IDs, technical functions, technology selections, token controls, workflows, tests and development stages. The NROKS application scope does not prevent reuse of the ESKU architecture in other disciplines. Any additional application area requires a separate project decision; it is not a current NROKS deployment objective.
+
+## Language policy
+
+English is the sole working language of NROKS and ESKU. This applies to communication, documentation, user interfaces, prompts, software messages, examples, benchmark text, queries, concept labels, definitions, explanations, graph relationships, reviews, reports and exports.
+
+Use only publisher-issued English editions in the corpus. Check the edition and record its language before acquisition or analysis. The ingestion boundary requires an explicit English tag. It accepts en and case-insensitive regional forms such as en-GB or en-US. A verified IAEA register entry still requires its exact en code and fingerprint. Hold unknown, conflicting or unsupported language metadata for review. Do not translate a source or assign a language from a filename. Keep historical identifiers, original bytes, URLs, bibliographic facts and technical notation intact. Alternate links in the publisher catalogue remain provenance only.
+
+Search and review use an English input contract. Explicit unsupported tags are rejected. A declared language is not an automatic content detector. Verify the source and its language during review. Preserve Unicode names, symbols, equations and units. A model may support other languages internally. Apply the same English contract to its inputs and outputs.

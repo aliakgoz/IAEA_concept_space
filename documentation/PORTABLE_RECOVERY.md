@@ -1,0 +1,45 @@
+# Independent local storage recovery
+
+## Decision for NROKS on 2026-12-19
+
+Keep the controller and the durable record independent of the rented compute. Use a private, versioned object service with conditional writes and read-back checks. Keep a separate backup outside that service. Keep database credentials, store permissions, authoritative state and external spending controls on the controller side. A worker receives one bounded job at a time. No paid service is enabled here.
+
+The [handoff module](../infrastructure/portable_backup.py) covers a quiesced, dedicated ESKU deployment on a trusted, access-restricted host. It transfers one current version per immutable key. It rejects unexpected originals, missing confirmed objects, old storage versions, delete markers, disabled versioning and changed bytes. For multi-version or shared buckets, preserve all historical versions separately and reconcile them before selecting a dedicated set. Never delete history to pass this check.
+
+## Operator sequence
+
+1. Stop dispatch and fence all old writers. Verify the last grants, withdrawals, open spending reservations, outstanding model attempts and object writes with the independent operator record. A database recovered from yesterday cannot tell you what happened after its backup. If no reliable latest record exists, pause processing. This is an operator procedure. The application does not provide distributed fencing.
+2. Use the administrative connection to an idle database. Check the role scope and use pinned PostgreSQL tools. The drill uses a fresh plain dump from pg_dump with --no-owner --schema=esku. Only use a trusted dump. A SQL dump can execute code. The object service and database require their own restricted accounts. The export contains source data and role names. Keep it private on encrypted storage.
+3. Use export_backup with the database connection, two Store objects in Stores, the dump path and a new directory. Protect the returned SHA-256 seal outside the archive. A copied manifest on its own does not authenticate the backup. The exporter writes and synchronizes components before it publishes the manifest. A missing manifest means incomplete work. Preserve the last complete generation.
+4. Capture current_state on a separate management channel while the original deployment is fenced. Retain the current authoritative state independently. A future grant or attempt changes this state. The fingerprint covers application rows and service permissions. The approval includes the trusted seal, latest state, confirmed fencing and the exact set of reviewed unconfirmed tickets. The operator must check those tickets. Never construct approval from an untrusted manifest. Unsettled external spending holds block this path. Missing replies do not refund local attempts.
+5. Call check_backup before any restore. Load only the matching trusted dump into an empty isolated PostgreSQL cluster. Recreate only the approved service names with login disabled and no additional privileges. Restore the application ACLs. Keep all other users disconnected. Use the same schema, PostgreSQL profile, locale and compatible role administration as the source. This is not a general database migration tool.
+6. Use restore_objects against the isolated database and two independently provisioned, private, versioned destination buckets. The function checks the database rows, grants, backup, file hashes and object versions. It uses create-only writes and verifies each destination object. If interrupted, use the same trusted copy and target with the writers still fenced. Reruns verify and reuse existing bytes. Resolve a discrepancy before activation.
+7. Rotate service credentials. Test authorized reads, negative permission checks and source anchors. For a model plan, validate the current reader, code, model, device, job ID, pinned limits and source revision in the [controller](WORKER_RECOVERY.md). Reconcile with max_new set to zero before opening another compute window. A missing unconfirmed batch needs its own charged retry. Release the new writer only when the operator confirms the old writer cannot return. Keep the previous generation for rollback. Never run both controllers concurrently.
+
+See the [isolated test helpers](../tests/portable_fixture.py) for the disposable role and SQL procedure. They are restricted to local test clusters. A local digest does not provide encryption, independent write protection, automatic grant synchronization or proof of fresh external state. The offline implementation needs a trusted private filesystem. It never accepts a backup from a web request.
+
+## Recovery measurements
+
+The new working environment lacked the earlier private database. The register was recovered from the verified project revision and the saved personal inventory. All 26 official English PDFs were retrieved again and their byte counts and hashes matched. Only the 23 files with copying enabled were reconstructed. The stored inventory matched each edition's physical page count, native line count and structured reading block count. This reconstructed the source collection from the originals. It did not recover missing historical IDs, timestamps or prior operator grants.
+
+A subsequent independent exercise used the newly created private database, a fresh dump and the versioned originals. The source was stopped. Separate PostgreSQL and MinIO instances on the same host used distinct storage directories, ports and credentials. The original bytes, reading order and all 23 imported revisions were checked. The first transfer wrote 23 originals. The second read back 23 and wrote zero. Reversing the intake queue reopened no files. Coverage was 2,506 physical pages, 108,486 native lines and 85,146 reading blocks. No publication entered an encoder. The archive and all private data stay outside Git.
+
+The [separate CPU measurement](../evaluation/portable_recovery_v1.json) used only the self-authored 18-paragraph example. The real controller exited with code 73 after the second versioned write and before its receipt. A new database and object service recovered two attempts and one receipt. The operator explicitly reviewed one unconfirmed attempt. The isolated CPU interpreter reused 16 paragraphs, computed two and reused all 18 on replay. The accumulated allowance covered three attempts and 248 tokens. Every source anchor matched. Maximum absolute differences from the uninterrupted CPU reference were zero for dense, sparse and token vectors. No cloud GPU was used.
+
+Use the [two locked environments and disposable service setup](WORKER_RECOVERY.md#replay-on-a-disposable-system). Add the portable option to reproduce the CPU measurement.
+
+```sh
+python -m scripts.measure_semantic --device cpu --models "$MODELS" --replace-worker --portable --resume-python "$ENCODER/bin/python" --output "$RESULT"
+```
+
+The routine CI tests use a deterministic unit-vector probe for injected faults and check the saved CPU measurement. They cover stale grants and attempts, a role with excess privilege, a damaged or missing component, unconfirmed work, interrupted destination writes and the wrong object history. No CI test downloads the model or contacts a provider.
+
+## Provider rehearsal
+
+The [Runpod network volume S3 reference](https://docs.runpod.io/storage/s3-api) lists PutObject, HeadObject and GetObject. It does not support bucket versioning. The [stub tests](../tests/test_provider_rehearsal.py) exercise scratch transfer, corruption and unsupported versioning. A network volume alone is unsuitable for the ESKU versioned checkpoint store. Keep a separate compatible service.
+
+The [offline rehearsal](../infrastructure/provider_rehearsal.py) uses an in-memory mock of [GET Pod](https://docs.runpod.io/api-reference-v2/pods/get-a-pod) and [DELETE Pod](https://docs.runpod.io/api-reference-v2/pods/terminate-a-pod). It has no credentials or live transport. The test assumes a follow-up missing resource response. This response is a test condition, not a billing guarantee. The mock holds funds until a separate simulated final charge arrives. Missing, refused, locked, wrong-ID, ambiguous and overrun cases require operator review. Protect unsaved work and escalate immediately if the budget is at risk. No background watchdog runs here.
+
+One local example assumes a rate of USD 0.36 per hour, 3,600 seconds of use, a 20-second shutdown allowance and rounding to whole minutes. It reserves USD 0.366 for compute plus USD 0.006 for overhead and persistent storage. The simulated hold is USD 0.372. A separate example receipt gives USD 0.360 for compute and USD 0.366 overall. These are test assumptions. See [storage billing](https://docs.runpod.io/storage/network-volumes) and check the selected provider and account before any pilot. The actual external charge for this exercise was zero.
+
+TASK-003-E3 still requires authorized resources on another machine, encrypted transfer, isolated identities, real device parity tests, scoped credentials, verified shutdown and actual billing reconciliation.
