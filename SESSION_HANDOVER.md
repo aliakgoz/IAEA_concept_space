@@ -2,6 +2,10 @@
 
 Continue in English only. Retain English v2 and the separate transfer measurements. Keep the original PDF, prior commits and private recovery data intact. No alternate-language workflow is planned. Resume TASK-002-N.
 
+## Withheld suggestions and new groups · 2026-12-20
+
+Read the [cross-document experiment](documentation/CROSS_DOCUMENT.md) and preserve the frozen labels, calibration run and score matrices. In TASK-003-D3 obtain independent judgments of field observations and singletons. Test roles, obligations and exceptions separately from topic similarity. Do not tune on the transfer cases. Continue TASK-002-N in published series order.
+
 ## Paragraph retrieval · 2026-12-20
 
 See the [direct paragraph measurement](documentation/PARAGRAPH_MODEL.md). Keep the original inputs and all three score matrices frozen. Continue TASK-003-D3 with a separate blind reference set that tests closely related subjects, absent topics, duty holders and exceptions. Use independent judgments. Check that the model can withhold unrelated profiles before any acceptance policy changes. Continue TASK-002-N for the publication queue. No external inference or spending was enabled.

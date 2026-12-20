@@ -14,22 +14,25 @@ NAMES = [k.rsplit(".", 1)[1] for k in KEYS]
 
 
 def validate(result):
-    texts = list(TEXTS.values())
+    validate_run(result, list(TEXTS.values()), SOURCE, POLICY, LIMIT)
+
+
+def validate_run(result, texts, source, policy, width):
     n = len(texts)
-    if (result["policy"] != POLICY or result["version"] != digest([VERSION, "cpu"])
+    if (result["policy"] != policy or result["version"] != digest([VERSION, "cpu"])
             or result["profiles"] != digest(PROFILES) or result["keys"] != KEYS
-            or digest(texts) != SOURCE or result["texts"] != [digest(t) for t in texts]):
+            or digest(texts) != source or result["texts"] != [digest(t) for t in texts]):
         raise ValueError("Mismatched model, profiles or paragraph order")
     _validate(result["near"], n, n, -1)
     _validate(result["dense"], n, len(KEYS), -1)
-    _validate(result["scores"], n, LIMIT, 0)
+    _validate(result["scores"], n, width, 0)
     inputs = [("encoder", texts), ("encoder", PROFILES)]
     for i, row in enumerate(result["near"]):
         if row[i] < 0.99998 or any(x != result["near"][j][i] for j, x in enumerate(row)):
             raise ValueError("Invalid paragraph similarities")
     for i in range(0, n, BATCH):
         pairs = [(PROFILES[j], texts[k]) for k in range(i, min(n, i+BATCH))
-                 for j in top(result["dense"][k], LIMIT)]
+                 for j in top(result["dense"][k], width)]
         inputs.append(("ranker", pairs))
     for (kind, values), raw in zip(inputs, result["runs"], strict=True):
         r = ModelExecution.model_validate_json(json.dumps(raw))

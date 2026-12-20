@@ -1,5 +1,7 @@
 # Project state
 
+**2026-12-20 · Cross-document retrieval** — The [cross-document experiment](documentation/CROSS_DOCUMENT.md) used three original PDFs. Seven of eight absent subjects formed exact groups. Five also had every profile withheld. Four groups mixed topics. The model did not name the groups or approve links. Independent reference judgments remain open.
+
 **2026-12-20 · Paragraph retrieval** — The [direct paragraph measurement](documentation/PARAGRAPH_MODEL.md) checked 56 complete bodies in an original English PDF. Of the 48 that have a profile, 44 found an expected subject first by cosine and 43 after reranking. No profile participated in the paragraph comparison. TASK-003-D3 remains open.
 
 **English-only checkpoint, 2026-12-19.** The active search and inference sets include English v2 and the separate English transfer tests. Prior evidence is preserved in Git. Admission and reuse require reviewed English metadata. No new IAEA documents or verified claims were added.

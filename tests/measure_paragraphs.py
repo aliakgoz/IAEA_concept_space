@@ -13,9 +13,11 @@ from infrastructure.paragraph_view import run_authorized
 from semantic_fixture import training
 
 
-def infer(texts):
+def infer(texts, *, transfer=False):
     command = [os.environ["ESKU_MODEL_PYTHON"], "-m", "scripts.paragraph_worker",
                "--models", os.environ["ESKU_MODEL_ROOT"], "--checkpoint", os.environ["ESKU_CHECKPOINT"]]
+    if transfer:
+        command.append("--transfer")
     env = dict(TOKENIZERS_PARALLELISM="false", OMP_NUM_THREADS="4", OPENBLAS_NUM_THREADS="1")
     return json.loads(subprocess.run(command, env=env, input=json.dumps(texts).encode(),
                                      stdout=subprocess.PIPE, timeout=750, check=True).stdout)

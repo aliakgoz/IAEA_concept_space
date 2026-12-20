@@ -1,4 +1,4 @@
-"""Offline model worker. Only the original NROKS paragraph set is eligible for this test."""
+"""Offline model worker. Accept only the two frozen NROKS paragraph sets."""
 
 import argparse
 import json
@@ -14,6 +14,8 @@ from scripts.measure_concept_alignment import KEYS, PROFILES, _checkpoint
 
 POLICY = "paragraph-ranking/1"
 SOURCE = "e804c1579e3e04fb8b2725c8c7232618fd0f173554384abf26472ca985b65bc1"
+TRANSFER = "dfb484f5bd589570b1017c6429df9033f8e1dc414f69b8a34e91c1a44b4461d5"
+TRANSFER_POLICY = "cross-document/1"
 BATCH = 8
 LIMIT = 5
 
@@ -30,8 +32,10 @@ def top(row, n, *, exclude=None):
     return sorted((i for i in range(len(row)) if i != exclude), key=lambda i: (-row[i], i))[:n]
 
 
-def score(model, texts, folder):
-    if digest(texts) != SOURCE:
+def score(model, texts, folder, *, transfer=False):
+    policy = TRANSFER_POLICY if transfer else POLICY
+    width = 1 if transfer else LIMIT
+    if digest(texts) != (TRANSFER if transfer else SOURCE):
         raise ValueError("Unexpected paragraph batch")
     folder.mkdir(mode=0o700, exist_ok=True)
     count = len(texts)
@@ -50,26 +54,26 @@ def score(model, texts, folder):
             v.model_dump(mode="json") for v in model.executions[start:]]
 
     base = _checkpoint(folder, model.version, "embeddings", [texts, PROFILES], encode,
-                       lambda m: _validate(m, count, count + len(KEYS), -1), policy=POLICY)
+                       lambda m: _validate(m, count, count + len(KEYS), -1), policy=policy)
     near = [r[:count] for r in base["matrix"]]
     dense = [r[count:] for r in base["matrix"]]
     runs = list(base["runs"])
     scores = []
     for i in range(0, count, BATCH):
         chunk = dense[i:i+BATCH]
-        pairs = [(PROFILES[j], texts[i+k]) for k, row in enumerate(chunk) for j in top(row, LIMIT)]
+        pairs = [(PROFILES[j], texts[i+k]) for k, row in enumerate(chunk) for j in top(row, width)]
 
         def compare():
             start = len(model.executions)
             values = model.score(pairs)
-            return [values[j:j+LIMIT] for j in range(0, len(values), LIMIT)], [
+            return [values[j:j+width] for j in range(0, len(values), width)], [
                 v.model_dump(mode="json") for v in model.executions[start:]]
 
         part = _checkpoint(folder, model.version, f"pairs-{i:03}", [pairs], compare,
-                           lambda m: _validate(m, len(chunk), LIMIT, 0), policy=POLICY)
+                           lambda m: _validate(m, len(chunk), width, 0), policy=policy)
         scores.extend(part["matrix"])
         runs.extend(part["runs"])
-    return dict(policy=POLICY, version=model.version, profiles=digest(PROFILES), keys=KEYS,
+    return dict(policy=policy, version=model.version, profiles=digest(PROFILES), keys=KEYS,
                 texts=[digest(t) for t in texts], dense=dense, near=near, scores=scores, runs=runs)
 
 
@@ -77,12 +81,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--transfer", action="store_true")
     args = parser.parse_args()
     deny_network()
     texts = json.loads(sys.stdin.buffer.read(65536))
-    if digest(texts) != SOURCE:
+    if digest(texts) != (TRANSFER if args.transfer else SOURCE):
         raise ValueError("Unexpected paragraph batch")
-    result = score(LocalBGE(args.models, "cpu"), texts, args.checkpoint)
+    result = score(LocalBGE(args.models, "cpu"), texts, args.checkpoint, transfer=args.transfer)
     json.dump(result, sys.stdout, allow_nan=False, separators=(",", ":"))
 
 

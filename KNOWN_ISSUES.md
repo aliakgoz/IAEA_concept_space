@@ -50,5 +50,6 @@
 | KI-043 | Topic ranking and paragraph scope | The development set shares authors with the profiles. Even an unsupported question has a first result. The retrieval team must measure missing topics, scope and paragraph relevance with independent reviewers before accepting answers. |
 | KI-044 | Incomplete reference sets | A paired term or a high question score can retrieve the wrong scope. Count new results separately. The retrieval team must test unseen examples and obtain independent judgments before estimating precision or changing grants. |
 | KI-045 | Missing concepts and ambiguous neighbours | A profile shortlist still returns choices for every out-of-scope paragraph. The retrieval team must test abstention on an independent set. Verify complete PDF boundaries and current grants before transfer. No automatic promotion. |
+| KI-046 | Document style and group coverage | Nine of twenty field observations with a known topic were withheld. Every new topic has a peer in each test document. Test singletons, unequal coverage and changes of duty with independent assessors before changing retrieval policy. |
 
 Record new risks, owners, mitigation and verification evidence here. Do not close issues without evidence.

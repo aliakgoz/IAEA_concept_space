@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--worker-python", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--transfer", action="store_true", help="Use the three new English documents")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
@@ -27,8 +28,9 @@ def main():
                    ESKU_PDF_PYTHON=os.environ["ESKU_PDF_PYTHON"],
                    ESKU_MODEL_PYTHON=str(args.worker_python.absolute()),
                    ESKU_CHECKPOINT=str(args.checkpoint.resolve()))
+        suite = "tests/measure_cross_document.py" if args.transfer else "tests/measure_paragraphs.py"
         subprocess.run([sys.executable, "-m", "pytest", "--tb=short", "-qs",
-                        "tests/measure_paragraphs.py"], cwd=ROOT, env=env, timeout=900, check=True)
+                        suite], cwd=ROOT, env=env, timeout=900, check=True)
         with args.output.open("xb") as target:
             target.write(staged.read_bytes())
 

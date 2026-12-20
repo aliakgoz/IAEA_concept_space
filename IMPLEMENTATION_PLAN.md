@@ -41,6 +41,8 @@ TASK-003-D3 also supports [English topic ranking and private source navigation](
 
 The [direct paragraph measurement](documentation/PARAGRAPH_MODEL.md) compares full paragraph bodies without topic prompts, then ranks established profiles separately. Prioritize independent judgment of missing topics, overlapping topics and changes in obligations. Keep source checks and search rules separate from neural ranking. Keep all earlier tests.
 
+The [cross-document experiment](documentation/CROSS_DOCUMENT.md) isolates the new labels until grading. Next compare blind judgments on singletons, incomplete groups and similar statements with different obligations. Prioritize field observations. Keep the profile and group results separate.
+
 ## Working method
 
 Implement vertical slices with permitted data and tests. Keep the application executable. Start basic validation, budget management, provenance, auth and test infrastructure in stage 1. Review each dependency's version, compatibility and license before pinning. Verify the full adopted stack at the production gate. Use local Docker Compose first for the integrated stack. Distribute workers and add Kubernetes when justified. Keep failed and blocked requirements in the queue.

@@ -76,3 +76,7 @@ TASK-003-D2 used CPU inference on self-authored English examples only. A full pa
 ## Direct paragraph evaluation on 2026-12-20
 
 The [direct paragraph measurement](documentation/PARAGRAPH_MODEL.md) used 23,235 local input tokens per cold run. Two passes and a partial restart used 58,030 tokens in total. The restart reused both similarity matrices and three ranking batches. Replaying a complete checkpoint required zero new calls. No external model charges occurred.
+
+## Cross-document experiment on 2026-12-20
+
+The [cross-document experiment](documentation/CROSS_DOCUMENT.md) used 3,309 encoder and 5,384 paired input tokens. A partial restart repeated 2,331 of the paired tokens. Reopening complete checkpoints required no inference. No external spend occurred.
