@@ -48,5 +48,6 @@
 | KI-041 | Definition diagrams | Two rendered layouts match the recorded parent groups. Require independent expert review before releasing the held pages. Continue TASK-002-N in the published order. |
 | KI-042 | Review input recovery | The review ticket needs a separate protected query and any prior observation. Test controller retention and deletion with revocation before production use. |
 | KI-043 | Topic ranking and paragraph scope | The development set shares authors with the profiles. Even an unsupported question has a first result. The retrieval team must measure missing topics, scope and paragraph relevance with independent reviewers before accepting answers. |
+| KI-044 | Incomplete reference sets | A paired term or a high question score can retrieve the wrong scope. Count new results separately. The retrieval team must test unseen examples and obtain independent judgments before estimating precision or changing grants. |
 
 Record new risks, owners, mitigation and verification evidence here. Do not close issues without evidence.
