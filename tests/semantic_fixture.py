@@ -18,7 +18,7 @@ from infrastructure.publications import register
 
 
 @contextmanager
-def training(source_database, service_factory, s3, create_bucket):
+def training(source_database, service_factory, s3, create_bucket, *, ref=ref):
     owner, writer = service_factory(Service.SOURCE)
     principal, reader = service_factory(Service.READER)
     store = S3OriginalStore(s3, create_bucket(versioned=True))

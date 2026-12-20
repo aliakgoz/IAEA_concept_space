@@ -2,6 +2,8 @@
 
 ## Unreleased — source foundation
 
+- Added direct PDF paragraph similarity and topic ranking with separate reference labels. Checked reading splits, model permission, revocation, reranking regressions and partial restart on original English materials.
+
 - Tested agreement between directional inference and controlled English rules. Preserved the earlier scores and all misses. Rechecked ordered PDF evidence and added a question review state. See [transfer results](documentation/TRANSFER.md).
 - Added two English guide identities, nine held pages and 18 source regions for two earlier diagrams. The private archive checkpoint remains separate. See [guide checks](documentation/GUIDE_REVIEW.md).
 

@@ -2,6 +2,10 @@
 
 Continue in English only. Retain English v2 and the separate transfer measurements. Keep the original PDF, prior commits and private recovery data intact. No alternate-language workflow is planned. Resume TASK-002-N.
 
+## Paragraph retrieval · 2026-12-20
+
+See the [direct paragraph measurement](documentation/PARAGRAPH_MODEL.md). Keep the original inputs and all three score matrices frozen. Continue TASK-003-D3 with a separate blind reference set that tests closely related subjects, absent topics, duty holders and exceptions. Use independent judgments. Check that the model can withhold unrelated profiles before any acceptance policy changes. Continue TASK-002-N for the publication queue. No external inference or spending was enabled.
+
 ## Checkpoint 2026-12-18
 
 TASK-000 completed on the audit of architecture 1.1. TASK-001-A added source records, the initial PostgreSQL migration and an atomic revision outbox event. The source-record code and Python dependency lock are in the implementation branch. [Baseline audit](documentation/BASELINE_AUDIT.md) · [Traceability matrix](TRACEABILITY_MATRIX.md)

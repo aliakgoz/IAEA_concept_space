@@ -38,9 +38,9 @@ def _matrix(rows, height, low, high):
     return rows
 
 
-def _checkpoint(path, version, key, inputs, evaluate, check):
+def _checkpoint(path, version, key, inputs, evaluate, check, *, policy=POLICY):
     """One immutable local checkpoint per step. Reject changed or incomplete results."""
-    identity = digest([POLICY, version, KEYS, key, [digest(part) for part in inputs]])
+    identity = digest([policy, version, KEYS, key, [digest(part) for part in inputs]])
     saved = path / (key + ".json")
     cached = saved.exists()
     if cached:

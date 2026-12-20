@@ -72,3 +72,7 @@ The [separate CPU drill](documentation/PORTABLE_RECOVERY.md) issued 248 tokens i
 
 The [recorded NLI experiment](documentation/ENTAILMENT.md) used 1,796 tokens including special tokens over 40 pairs. Its second process reused 13 and computed 27. Audit replay used no inference. A fresh independent repetition used another 1,796 tokens. These counts describe the saved and comparison runs only. Earlier trials, including an interrupted attempt, are separate. The offline profile permits up to 512 tokens per direction and 8,192 per benchmark. It has no external API dispatch or paid authority. Source screening reused the previous 120 ranks with no additional model tokens.
 TASK-003-D2 used CPU inference on self-authored English examples only. A full pass used 2,372 input tokens for 96 classifications, 490 for encoding and 2,601 for reranking. Two measured passes used 10,926 input tokens. Checkpoint replay required no model. The two guide files used native readers and no project model tokens. No GPU rental, provider reservation or external model charge occurred.
+
+## Direct paragraph evaluation on 2026-12-20
+
+The [direct paragraph measurement](documentation/PARAGRAPH_MODEL.md) used 23,235 local input tokens per cold run. Two passes and a partial restart used 58,030 tokens in total. The restart reused both similarity matrices and three ranking batches. Replaying a complete checkpoint required zero new calls. No external model charges occurred.

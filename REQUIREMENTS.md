@@ -65,7 +65,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-UI-005 | 12.3 | 5 | Provide semantic zoom, spatial indexing, aggregation, progressive loading, instancing and culling. | LOD correctness and frame-time benchmarks. | Pending |
 | REQ-UI-006 | 12.4 | 5 | Provide complete concept panel with all specified properties, evidence and history. | Panel field and source-navigation E2E tests. | Pending |
 | REQ-UI-007 | 12.5 | 5 | Provide all eight alternative views and concept path navigation. | View and graph path interaction tests. | Pending |
-| REQ-SRH-001 | 13 | 3 | Implement exact, semantic, concept and document search with lexical/dense/sparse/graph retrieval. | Relevance and ranking benchmark. Measure question-to-topic and reverse ranking, unique paragraph coverage, unjudged results and answer support separately. | Partial |
+| REQ-SRH-001 | 13 | 3 | Implement exact, semantic, concept and document search with lexical/dense/sparse/graph retrieval. | Relevance and ranking benchmark. Measure paragraph similarity, multiple topics, absent topics, question-to-topic and reverse ranking, unique paragraph coverage, unjudged results and answer support separately. | Partial |
 | REQ-SRH-002 | 12.5, 13 | 5 | Implement relation, path and hierarchy search with applicability and per-edge evidence. | Path test with invalid inference rejection. | Pending |
 | REQ-SRH-003 | 13 | 7 | Implement analogy, contradiction, gap and natural language search; preserve uncertainty. | Expert-reviewed search evaluation. | Pending |
 | REQ-SRH-004 | 13 | 7 | Provide AI assistant with source citations, inference labels and missing-evidence notices. | Citation accuracy and abstention tests. | Pending |

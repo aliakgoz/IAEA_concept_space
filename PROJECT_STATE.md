@@ -1,8 +1,10 @@
 # Project state
 
+**2026-12-20 · Paragraph retrieval** — The [direct paragraph measurement](documentation/PARAGRAPH_MODEL.md) checked 56 complete bodies in an original English PDF. Of the 48 that have a profile, 44 found an expected subject first by cosine and 43 after reranking. No profile participated in the paragraph comparison. TASK-003-D3 remains open.
+
 **English-only checkpoint, 2026-12-19.** The active search and inference sets include English v2 and the separate English transfer tests. Prior evidence is preserved in Git. Admission and reuse require reviewed English metadata. No new IAEA documents or verified claims were added.
 
-**Current state** — Stage 0 audit and local Stage 1 foundation checks complete. Stage 2 document processing in progress. Checkpoint 2026-12-19.
+**Current state** — Stage 0 audit and local Stage 1 foundation checks complete. Stage 2 document processing in progress. Checkpoint 2026-12-20.
 
 - TASK-000 mapped the reference architecture, both appendices, the master prompt and NROKS scope. The audit recorded added requirements, available hardware and integration risks. [Baseline audit](documentation/BASELINE_AUDIT.md)
 - TASK-001-A implements stable document, revision and fragment IDs, payload fingerprints and exact UTF-8 text anchors. PostgreSQL stores these records with a transactional revision outbox event. A repeated write of the same record makes no extra event. A conflicting payload with the same ID is rejected.

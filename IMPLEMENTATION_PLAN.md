@@ -39,6 +39,8 @@ Run `python -m scripts.check_plan` to see actionable tasks in priority order and
 
 TASK-003-D3 also supports [English topic ranking and private source navigation](documentation/CONCEPT_POINTERS.md). [Compare both search directions and check local context](documentation/CONCEPT_ALIGNMENT.md). Check independent questions and paragraph relevance separately before changing answer policy.
 
+The [direct paragraph measurement](documentation/PARAGRAPH_MODEL.md) compares full paragraph bodies without topic prompts, then ranks established profiles separately. Prioritize independent judgment of missing topics, overlapping topics and changes in obligations. Keep source checks and search rules separate from neural ranking. Keep all earlier tests.
+
 ## Working method
 
 Implement vertical slices with permitted data and tests. Keep the application executable. Start basic validation, budget management, provenance, auth and test infrastructure in stage 1. Review each dependency's version, compatibility and license before pinning. Verify the full adopted stack at the production gate. Use local Docker Compose first for the integrated stack. Distribute workers and add Kubernetes when justified. Keep failed and blocked requirements in the queue.
