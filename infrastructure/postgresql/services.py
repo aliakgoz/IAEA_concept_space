@@ -53,6 +53,8 @@ _GRANTS = {
         "EXECUTE ON FUNCTION esku.reader_pdf_order(uuid, text)",
         "EXECUTE ON FUNCTION esku.reader_pdf_history(uuid)",
         "SELECT, INSERT (owner_id, revision_id, ticket, evidence, candidates) ON esku.review_checkpoint",
+        "SELECT, INSERT (owner_id, revision_id, concept_id, paragraph, block_id, page, unit, fingerprint) "
+        "ON esku.concept_pointer",
         "EXECUTE ON FUNCTION esku.reader_original(uuid)",
         "SELECT, INSERT (id, record), UPDATE (temporal_run_id) ON esku.verification_job",
     ),

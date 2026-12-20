@@ -37,6 +37,8 @@ The stage numbers identify acceptance gates. A subtask can start when its own in
 
 Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. TASK-003-D1 [screened candidates and measured directed inference](documentation/ENTAILMENT.md). TASK-003-D2 compared the new policy on 48 pairs and 20 questions. Resume TASK-002-N at GSG-7 and NSS No. 10-G (Rev. 1). An independent expert must still check the two held figures. TASK-003-D3 now has [revocable review checkpoints](documentation/REVIEW_CHECKPOINT.md). Test synonym scope, evidence for answers and controlled model routing next. Keep the previous failures visible. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
 
+TASK-003-D3 also supports [English topic ranking and private source navigation](documentation/CONCEPT_POINTERS.md). Check independent questions and paragraph relevance separately before changing answer policy.
+
 ## Working method
 
 Implement vertical slices with permitted data and tests. Keep the application executable. Start basic validation, budget management, provenance, auth and test infrastructure in stage 1. Review each dependency's version, compatibility and license before pinning. Verify the full adopted stack at the production gate. Use local Docker Compose first for the integrated stack. Distribute workers and add Kubernetes when justified. Keep failed and blocked requirements in the queue.
