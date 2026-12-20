@@ -96,7 +96,9 @@ def test_ready_queue_preserves_stage_gates_and_visible_blockers():
     assert first["id"] == "TASK-003-D1" and first["status"] == "completed" and first["evidence"]
     assert second["dependencies"] == [first["id"]] and third["dependencies"] == [second["id"]]
     assert second["status"] == "completed" and second["evidence"]
-    assert third["status"] == "ready" and second["id"] not in result["ready"]
+    assert third["id"] == "TASK-003-D3" and third["status"] == "in_progress"
+    assert third["evidence"] and third["id"] in result["ready"]
+    assert second["id"] not in result["ready"]
     assert steps["TASK-003-D"]["status"] == "in_progress"
     worker = steps["TASK-003-E"]
     assert worker["status"] == "in_progress"
