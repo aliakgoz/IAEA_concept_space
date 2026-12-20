@@ -23,3 +23,5 @@
 {"code":"NSS No. 7","sha256":"473dfffa3aa3ba37903919c96914a67c0092f55f5ac90b177d93685ff6bb5f09","kinds":{},"no_terms":[],"replacement":[]}
 {"code":"GSG-5","sha256":"5e220d9eecbd97506152016a9a05e793158a822fe462ec6f818f533841ccaed8","kinds":{"print_mark":[78],"white":[8,74,77]},"no_terms":[8,74,77,78],"replacement":[]}
 {"code":"NSS No. 8-G (Rev. 1)","sha256":"1a29932bca0661ce27d7782fa0eb8860b3e86ee6a857256c9ac02d25aa391f08","kinds":{"catalogue":[51],"cover":[1],"print_mark":[50],"series_note":[2],"white":[48]},"no_terms":[48,50],"replacement":[]}
+{"code":"GSG-6","sha256":"dd8a611bcaee18591105a8da96c16dd67c7167e161a306734c8adf67b5f6b136","kinds":{"print_mark":[66],"white":[8,46,52,56,62,65]},"no_terms":[8,46,52,56,62,65,66],"replacement":[]}
+{"code":"NSS No. 9-G (Rev. 1)","sha256":"d444528b9cf368592373fb2e38ce7fe93b6d35c68d3ff5bedc143006596e07c9","kinds":{"crop_mark":[80,84],"print_mark":[114]},"no_terms":[80,84,114],"replacement":[]}

@@ -35,7 +35,7 @@ The stage numbers identify acceptance gates. A subtask can start when its own in
 | 5d | 003-E3 | When resources and processing locations are authorized, verify cross-host recovery, GPU quality, termination and actual costs. No automated rental. |
 | 6 | 002-J, 002-I | Route missing text to review. Use OCR only where required. Obtain independent evaluation of the supported layouts and formats before accepting the document stage. |
 
-Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. TASK-003-D1 [screened candidates and measured directed inference](documentation/ENTAILMENT.md). TASK-003-D2 compared the new policy on 48 pairs and 20 questions. Resume TASK-002-N with the two screened files and independent verification of the two held diagrams. Then test durable review, synonym scope, unanswered questions and controlled model routing in TASK-003-D3. Keep the previous failures visible. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
+Run `python -m scripts.check_plan` to see actionable tasks in priority order and external blockers. TASK-003-D1 [screened candidates and measured directed inference](documentation/ENTAILMENT.md). TASK-003-D2 compared the new policy on 48 pairs and 20 questions. Resume TASK-002-N at GSG-7 and NSS No. 10-G (Rev. 1). An independent expert must still check the two held figures. TASK-003-D3 now has [revocable review checkpoints](documentation/REVIEW_CHECKPOINT.md). Test synonym scope, evidence for answers and controlled model routing next. Keep the previous failures visible. Keep model experiments on separately authorized fixtures. Standard digital PDFs use native text without OCR.
 
 ## Working method
 

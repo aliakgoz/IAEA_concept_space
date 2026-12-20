@@ -21,7 +21,7 @@ from infrastructure.postgresql.services import Service, ServiceDatabase
 from infrastructure.publications import IAEA_BATCH, pilot, register
 
 DIRECTORY = IAEA_BATCH.parent / "hierarchy-2026-12-18"
-DIGEST = "19d4d260da12864f221b3fb04e82141fc487c2ff3c484856fa48d0645d220c96"
+DIGEST = "8bd09285609c9d45b63ecbb6561bf52c1b2d10b7d068ab7233fcd32da81f4c53"
 EXCEPTIONS = "a21c9671154f2ddf77523ceea9d3c253a1b89bcaf4247b43e88d99c1beb796e6"
 ISSUER = "International Atomic Energy Agency"
 STATUS = "https://nucleus.iaea.org/sites/committees/Policy%20Documents/status.pdf"
@@ -161,7 +161,7 @@ def citations(rows: tuple[Publication, ...]) -> tuple[Citation, ...]:
                 raise SourceIntegrityError("Conflict with reviewed edition")
             item = original
         result.append(item)
-    if len(result) != 31 or len({c.id for c in result}) != len(result):
+    if len(result) != 33 or len({c.id for c in result}) != len(result):
         raise SourceIntegrityError("Incomplete ISBN reconciliation")
     return tuple(result)
 

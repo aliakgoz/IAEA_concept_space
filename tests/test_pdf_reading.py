@@ -304,6 +304,12 @@ def test_migration_grants_only_the_matching_function(create_database, source_mig
                     (name,) * 9,
                 ).fetchone()
                 assert result == (i == 0, i == 1, i == 0, i == 1, False, i == 0, i == 1, i == 0, False)
+                assert db.execute(
+                    """SELECT has_table_privilege(%s, 'esku.review_checkpoint', 'SELECT'),
+                              has_column_privilege(%s, 'esku.review_checkpoint', 'ticket', 'INSERT'),
+                              has_table_privilege(%s, 'esku.review_checkpoint', 'UPDATE,DELETE')""",
+                    (name,) * 3,
+                ).fetchone() == (i == 1, i == 1, False)
         finally:
             for name in roles:
                 db.execute(sql.SQL("DROP OWNED BY {}").format(sql.Identifier(name)))

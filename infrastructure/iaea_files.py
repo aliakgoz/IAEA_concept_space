@@ -10,7 +10,7 @@ from pydantic import Field
 from core.knowledge_model.source import OriginalContent, SourceIntegrityError
 from infrastructure.iaea_hierarchy import DIRECTORY, Fixed, hierarchy
 
-FILE_DIGEST = "9668dba445d28acd97bc7993408a58040102452062ac4be0c489926fb8f4d329"
+FILE_DIGEST = "8c8458ae76771d49553c2a1d185402cb5dad6e65b4348763bf36cd384223874d"
 FILES = DIRECTORY / "english-files.jsonl"
 RIGHTS_URL = "https://www.iaea.org/publications/rights-and-permissions"
 
@@ -46,7 +46,8 @@ def reviewed_files(path: Path = FILES) -> tuple[EnglishFile, ...]:
     safety = [r for r in catalogue if r.level == "safety_guides"]
     security = [r for r in catalogue if r.level == "implementing_guides"]
     expected.extend(safety[:5] + security[:2])
-    expected.extend(safety[5:6] + security[2:3])
+    for offset in range(2):
+        expected.extend((safety[5 + offset], security[2 + offset]))
     if len(rows) != len(expected) or len({r.sha256 for r in rows}) != len(rows):
         raise SourceIntegrityError("Incomplete or duplicate PDF identity")
     for r, p in zip(rows, expected, strict=True):

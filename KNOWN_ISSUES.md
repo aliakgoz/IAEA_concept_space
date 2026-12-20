@@ -45,6 +45,7 @@
 
 | KI-039 | Language declarations | The intake check verifies tags, not prose. A mislabeled document still requires source review. Retain technical symbols and identifiers. Previous search receipts require a fresh review when their query contract changes. |
 | KI-040 | Question evidence | Two of ten unsupported questions reached 0.50. Keep counts, dates and all other answers in review. TASK-003-D3 must verify direct support and revocation separately from ranking. |
-| KI-041 | Guide recovery | The previous private backup predates two new slots. Verify 23 prior objects before intake, then check replay. Keep both diagram scopes separate. TASK-002-N remains open. |
+| KI-041 | Definition diagrams | Two rendered layouts match the recorded parent groups. Require independent expert review before releasing the held pages. Continue TASK-002-N in the published order. |
+| KI-042 | Review input recovery | The review ticket needs a separate protected query and any prior observation. Test controller retention and deletion with revocation before production use. |
 
 Record new risks, owners, mitigation and verification evidence here. Do not close issues without evidence.

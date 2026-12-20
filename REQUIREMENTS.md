@@ -42,7 +42,7 @@ IDs are permanent. The [baseline audit](documentation/BASELINE_AUDIT.md) maps th
 | REQ-ONT-005 | 7.4, 23 | 7 | Label new applications as hypotheses until technical assessment. | Review and UI status tests. | Pending |
 | REQ-AI-001 | 9.2, 17 | 3 | Implement deterministic, local embedding, economical LLM and advanced reasoning tiers. | Router test covers each tier and structured outputs. | Partial |
 | REQ-AI-002 | 9.2, 17 | 6 | Implement interchangeable model adapters and routing by cost, privacy, complexity and quality. | Provider substitution, escalation and local-only tests. | Pending |
-| REQ-AI-003 | 9.1 | 3 | Use permanent external memory and task-specific source context. | Restart and evidence retrieval tests without conversation history. | Partial |
+| REQ-AI-003 | 9.1 | 3 | Use permanent external memory and task-specific source context. | Restart and evidence retrieval tests without conversation history. Recheck source access and ordered evidence for an unresolved review. | Partial |
 | REQ-TKN-001 | 9.4 | 1 | Implement basic persistent budget ledger with external spend disabled until authorized. | Unauthorized cost attempt rejected. | Verified |
 | REQ-TKN-002 | 9.4 | 6 | Control provider/model/time/request/concurrency limits and billable token categories. | Limit enforcement tests for each category. | Partial |
 | REQ-TKN-003 | 9.4 | 6 | Reserve and reconcile token/cost budgets atomically, including retries and uncertain outcomes. | Concurrent budget and failure tests. | Verified |

@@ -436,7 +436,7 @@
             "TASK-002-M"
           ],
           "acceptance": "Resume Safety Guides at GSG-5 and Nuclear Security Implementing Guides at NSS No. 8-G (Rev. 1). Keep reviewed editions and exclusions in IAEA order. Review each new English file and page flag. Verify the diagram labels, branches and scope on SSR-2/1 (Rev. 1) physical page 89 and SSR-3 physical page 143 against original images. Retain the observed symbols and source boxes. Keep them on hold until independently checked.",
-          "evidence": "2026-12-19. Verified GSG-5 and NSS No. 8-G (Rev. 1) from the two official sequences. Screened 132 pages and reviewed nine flags. Pinned 18 held regions from two older diagrams. Confirm the private restore, then replay both new files. Independent diagram checks remain open. See documentation/GUIDE_REVIEW.md."
+          "evidence": "2026-12-20. Checked English slots 27 to 30. Retained 19 page holds across these four guides. The two SSR diagram layouts were compared with rendered divider positions. Keep both holds for independent expert review. Continue at GSG-7 and NSS No. 10-G (Rev. 1). See documentation/REVIEW_CHECKPOINT.md."
         }
       ]
     },
@@ -573,12 +573,13 @@
             {
               "id": "TASK-003-D3",
               "title": "Check controlled extraction, model tiers and persistent review",
-              "status": "ready",
+              "status": "in_progress",
               "priority": 76,
               "dependencies": [
                 "TASK-003-D2"
               ],
-              "acceptance": "Evaluate controlled extraction and all four tiers with durable context, constrained output, resource limits, budget reservations, privacy, hostile inputs, tool denial and revocation. Verify the remaining Stage 3 requirements, including concept search. Keep external spending off without authorization. Start with a durable, revocable review of the missed paraphrases, directional disagreements and unsupported questions. Use fresh examples for any policy change. Keep all prior scores."
+              "acceptance": "Evaluate controlled extraction and all four tiers with durable context, constrained output, resource limits, budget reservations, privacy, hostile inputs, tool denial and revocation. Verify the remaining Stage 3 requirements, including concept search. Keep external spending off without authorization. Start with a durable, revocable review of the missed paraphrases, directional disagreements and unsupported questions. Use fresh examples for any policy change. Keep all prior scores.",
+              "evidence": "2026-12-20. Migration 0021 and tests/test_review_checkpoint.py cover 13 unresolved synthetic pairs and 12 unsupported questions after restoration. Continue with direct answer evidence on fresh examples, scope and model routing. No change to previous scores."
             }
           ]
         },

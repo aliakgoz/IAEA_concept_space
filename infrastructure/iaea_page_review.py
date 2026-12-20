@@ -12,10 +12,10 @@ from infrastructure.iaea_files import reviewed_files
 from infrastructure.iaea_hierarchy import DIRECTORY, Fixed
 
 PAGES = DIRECTORY / "reviewed-pages.jsonl"
-REVIEW_DIGEST = "755639588b5e00625ce6037a478c0fb25ef3e89d2fbc45809b90d386b86f4c4c"
+REVIEW_DIGEST = "a97e17c1226253e3064f86b8847cab889171224c827ec483d5cbc68348fd5193"
 REGIONS = DIRECTORY / "definition-regions.jsonl"
 REGION_DIGEST = "830734c0bae95425b195f11b00cd623b9ca6f4ca71f07fe675d1cb5cabe8e6c6"
-Kind = Literal["white", "trace", "print_mark", "cover", "catalogue", "distribution",
+Kind = Literal["white", "trace", "print_mark", "crop_mark", "cover", "catalogue", "distribution",
                "series_note", "definition_diagram"]
 
 
@@ -88,6 +88,46 @@ class Diagram(Fixed):
             x, y, right, bottom = region.box
             if not (0 <= x < right <= self.width and 0 <= y < bottom <= self.height):
                 raise SourceIntegrityError("Invalid region box")
+
+    def compare_layout(self, dividers: tuple[tuple[float, float, float], ...]) -> tuple[int | None, ...]:
+        """Rebuild containment from measured (x, top, bottom) rules in visible PDF points."""
+        self.check()
+        error = SourceIntegrityError("Inconsistent definition diagram geometry")
+        if len(dividers) != 6:
+            raise error
+        edge = self.regions[0].box[3]
+        last = max(r.box[3] for r in self.regions[1:])
+        previous = 0.0
+        for x, top, bottom in dividers:
+            if not (previous < x < self.width and edge < top < last < bottom <= self.height):
+                raise error
+            previous = x
+        if max(b for _, _, b in dividers) - min(b for _, _, b in dividers) > 1:
+            raise error
+
+        # Every label must fit in a unique band with both boundaries already visible.
+        bands = [(0.0, self.width)]
+        for region in self.regions[1:]:
+            x, y, right, bottom = region.box
+            visible = [v for v, start, _ in dividers if start <= y]
+            if any(x <= v <= right and start < bottom for v, start, _ in dividers):
+                raise error
+            group = [(a, b) for a, b in zip(visible, visible[1:]) if a < x < right < b]
+            if len(group) != 1 or group[0] in bands:
+                raise error
+            bands.append(group[0])
+
+        result = [None]
+        for i, (low, high) in enumerate(bands[1:], 1):
+            containers = [(b - a, j) for j, (a, b) in enumerate(bands)
+                          if j != i and a <= low < high <= b]
+            parent = min(containers)[1]
+            if self.regions[parent].box[3] >= self.regions[i].box[1]:
+                raise error
+            result.append(parent)
+        if tuple(result) != tuple(r.parent for r in self.regions):
+            raise error
+        return tuple(result)
 
 
 def diagrams(path: Path = REGIONS) -> tuple[Diagram, ...]:

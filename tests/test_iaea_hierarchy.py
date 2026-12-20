@@ -30,7 +30,7 @@ def test_iaea_published_only_hierarchy():
     ]
     assert [r.code for r in rows[136:140]] == ["NSS No. 20", "NSS No. 13", "NSS No. 14", "NSS No. 15"]
     assert all(r.isbn for r in rows[:15] + rows[136:140])
-    assert len(citations(rows)) == 31
+    assert len(citations(rows)) == 33
     codes = {r.code: r for r in rows}
     assert {"GSG-20", "NSS No. 48-T", "GS-G-3.5"} <= codes.keys()
     assert not {"GS-G-3.1", "NSS No. 4", "NSS No. 16", "TECDOC No. 1801"} & codes.keys()
@@ -76,21 +76,21 @@ def test_hierarchy_replay_and_order_never_authorize_intake(source_database, serv
     verified = citations(hierarchy())
     with catalogue.connect(Service.CATALOGUE) as db:
         assert register(db, pilot()) == 18
-        assert register_hierarchy(db) == {"inserted": 185, "citations_added": 14}
+        assert register_hierarchy(db) == {"inserted": 185, "citations_added": 16}
         assert register_hierarchy(db) == {"inserted": 0, "citations_added": 0}
         for statement in ("DELETE FROM esku.series_register", "UPDATE esku.series_register SET ordinal=7",
                           "SELECT * FROM esku.pdf_permit"):
             with pytest.raises(errors.InsufficientPrivilege):
                 db.execute(statement)
     report = pilot_report(importer, active=True)
-    assert report["counts"] == {"no_active_permit": 31}
+    assert report["counts"] == {"no_active_permit": 33}
     assert [r["code"] for r in report["editions"]] == [c.code for c in verified]
     batch = [BatchItem(c.id, uuid4(), lambda: pytest.fail("Opened a withheld file")) for c in reversed(verified)]
     outcomes = import_batch(importer, None, batch)
     assert [o.citation_id for o in outcomes] == [c.id for c in verified]
     assert all(o.status == Status.WITHHELD for o in outcomes)
     with psycopg.connect(source_database, autocommit=True) as admin:
-        for table, n in (("series_register", 185), ("public_citation", 32), ("pdf_permit", 0),
+        for table, n in (("series_register", 185), ("public_citation", 34), ("pdf_permit", 0),
                          ("source_revision", 0), ("knowledge_atom", 0), ("outbox_event", 0)):
             assert admin.execute(f"SELECT count(*) FROM esku.{table}").fetchone() == (n,)
         admin.execute("DELETE FROM esku.series_register WHERE ordinal=2")
